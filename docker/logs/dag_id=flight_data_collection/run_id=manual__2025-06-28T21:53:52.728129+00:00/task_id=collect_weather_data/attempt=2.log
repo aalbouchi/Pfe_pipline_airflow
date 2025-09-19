@@ -1,0 +1,29 @@
+[2025-06-28T22:02:42.044+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: flight_data_collection.collect_weather_data manual__2025-06-28T21:53:52.728129+00:00 [queued]>
+[2025-06-28T22:02:42.065+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: flight_data_collection.collect_weather_data manual__2025-06-28T21:53:52.728129+00:00 [queued]>
+[2025-06-28T22:02:42.065+0000] {taskinstance.py:2170} INFO - Starting attempt 2 of 2
+[2025-06-28T22:02:42.093+0000] {taskinstance.py:2191} INFO - Executing <Task(BashOperator): collect_weather_data> on 2025-06-28 21:53:52.728129+00:00
+[2025-06-28T22:02:42.102+0000] {standard_task_runner.py:60} INFO - Started process 266 to run task
+[2025-06-28T22:02:42.112+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'flight_data_collection', 'collect_weather_data', 'manual__2025-06-28T21:53:52.728129+00:00', '--job-id', '22', '--raw', '--subdir', 'DAGS_FOLDER/collect_flight_data_dag.py', '--cfg-path', '/tmp/tmp40qsu4g1']
+[2025-06-28T22:02:42.115+0000] {standard_task_runner.py:88} INFO - Job 22: Subtask collect_weather_data
+[2025-06-28T22:02:42.214+0000] {task_command.py:423} INFO - Running <TaskInstance: flight_data_collection.collect_weather_data manual__2025-06-28T21:53:52.728129+00:00 [running]> on host 9b15444fa44c
+[2025-06-28T22:02:42.476+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='flight_data_collection' AIRFLOW_CTX_TASK_ID='collect_weather_data' AIRFLOW_CTX_EXECUTION_DATE='2025-06-28T21:53:52.728129+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-06-28T21:53:52.728129+00:00'
+[2025-06-28T22:02:42.480+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-06-28T22:02:42.481+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'python /opt/airflow/scripts/get_weather_data.py']
+[2025-06-28T22:02:42.515+0000] {subprocess.py:86} INFO - Output:
+[2025-06-28T22:02:42.558+0000] {subprocess.py:93} INFO -   File "/opt/airflow/scripts/get_weather_data.py", line 156
+[2025-06-28T22:02:42.559+0000] {subprocess.py:93} INFO -     print(f"\n--- Récupération des données météo pour le {current_date.strftime("%Y-%m-%d")} ---")
+[2025-06-28T22:02:42.559+0000] {subprocess.py:93} INFO -                                                                                       ^
+[2025-06-28T22:02:42.560+0000] {subprocess.py:93} INFO - SyntaxError: f-string: unmatched '('
+[2025-06-28T22:02:42.571+0000] {subprocess.py:97} INFO - Command exited with return code 1
+[2025-06-28T22:02:42.597+0000] {taskinstance.py:2698} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 433, in _execute_task
+    result = execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/bash.py", line 212, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2025-06-28T22:02:42.604+0000] {taskinstance.py:1138} INFO - Marking task as FAILED. dag_id=flight_data_collection, task_id=collect_weather_data, execution_date=20250628T215352, start_date=20250628T220242, end_date=20250628T220242
+[2025-06-28T22:02:42.639+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 22 for task collect_weather_data (Bash command failed. The command returned a non-zero exit code 1.; 266)
+[2025-06-28T22:02:42.692+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 1
+[2025-06-28T22:02:42.760+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check

@@ -1,0 +1,94 @@
+[2025-08-10T08:23:17.408+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: collect_flight_data_dag_new.prepare_model_data_j_3 scheduled__2025-08-09T06:00:00+00:00 [queued]>
+[2025-08-10T08:23:17.419+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: collect_flight_data_dag_new.prepare_model_data_j_3 scheduled__2025-08-09T06:00:00+00:00 [queued]>
+[2025-08-10T08:23:17.419+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 2
+[2025-08-10T08:23:17.435+0000] {taskinstance.py:2191} INFO - Executing <Task(BashOperator): prepare_model_data_j_3> on 2025-08-09 06:00:00+00:00
+[2025-08-10T08:23:17.443+0000] {standard_task_runner.py:60} INFO - Started process 444 to run task
+[2025-08-10T08:23:17.449+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'collect_flight_data_dag_new', 'prepare_model_data_j_3', 'scheduled__2025-08-09T06:00:00+00:00', '--job-id', '982', '--raw', '--subdir', 'DAGS_FOLDER/collect_flight_data_dag_new.py', '--cfg-path', '/tmp/tmpip6_lk4a']
+[2025-08-10T08:23:17.452+0000] {standard_task_runner.py:88} INFO - Job 982: Subtask prepare_model_data_j_3
+[2025-08-10T08:23:17.510+0000] {task_command.py:423} INFO - Running <TaskInstance: collect_flight_data_dag_new.prepare_model_data_j_3 scheduled__2025-08-09T06:00:00+00:00 [running]> on host efb6bcb23fd1
+[2025-08-10T08:23:17.628+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='collect_flight_data_dag_new' AIRFLOW_CTX_TASK_ID='prepare_model_data_j_3' AIRFLOW_CTX_EXECUTION_DATE='2025-08-09T06:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-08-09T06:00:00+00:00'
+[2025-08-10T08:23:17.629+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-08-10T08:23:17.630+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'python /opt/airflow/scripts/prepare_model_data_j_3.py']
+[2025-08-10T08:23:17.649+0000] {subprocess.py:86} INFO - Output:
+[2025-08-10T08:23:18.895+0000] {subprocess.py:93} INFO - /opt/airflow/scripts/prepare_model_data_j_3.py:94: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+[2025-08-10T08:23:18.896+0000] {subprocess.py:93} INFO -   flights_df = pd.read_sql_query(f"""
+[2025-08-10T08:23:18.923+0000] {subprocess.py:93} INFO - /opt/airflow/scripts/prepare_model_data_j_3.py:137: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+[2025-08-10T08:23:18.923+0000] {subprocess.py:93} INFO -   weather_df = pd.read_sql_query("""
+[2025-08-10T08:23:19.153+0000] {subprocess.py:93} INFO - ✅ Connexion à la base de données PostgreSQL établie.
+[2025-08-10T08:23:19.153+0000] {subprocess.py:93} INFO - ✅ Table PostgreSQL `model_training_data_j_3` vérifiée/créée.
+[2025-08-10T08:23:19.154+0000] {subprocess.py:93} INFO - ℹ️ Variable d'environnement AIRFLOW_EXECUTION_DATE non trouvée. Utilisation de la date d'aujourd'hui UTC.
+[2025-08-10T08:23:19.154+0000] {subprocess.py:93} INFO - Dates de données à préparer pour le modèle (J-3 seulement) : ['2025-08-07']
+[2025-08-10T08:23:19.154+0000] {subprocess.py:93} INFO - 
+[2025-08-10T08:23:19.155+0000] {subprocess.py:93} INFO - --- Préparation des données pour le modèle pour la date : 2025-08-07 ---
+[2025-08-10T08:23:19.155+0000] {subprocess.py:93} INFO - ✅ Connexion à la base de données PostgreSQL établie.
+[2025-08-10T08:23:19.155+0000] {subprocess.py:93} INFO - Chargement des données de vol pour la date : 2025-08-07
+[2025-08-10T08:23:19.155+0000] {subprocess.py:93} INFO - Heures de départ (vols): [ 6 10 15 12 17 14 11 16 22 19  0]
+[2025-08-10T08:23:19.156+0000] {subprocess.py:93} INFO - Chargement des données météo horaires...
+[2025-08-10T08:23:19.156+0000] {subprocess.py:93} INFO - Heures de météo: <IntegerArray>
+[2025-08-10T08:23:19.156+0000] {subprocess.py:93} INFO - [ 0,  1,  2,  3, 12, 13, 14, 15, 18, 19, 20, 21, 22,  4, 23,  5,  6,  7,  8,
+[2025-08-10T08:23:19.157+0000] {subprocess.py:93} INFO -   9, 10, 16, 17, 11]
+[2025-08-10T08:23:19.157+0000] {subprocess.py:93} INFO - Length: 24, dtype: Int64
+[2025-08-10T08:23:19.157+0000] {subprocess.py:93} INFO - Après jointure, 18 lignes dans le DataFrame.
+[2025-08-10T08:23:19.157+0000] {subprocess.py:93} INFO - 
+[2025-08-10T08:23:19.158+0000] {subprocess.py:93} INFO - Vérification des valeurs max/min pour les colonnes INTEGER :
+[2025-08-10T08:23:19.158+0000] {subprocess.py:93} INFO - dep_weather_code: min=0, max=51, dtype=int64
+[2025-08-10T08:23:19.158+0000] {subprocess.py:93} INFO - dep_cloud_cover: min=0, max=99, dtype=int64
+[2025-08-10T08:23:19.159+0000] {subprocess.py:93} INFO - arr_weather_code: min=0, max=3, dtype=int64
+[2025-08-10T08:23:19.159+0000] {subprocess.py:93} INFO - arr_cloud_cover: min=0, max=100, dtype=int64
+[2025-08-10T08:23:19.159+0000] {subprocess.py:93} INFO - departure_delay_minutes: min=0, max=120, dtype=int64
+[2025-08-10T08:23:19.159+0000] {subprocess.py:93} INFO - is_delayed: min=0, max=1, dtype=int64
+[2025-08-10T08:23:19.160+0000] {subprocess.py:93} INFO - 
+[2025-08-10T08:23:19.160+0000] {subprocess.py:93} INFO - Types des colonnes du DataFrame final :
+[2025-08-10T08:23:19.160+0000] {subprocess.py:93} INFO - flight_id                           int64
+[2025-08-10T08:23:19.160+0000] {subprocess.py:93} INFO - flight_date                        object
+[2025-08-10T08:23:19.161+0000] {subprocess.py:93} INFO - airline_id                         object
+[2025-08-10T08:23:19.161+0000] {subprocess.py:93} INFO - flight_number                      object
+[2025-08-10T08:23:19.161+0000] {subprocess.py:93} INFO - departure_airport_code             object
+[2025-08-10T08:23:19.161+0000] {subprocess.py:93} INFO - arrival_airport_code               object
+[2025-08-10T08:23:19.162+0000] {subprocess.py:93} INFO - departure_delay_minutes             int64
+[2025-08-10T08:23:19.162+0000] {subprocess.py:93} INFO - is_delayed                          int64
+[2025-08-10T08:23:19.162+0000] {subprocess.py:93} INFO - scheduled_departure_time_local     object
+[2025-08-10T08:23:19.163+0000] {subprocess.py:93} INFO - scheduled_arrival_time_local       object
+[2025-08-10T08:23:19.163+0000] {subprocess.py:93} INFO - scheduled_aircraft_code            object
+[2025-08-10T08:23:19.163+0000] {subprocess.py:93} INFO - total_journey_duration             object
+[2025-08-10T08:23:19.163+0000] {subprocess.py:93} INFO - departure_terminal                 object
+[2025-08-10T08:23:19.164+0000] {subprocess.py:93} INFO - arrival_terminal                   object
+[2025-08-10T08:23:19.164+0000] {subprocess.py:93} INFO - dep_temperature_2m                float64
+[2025-08-10T08:23:19.164+0000] {subprocess.py:93} INFO - dep_relative_humidity_2m          float64
+[2025-08-10T08:23:19.164+0000] {subprocess.py:93} INFO - dep_dew_point_2m                  float64
+[2025-08-10T08:23:19.165+0000] {subprocess.py:93} INFO - dep_apparent_temperature          float64
+[2025-08-10T08:23:19.165+0000] {subprocess.py:93} INFO - dep_pressure_msl                  float64
+[2025-08-10T08:23:19.165+0000] {subprocess.py:93} INFO - dep_surface_pressure              float64
+[2025-08-10T08:23:19.165+0000] {subprocess.py:93} INFO - dep_precipitation                 float64
+[2025-08-10T08:23:19.166+0000] {subprocess.py:93} INFO - dep_rain                          float64
+[2025-08-10T08:23:19.166+0000] {subprocess.py:93} INFO - dep_snowfall                      float64
+[2025-08-10T08:23:19.166+0000] {subprocess.py:93} INFO - dep_wind_speed_10m                float64
+[2025-08-10T08:23:19.166+0000] {subprocess.py:93} INFO - dep_wind_direction_10m            float64
+[2025-08-10T08:23:19.167+0000] {subprocess.py:93} INFO - dep_wind_gusts_10m                float64
+[2025-08-10T08:23:19.167+0000] {subprocess.py:93} INFO - dep_weather_code                    int64
+[2025-08-10T08:23:19.167+0000] {subprocess.py:93} INFO - dep_cloud_cover                     int64
+[2025-08-10T08:23:19.167+0000] {subprocess.py:93} INFO - arr_temperature_2m                float64
+[2025-08-10T08:23:19.167+0000] {subprocess.py:93} INFO - arr_relative_humidity_2m          float64
+[2025-08-10T08:23:19.168+0000] {subprocess.py:93} INFO - arr_dew_point_2m                  float64
+[2025-08-10T08:23:19.168+0000] {subprocess.py:93} INFO - arr_apparent_temperature          float64
+[2025-08-10T08:23:19.168+0000] {subprocess.py:93} INFO - arr_pressure_msl                  float64
+[2025-08-10T08:23:19.168+0000] {subprocess.py:93} INFO - arr_surface_pressure              float64
+[2025-08-10T08:23:19.169+0000] {subprocess.py:93} INFO - arr_precipitation                 float64
+[2025-08-10T08:23:19.169+0000] {subprocess.py:93} INFO - arr_rain                          float64
+[2025-08-10T08:23:19.169+0000] {subprocess.py:93} INFO - arr_snowfall                      float64
+[2025-08-10T08:23:19.169+0000] {subprocess.py:93} INFO - arr_wind_speed_10m                float64
+[2025-08-10T08:23:19.170+0000] {subprocess.py:93} INFO - arr_wind_direction_10m            float64
+[2025-08-10T08:23:19.170+0000] {subprocess.py:93} INFO - arr_wind_gusts_10m                float64
+[2025-08-10T08:23:19.170+0000] {subprocess.py:93} INFO - arr_weather_code                    int64
+[2025-08-10T08:23:19.170+0000] {subprocess.py:93} INFO - arr_cloud_cover                     int64
+[2025-08-10T08:23:19.171+0000] {subprocess.py:93} INFO - record_load_date                   object
+[2025-08-10T08:23:19.171+0000] {subprocess.py:93} INFO - dtype: object
+[2025-08-10T08:23:19.171+0000] {subprocess.py:93} INFO - 
+[2025-08-10T08:23:19.171+0000] {subprocess.py:93} INFO - Préparation terminée. 18 lignes prêtes pour l'insertion dans la table du modèle.
+[2025-08-10T08:23:19.172+0000] {subprocess.py:93} INFO - ✅ 18 enregistrements insérés/mis à jour dans `model_training_data_j_3` pour la date 2025-08-07.
+[2025-08-10T08:23:19.172+0000] {subprocess.py:93} INFO - 
+[2025-08-10T08:23:19.172+0000] {subprocess.py:93} INFO - ✅ Processus de préparation des données du modèle terminé.
+[2025-08-10T08:23:19.324+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2025-08-10T08:23:19.361+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=collect_flight_data_dag_new, task_id=prepare_model_data_j_3, execution_date=20250809T060000, start_date=20250810T082317, end_date=20250810T082319
+[2025-08-10T08:23:19.426+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2025-08-10T08:23:19.450+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check

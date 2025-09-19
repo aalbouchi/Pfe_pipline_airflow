@@ -1,0 +1,24 @@
+[2025-07-03T07:44:15.150+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: collect_flight_data_dag_new.collect_flight_schedules scheduled__2025-07-02T00:00:00+00:00 [queued]>
+[2025-07-03T07:44:15.165+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: collect_flight_data_dag_new.collect_flight_schedules scheduled__2025-07-02T00:00:00+00:00 [queued]>
+[2025-07-03T07:44:15.166+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 2
+[2025-07-03T07:44:15.191+0000] {taskinstance.py:2191} INFO - Executing <Task(BashOperator): collect_flight_schedules> on 2025-07-02 00:00:00+00:00
+[2025-07-03T07:44:15.200+0000] {standard_task_runner.py:60} INFO - Started process 185 to run task
+[2025-07-03T07:44:15.204+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'collect_flight_data_dag_new', 'collect_flight_schedules', 'scheduled__2025-07-02T00:00:00+00:00', '--job-id', '307', '--raw', '--subdir', 'DAGS_FOLDER/collect_flight_data_dag_new.py', '--cfg-path', '/tmp/tmp3_u_ir41']
+[2025-07-03T07:44:15.207+0000] {standard_task_runner.py:88} INFO - Job 307: Subtask collect_flight_schedules
+[2025-07-03T07:44:15.271+0000] {task_command.py:423} INFO - Running <TaskInstance: collect_flight_data_dag_new.collect_flight_schedules scheduled__2025-07-02T00:00:00+00:00 [running]> on host 0710e73782f6
+[2025-07-03T07:44:15.400+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='collect_flight_data_dag_new' AIRFLOW_CTX_TASK_ID='collect_flight_schedules' AIRFLOW_CTX_EXECUTION_DATE='2025-07-02T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-07-02T00:00:00+00:00'
+[2025-07-03T07:44:15.401+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-07-03T07:44:15.402+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'python /opt/airflow/scripts/get_flight_schedules.py']
+[2025-07-03T07:44:15.422+0000] {subprocess.py:86} INFO - Output:
+[2025-07-03T07:44:16.028+0000] {subprocess.py:93} INFO - ✅ Table flight_schedules vérifiée/créée dans PostgreSQL (avec contrainte UNIQUE).
+[2025-07-03T07:44:16.029+0000] {subprocess.py:93} INFO - Tentative de récupération du token d'accès...
+[2025-07-03T07:44:16.029+0000] {subprocess.py:93} INFO - ✅ Token obtenu avec succès.
+[2025-07-03T07:44:16.029+0000] {subprocess.py:93} INFO - 
+[2025-07-03T07:44:16.029+0000] {subprocess.py:93} INFO - --- Début de la récupération des horaires pour les vols du 2025-07-02 ---
+[2025-07-03T07:44:16.030+0000] {subprocess.py:93} INFO - ℹ️ Aucune donnée de vol trouvée pour le 2025-07-02 dans la table flight_status.
+[2025-07-03T07:44:16.030+0000] {subprocess.py:93} INFO - 
+[2025-07-03T07:44:16.030+0000] {subprocess.py:93} INFO - --- Fin de la collecte des horaires pour 2025-07-02. ---
+[2025-07-03T07:44:16.059+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2025-07-03T07:44:16.096+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=collect_flight_data_dag_new, task_id=collect_flight_schedules, execution_date=20250702T000000, start_date=20250703T074415, end_date=20250703T074416
+[2025-07-03T07:44:16.139+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2025-07-03T07:44:16.171+0000] {taskinstance.py:3280} INFO - 1 downstream tasks scheduled from follow-on schedule check

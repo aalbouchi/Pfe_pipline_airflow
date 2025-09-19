@@ -1,0 +1,105 @@
+[2025-08-05T19:14:46.770+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: collect_flight_data_dag_new.collect_weather_data_j_3 scheduled__2025-08-04T06:00:00+00:00 [queued]>
+[2025-08-05T19:14:46.784+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: collect_flight_data_dag_new.collect_weather_data_j_3 scheduled__2025-08-04T06:00:00+00:00 [queued]>
+[2025-08-05T19:14:46.785+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 2
+[2025-08-05T19:14:46.804+0000] {taskinstance.py:2191} INFO - Executing <Task(BashOperator): collect_weather_data_j_3> on 2025-08-04 06:00:00+00:00
+[2025-08-05T19:14:46.812+0000] {standard_task_runner.py:60} INFO - Started process 284 to run task
+[2025-08-05T19:14:46.820+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'collect_flight_data_dag_new', 'collect_weather_data_j_3', 'scheduled__2025-08-04T06:00:00+00:00', '--job-id', '940', '--raw', '--subdir', 'DAGS_FOLDER/collect_flight_data_dag_new.py', '--cfg-path', '/tmp/tmpc_9ih70l']
+[2025-08-05T19:14:46.823+0000] {standard_task_runner.py:88} INFO - Job 940: Subtask collect_weather_data_j_3
+[2025-08-05T19:14:46.894+0000] {task_command.py:423} INFO - Running <TaskInstance: collect_flight_data_dag_new.collect_weather_data_j_3 scheduled__2025-08-04T06:00:00+00:00 [running]> on host efb6bcb23fd1
+[2025-08-05T19:14:47.029+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='collect_flight_data_dag_new' AIRFLOW_CTX_TASK_ID='collect_weather_data_j_3' AIRFLOW_CTX_EXECUTION_DATE='2025-08-04T06:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-08-04T06:00:00+00:00'
+[2025-08-05T19:14:47.031+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-08-05T19:14:47.032+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'python /opt/airflow/scripts/get_weather_data_j_3.py']
+[2025-08-05T19:14:47.055+0000] {subprocess.py:86} INFO - Output:
+[2025-08-05T19:14:57.066+0000] {subprocess.py:93} INFO - :coche_blanche: Connexion à la base de données PostgreSQL établie.
+[2025-08-05T19:14:57.067+0000] {subprocess.py:93} INFO - :coche_blanche: Table PostgreSQL `weather_data_j_3` vérifiée/créée avec contrainte unique.
+[2025-08-05T19:14:57.067+0000] {subprocess.py:93} INFO - :information: Variable d'environnement AIRFLOW_EXECUTION_DATE non trouvée. Utilisation de la date d'hier UTC comme début.
+[2025-08-05T19:14:57.067+0000] {subprocess.py:93} INFO - Les dates de collecte météo déterminées sont : ['2025-08-02'] (J-1, J, J+1 par rapport à l'exécution du DAG)
+[2025-08-05T19:14:57.067+0000] {subprocess.py:93} INFO - 
+[2025-08-05T19:14:57.067+0000] {subprocess.py:93} INFO - --- Début de la récupération des données météorologiques pour les dates cibles ---
+[2025-08-05T19:14:57.068+0000] {subprocess.py:93} INFO - Aéroports à traiter : FRA, JFK, LAX, LHR, MUC, BER, CDG, DUS, ZMU, HND, SFO, FCO, DEN, DXB, IAH, BKK, JNB, PVG, ORD, IAD, SEA, BLR, YYZ, ICN, EWR, ZRH
+[2025-08-05T19:14:57.068+0000] {subprocess.py:93} INFO - 
+[2025-08-05T19:14:57.068+0000] {subprocess.py:93} INFO - --- Traitement des données météorologiques pour le 2025-08-02 ---
+[2025-08-05T19:14:57.068+0000] {subprocess.py:93} INFO - :flèche_droite: Récupération météo : FRA pour le 2025-08-02
+[2025-08-05T19:14:57.068+0000] {subprocess.py:93} INFO - :coche_blanche: Connexion à la base de données PostgreSQL établie.
+[2025-08-05T19:14:57.069+0000] {subprocess.py:93} INFO - :coche_blanche: Tentative d'insertion/mise à jour de 24 enregistrements météo pour FRA. Les doublons existants ont été mis à jour.
+[2025-08-05T19:14:57.069+0000] {subprocess.py:93} INFO - :flèche_droite: Récupération météo : JFK pour le 2025-08-02
+[2025-08-05T19:14:57.069+0000] {subprocess.py:93} INFO - :coche_blanche: Connexion à la base de données PostgreSQL établie.
+[2025-08-05T19:14:57.069+0000] {subprocess.py:93} INFO - :coche_blanche: Tentative d'insertion/mise à jour de 24 enregistrements météo pour JFK. Les doublons existants ont été mis à jour.
+[2025-08-05T19:14:57.069+0000] {subprocess.py:93} INFO - :flèche_droite: Récupération météo : LAX pour le 2025-08-02
+[2025-08-05T19:14:57.070+0000] {subprocess.py:93} INFO - :coche_blanche: Connexion à la base de données PostgreSQL établie.
+[2025-08-05T19:14:57.070+0000] {subprocess.py:93} INFO - :coche_blanche: Tentative d'insertion/mise à jour de 24 enregistrements météo pour LAX. Les doublons existants ont été mis à jour.
+[2025-08-05T19:14:57.070+0000] {subprocess.py:93} INFO - :flèche_droite: Récupération météo : LHR pour le 2025-08-02
+[2025-08-05T19:14:57.070+0000] {subprocess.py:93} INFO - :coche_blanche: Connexion à la base de données PostgreSQL établie.
+[2025-08-05T19:14:57.070+0000] {subprocess.py:93} INFO - :coche_blanche: Tentative d'insertion/mise à jour de 24 enregistrements météo pour LHR. Les doublons existants ont été mis à jour.
+[2025-08-05T19:14:57.071+0000] {subprocess.py:93} INFO - :flèche_droite: Récupération météo : MUC pour le 2025-08-02
+[2025-08-05T19:14:57.071+0000] {subprocess.py:93} INFO - :coche_blanche: Connexion à la base de données PostgreSQL établie.
+[2025-08-05T19:14:57.071+0000] {subprocess.py:93} INFO - :coche_blanche: Tentative d'insertion/mise à jour de 24 enregistrements météo pour MUC. Les doublons existants ont été mis à jour.
+[2025-08-05T19:14:57.071+0000] {subprocess.py:93} INFO - :flèche_droite: Récupération météo : BER pour le 2025-08-02
+[2025-08-05T19:14:57.071+0000] {subprocess.py:93} INFO - :coche_blanche: Connexion à la base de données PostgreSQL établie.
+[2025-08-05T19:14:57.072+0000] {subprocess.py:93} INFO - :coche_blanche: Tentative d'insertion/mise à jour de 24 enregistrements météo pour BER. Les doublons existants ont été mis à jour.
+[2025-08-05T19:14:57.072+0000] {subprocess.py:93} INFO - :flèche_droite: Récupération météo : CDG pour le 2025-08-02
+[2025-08-05T19:14:57.072+0000] {subprocess.py:93} INFO - :coche_blanche: Connexion à la base de données PostgreSQL établie.
+[2025-08-05T19:14:57.072+0000] {subprocess.py:93} INFO - :coche_blanche: Tentative d'insertion/mise à jour de 24 enregistrements météo pour CDG. Les doublons existants ont été mis à jour.
+[2025-08-05T19:14:57.072+0000] {subprocess.py:93} INFO - :flèche_droite: Récupération météo : DUS pour le 2025-08-02
+[2025-08-05T19:14:57.072+0000] {subprocess.py:93} INFO - :coche_blanche: Connexion à la base de données PostgreSQL établie.
+[2025-08-05T19:14:57.073+0000] {subprocess.py:93} INFO - :coche_blanche: Tentative d'insertion/mise à jour de 24 enregistrements météo pour DUS. Les doublons existants ont été mis à jour.
+[2025-08-05T19:14:57.073+0000] {subprocess.py:93} INFO - :flèche_droite: Récupération météo : ZMU pour le 2025-08-02
+[2025-08-05T19:14:57.073+0000] {subprocess.py:93} INFO - :coche_blanche: Connexion à la base de données PostgreSQL établie.
+[2025-08-05T19:14:57.073+0000] {subprocess.py:93} INFO - :coche_blanche: Tentative d'insertion/mise à jour de 24 enregistrements météo pour ZMU. Les doublons existants ont été mis à jour.
+[2025-08-05T19:14:57.073+0000] {subprocess.py:93} INFO - :flèche_droite: Récupération météo : HND pour le 2025-08-02
+[2025-08-05T19:14:57.074+0000] {subprocess.py:93} INFO - :coche_blanche: Connexion à la base de données PostgreSQL établie.
+[2025-08-05T19:14:57.074+0000] {subprocess.py:93} INFO - :coche_blanche: Tentative d'insertion/mise à jour de 24 enregistrements météo pour HND. Les doublons existants ont été mis à jour.
+[2025-08-05T19:14:57.074+0000] {subprocess.py:93} INFO - :flèche_droite: Récupération météo : SFO pour le 2025-08-02
+[2025-08-05T19:14:57.074+0000] {subprocess.py:93} INFO - :coche_blanche: Connexion à la base de données PostgreSQL établie.
+[2025-08-05T19:14:57.074+0000] {subprocess.py:93} INFO - :coche_blanche: Tentative d'insertion/mise à jour de 24 enregistrements météo pour SFO. Les doublons existants ont été mis à jour.
+[2025-08-05T19:14:57.075+0000] {subprocess.py:93} INFO - :flèche_droite: Récupération météo : FCO pour le 2025-08-02
+[2025-08-05T19:14:57.075+0000] {subprocess.py:93} INFO - :coche_blanche: Connexion à la base de données PostgreSQL établie.
+[2025-08-05T19:14:57.075+0000] {subprocess.py:93} INFO - :coche_blanche: Tentative d'insertion/mise à jour de 24 enregistrements météo pour FCO. Les doublons existants ont été mis à jour.
+[2025-08-05T19:14:57.075+0000] {subprocess.py:93} INFO - :flèche_droite: Récupération météo : DEN pour le 2025-08-02
+[2025-08-05T19:14:57.075+0000] {subprocess.py:93} INFO - :coche_blanche: Connexion à la base de données PostgreSQL établie.
+[2025-08-05T19:14:57.075+0000] {subprocess.py:93} INFO - :coche_blanche: Tentative d'insertion/mise à jour de 24 enregistrements météo pour DEN. Les doublons existants ont été mis à jour.
+[2025-08-05T19:14:57.076+0000] {subprocess.py:93} INFO - :flèche_droite: Récupération météo : DXB pour le 2025-08-02
+[2025-08-05T19:14:57.076+0000] {subprocess.py:93} INFO - :coche_blanche: Connexion à la base de données PostgreSQL établie.
+[2025-08-05T19:14:57.076+0000] {subprocess.py:93} INFO - :coche_blanche: Tentative d'insertion/mise à jour de 24 enregistrements météo pour DXB. Les doublons existants ont été mis à jour.
+[2025-08-05T19:14:57.076+0000] {subprocess.py:93} INFO - :flèche_droite: Récupération météo : IAH pour le 2025-08-02
+[2025-08-05T19:14:57.076+0000] {subprocess.py:93} INFO - :coche_blanche: Connexion à la base de données PostgreSQL établie.
+[2025-08-05T19:14:57.077+0000] {subprocess.py:93} INFO - :coche_blanche: Tentative d'insertion/mise à jour de 24 enregistrements météo pour IAH. Les doublons existants ont été mis à jour.
+[2025-08-05T19:14:57.077+0000] {subprocess.py:93} INFO - :flèche_droite: Récupération météo : BKK pour le 2025-08-02
+[2025-08-05T19:14:57.077+0000] {subprocess.py:93} INFO - :coche_blanche: Connexion à la base de données PostgreSQL établie.
+[2025-08-05T19:14:57.077+0000] {subprocess.py:93} INFO - :coche_blanche: Tentative d'insertion/mise à jour de 24 enregistrements météo pour BKK. Les doublons existants ont été mis à jour.
+[2025-08-05T19:14:57.077+0000] {subprocess.py:93} INFO - :flèche_droite: Récupération météo : JNB pour le 2025-08-02
+[2025-08-05T19:14:57.078+0000] {subprocess.py:93} INFO - :coche_blanche: Connexion à la base de données PostgreSQL établie.
+[2025-08-05T19:14:57.078+0000] {subprocess.py:93} INFO - :coche_blanche: Tentative d'insertion/mise à jour de 24 enregistrements météo pour JNB. Les doublons existants ont été mis à jour.
+[2025-08-05T19:14:57.078+0000] {subprocess.py:93} INFO - :flèche_droite: Récupération météo : PVG pour le 2025-08-02
+[2025-08-05T19:14:57.078+0000] {subprocess.py:93} INFO - :coche_blanche: Connexion à la base de données PostgreSQL établie.
+[2025-08-05T19:14:57.078+0000] {subprocess.py:93} INFO - :coche_blanche: Tentative d'insertion/mise à jour de 24 enregistrements météo pour PVG. Les doublons existants ont été mis à jour.
+[2025-08-05T19:14:57.079+0000] {subprocess.py:93} INFO - :flèche_droite: Récupération météo : ORD pour le 2025-08-02
+[2025-08-05T19:14:57.079+0000] {subprocess.py:93} INFO - :coche_blanche: Connexion à la base de données PostgreSQL établie.
+[2025-08-05T19:14:57.079+0000] {subprocess.py:93} INFO - :coche_blanche: Tentative d'insertion/mise à jour de 24 enregistrements météo pour ORD. Les doublons existants ont été mis à jour.
+[2025-08-05T19:14:57.079+0000] {subprocess.py:93} INFO - :flèche_droite: Récupération météo : IAD pour le 2025-08-02
+[2025-08-05T19:14:57.079+0000] {subprocess.py:93} INFO - :coche_blanche: Connexion à la base de données PostgreSQL établie.
+[2025-08-05T19:14:57.079+0000] {subprocess.py:93} INFO - :coche_blanche: Tentative d'insertion/mise à jour de 24 enregistrements météo pour IAD. Les doublons existants ont été mis à jour.
+[2025-08-05T19:14:57.080+0000] {subprocess.py:93} INFO - :flèche_droite: Récupération météo : SEA pour le 2025-08-02
+[2025-08-05T19:14:57.080+0000] {subprocess.py:93} INFO - :coche_blanche: Connexion à la base de données PostgreSQL établie.
+[2025-08-05T19:14:57.080+0000] {subprocess.py:93} INFO - :coche_blanche: Tentative d'insertion/mise à jour de 24 enregistrements météo pour SEA. Les doublons existants ont été mis à jour.
+[2025-08-05T19:14:57.080+0000] {subprocess.py:93} INFO - :flèche_droite: Récupération météo : BLR pour le 2025-08-02
+[2025-08-05T19:14:57.080+0000] {subprocess.py:93} INFO - :coche_blanche: Connexion à la base de données PostgreSQL établie.
+[2025-08-05T19:14:57.081+0000] {subprocess.py:93} INFO - :coche_blanche: Tentative d'insertion/mise à jour de 24 enregistrements météo pour BLR. Les doublons existants ont été mis à jour.
+[2025-08-05T19:14:57.081+0000] {subprocess.py:93} INFO - :flèche_droite: Récupération météo : YYZ pour le 2025-08-02
+[2025-08-05T19:14:57.081+0000] {subprocess.py:93} INFO - :coche_blanche: Connexion à la base de données PostgreSQL établie.
+[2025-08-05T19:14:57.081+0000] {subprocess.py:93} INFO - :coche_blanche: Tentative d'insertion/mise à jour de 24 enregistrements météo pour YYZ. Les doublons existants ont été mis à jour.
+[2025-08-05T19:14:57.081+0000] {subprocess.py:93} INFO - :flèche_droite: Récupération météo : ICN pour le 2025-08-02
+[2025-08-05T19:14:57.081+0000] {subprocess.py:93} INFO - :coche_blanche: Connexion à la base de données PostgreSQL établie.
+[2025-08-05T19:14:57.082+0000] {subprocess.py:93} INFO - :coche_blanche: Tentative d'insertion/mise à jour de 24 enregistrements météo pour ICN. Les doublons existants ont été mis à jour.
+[2025-08-05T19:14:57.082+0000] {subprocess.py:93} INFO - :flèche_droite: Récupération météo : EWR pour le 2025-08-02
+[2025-08-05T19:14:57.082+0000] {subprocess.py:93} INFO - :coche_blanche: Connexion à la base de données PostgreSQL établie.
+[2025-08-05T19:14:57.082+0000] {subprocess.py:93} INFO - :coche_blanche: Tentative d'insertion/mise à jour de 24 enregistrements météo pour EWR. Les doublons existants ont été mis à jour.
+[2025-08-05T19:14:57.082+0000] {subprocess.py:93} INFO - :flèche_droite: Récupération météo : ZRH pour le 2025-08-02
+[2025-08-05T19:14:57.083+0000] {subprocess.py:93} INFO - :coche_blanche: Connexion à la base de données PostgreSQL établie.
+[2025-08-05T19:14:57.083+0000] {subprocess.py:93} INFO - :coche_blanche: Tentative d'insertion/mise à jour de 24 enregistrements météo pour ZRH. Les doublons existants ont été mis à jour.
+[2025-08-05T19:14:57.083+0000] {subprocess.py:93} INFO - 
+[2025-08-05T19:14:57.083+0000] {subprocess.py:93} INFO - :coche_blanche: Fin de la collecte des données météorologiques.
+[2025-08-05T19:14:57.119+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2025-08-05T19:14:57.155+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=collect_flight_data_dag_new, task_id=collect_weather_data_j_3, execution_date=20250804T060000, start_date=20250805T191446, end_date=20250805T191457
+[2025-08-05T19:14:57.210+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2025-08-05T19:14:57.239+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check

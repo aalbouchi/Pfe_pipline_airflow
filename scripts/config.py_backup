@@ -1,0 +1,16 @@
+
+# flight_delay_prediction/scripts/config.py
+
+airport_coordinates = {
+    "FRA": {"latitude": 50.0333, "longitude": 8.5706}, # Frankfurt Airport
+    "JFK": {"latitude": 40.6413, "longitude": -73.7781}, # JFK Airport
+    "LAX": {"latitude": 33.9416, "longitude": -118.4085}, # Los Angeles Airport
+    "LHR": {"latitude": 51.4700, "longitude": -0.4543}, # London Heathrow Airport
+    "MUC": {"latitude": 48.3538, "longitude": 11.7861}, # Munich Airport
+    "BER": {"latitude": 52.3667, "longitude": 13.5033}, # Berlin Brandenburg Airport
+    "CDG": {"latitude": 49.0097, "longitude": 2.5479}, # Paris Charles de Gaulle Airport
+    "DUS": {"latitude": 51.2895, "longitude": 6.7667}, # Düsseldorf Airport
+    "HND": {"latitude": 35.5522, "longitude": 139.7800}, # Tokyo Haneda Airport
+    "SFO": {"latitude": 37.6213, "longitude": -122.3790}, # San Francisco International Airport
+    "FCO": {"latitude": 41.8003, "longitude": 12.2389}, # Rome Fiumicino Airport
+}

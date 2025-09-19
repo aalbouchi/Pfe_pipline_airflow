@@ -1,0 +1,29 @@
+[2025-07-09T10:48:38.770+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: train_flight_delay_models.train_random_forest_model_task manual__2025-07-09T10:48:37.829915+00:00 [queued]>
+[2025-07-09T10:48:38.782+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: train_flight_delay_models.train_random_forest_model_task manual__2025-07-09T10:48:37.829915+00:00 [queued]>
+[2025-07-09T10:48:38.783+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 1
+[2025-07-09T10:48:38.807+0000] {taskinstance.py:2191} INFO - Executing <Task(BashOperator): train_random_forest_model_task> on 2025-07-09 10:48:37.829915+00:00
+[2025-07-09T10:48:38.816+0000] {standard_task_runner.py:60} INFO - Started process 237 to run task
+[2025-07-09T10:48:38.820+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'train_flight_delay_models', 'train_random_forest_model_task', 'manual__2025-07-09T10:48:37.829915+00:00', '--job-id', '487', '--raw', '--subdir', 'DAGS_FOLDER/train_flight_delay_models_dag.py', '--cfg-path', '/tmp/tmp8dlaeq66']
+[2025-07-09T10:48:38.823+0000] {standard_task_runner.py:88} INFO - Job 487: Subtask train_random_forest_model_task
+[2025-07-09T10:48:38.930+0000] {task_command.py:423} INFO - Running <TaskInstance: train_flight_delay_models.train_random_forest_model_task manual__2025-07-09T10:48:37.829915+00:00 [running]> on host 51389daea3ad
+[2025-07-09T10:48:39.071+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='train_flight_delay_models' AIRFLOW_CTX_TASK_ID='train_random_forest_model_task' AIRFLOW_CTX_EXECUTION_DATE='2025-07-09T10:48:37.829915+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-07-09T10:48:37.829915+00:00'
+[2025-07-09T10:48:39.073+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-07-09T10:48:39.074+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'python /opt/airflow/scripts/train_random_forest_model.py']
+[2025-07-09T10:48:39.094+0000] {subprocess.py:86} INFO - Output:
+[2025-07-09T10:48:41.215+0000] {subprocess.py:93} INFO - Traceback (most recent call last):
+[2025-07-09T10:48:41.215+0000] {subprocess.py:93} INFO -   File "/opt/airflow/scripts/train_random_forest_model.py", line 4, in <module>
+[2025-07-09T10:48:41.215+0000] {subprocess.py:93} INFO -     import joblib
+[2025-07-09T10:48:41.215+0000] {subprocess.py:93} INFO - ModuleNotFoundError: No module named 'joblib'
+[2025-07-09T10:48:41.350+0000] {subprocess.py:97} INFO - Command exited with return code 1
+[2025-07-09T10:48:41.369+0000] {taskinstance.py:2698} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 433, in _execute_task
+    result = execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/bash.py", line 212, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2025-07-09T10:48:41.374+0000] {taskinstance.py:1138} INFO - Marking task as FAILED. dag_id=train_flight_delay_models, task_id=train_random_forest_model_task, execution_date=20250709T104837, start_date=20250709T104838, end_date=20250709T104841
+[2025-07-09T10:48:41.402+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 487 for task train_random_forest_model_task (Bash command failed. The command returned a non-zero exit code 1.; 237)
+[2025-07-09T10:48:41.423+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 1
+[2025-07-09T10:48:41.456+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check

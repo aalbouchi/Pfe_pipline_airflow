@@ -1,0 +1,76 @@
+[2025-06-29T18:10:33.640+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: flight_data_collection.collect_flight_schedules manual__2025-06-29T18:10:19.410711+00:00 [queued]>
+[2025-06-29T18:10:33.651+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: flight_data_collection.collect_flight_schedules manual__2025-06-29T18:10:19.410711+00:00 [queued]>
+[2025-06-29T18:10:33.652+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 2
+[2025-06-29T18:10:33.671+0000] {taskinstance.py:2191} INFO - Executing <Task(BashOperator): collect_flight_schedules> on 2025-06-29 18:10:19.410711+00:00
+[2025-06-29T18:10:33.679+0000] {standard_task_runner.py:60} INFO - Started process 211 to run task
+[2025-06-29T18:10:33.684+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'flight_data_collection', 'collect_flight_schedules', 'manual__2025-06-29T18:10:19.410711+00:00', '--job-id', '114', '--raw', '--subdir', 'DAGS_FOLDER/collect_flight_data_dag.py', '--cfg-path', '/tmp/tmpi37wkwtu']
+[2025-06-29T18:10:33.688+0000] {standard_task_runner.py:88} INFO - Job 114: Subtask collect_flight_schedules
+[2025-06-29T18:10:33.751+0000] {task_command.py:423} INFO - Running <TaskInstance: flight_data_collection.collect_flight_schedules manual__2025-06-29T18:10:19.410711+00:00 [running]> on host 689cdcc4298c
+[2025-06-29T18:10:33.870+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='flight_data_collection' AIRFLOW_CTX_TASK_ID='collect_flight_schedules' AIRFLOW_CTX_EXECUTION_DATE='2025-06-29T18:10:19.410711+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-06-29T18:10:19.410711+00:00'
+[2025-06-29T18:10:33.872+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-06-29T18:10:33.873+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'python /opt/airflow/scripts/get_flight_schedules.py']
+[2025-06-29T18:10:33.893+0000] {subprocess.py:86} INFO - Output:
+[2025-06-29T18:10:52.470+0000] {subprocess.py:93} INFO - ✅ Table flight_schedules vérifiée/créée dans PostgreSQL.
+[2025-06-29T18:10:52.471+0000] {subprocess.py:93} INFO - Tentative de récupération du token d"accès...
+[2025-06-29T18:10:52.472+0000] {subprocess.py:93} INFO - ✅ Token obtenu avec succès.
+[2025-06-29T18:10:52.472+0000] {subprocess.py:93} INFO - 
+[2025-06-29T18:10:52.472+0000] {subprocess.py:93} INFO - --- Début de la récupération des horaires pour les vols du 2025-06-29 ---
+[2025-06-29T18:10:52.473+0000] {subprocess.py:93} INFO - ℹ️ Aucune donnée de vol trouvée pour le 2025-06-29 dans la table flight_status.
+[2025-06-29T18:10:52.473+0000] {subprocess.py:93} INFO - 
+[2025-06-29T18:10:52.473+0000] {subprocess.py:93} INFO - --- Début de la récupération des horaires pour les vols du 2025-06-28 ---
+[2025-06-29T18:10:52.473+0000] {subprocess.py:93} INFO -   Traitement du vol : LH901 (LHR-FRA) pour le 2025-06-28
+[2025-06-29T18:10:52.474+0000] {subprocess.py:93} INFO - 
+[2025-06-29T18:10:52.474+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/LHR/FRA/2025-06-28?flightNumber=901&airlineID=LH
+[2025-06-29T18:10:52.474+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-06-29T18:10:52.475+0000] {subprocess.py:93} INFO - ✅ Données d"horaire de vol sauvegardées dans PostgreSQL.
+[2025-06-29T18:10:52.475+0000] {subprocess.py:93} INFO -   Traitement du vol : LH900 (FRA-LHR) pour le 2025-06-28
+[2025-06-29T18:10:52.475+0000] {subprocess.py:93} INFO - 
+[2025-06-29T18:10:52.478+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/LHR/2025-06-28?flightNumber=900&airlineID=LH
+[2025-06-29T18:10:52.479+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-06-29T18:10:52.479+0000] {subprocess.py:93} INFO - ✅ Données d"horaire de vol sauvegardées dans PostgreSQL.
+[2025-06-29T18:10:52.479+0000] {subprocess.py:93} INFO -   Traitement du vol : LH100 (FRA-MUC) pour le 2025-06-28
+[2025-06-29T18:10:52.480+0000] {subprocess.py:93} INFO - 
+[2025-06-29T18:10:52.481+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/MUC/2025-06-28?flightNumber=100&airlineID=LH
+[2025-06-29T18:10:52.481+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-06-29T18:10:52.481+0000] {subprocess.py:93} INFO - ✅ Données d"horaire de vol sauvegardées dans PostgreSQL.
+[2025-06-29T18:10:52.482+0000] {subprocess.py:93} INFO -   Traitement du vol : LH401 (JFK-FRA) pour le 2025-06-28
+[2025-06-29T18:10:52.482+0000] {subprocess.py:93} INFO - 
+[2025-06-29T18:10:52.482+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/JFK/FRA/2025-06-28?flightNumber=401&airlineID=LH
+[2025-06-29T18:10:52.483+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-06-29T18:10:52.483+0000] {subprocess.py:93} INFO - ✅ Données d"horaire de vol sauvegardées dans PostgreSQL.
+[2025-06-29T18:10:52.483+0000] {subprocess.py:93} INFO -   Traitement du vol : LH101 (MUC-FRA) pour le 2025-06-28
+[2025-06-29T18:10:52.483+0000] {subprocess.py:93} INFO - 
+[2025-06-29T18:10:52.484+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/MUC/FRA/2025-06-28?flightNumber=101&airlineID=LH
+[2025-06-29T18:10:52.484+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-06-29T18:10:52.484+0000] {subprocess.py:93} INFO - ✅ Données d"horaire de vol sauvegardées dans PostgreSQL.
+[2025-06-29T18:10:52.484+0000] {subprocess.py:93} INFO -   Traitement du vol : LH400 (FRA-JFK) pour le 2025-06-28
+[2025-06-29T18:10:52.485+0000] {subprocess.py:93} INFO - 
+[2025-06-29T18:10:52.485+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/JFK/2025-06-28?flightNumber=400&airlineID=LH
+[2025-06-29T18:10:52.485+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-06-29T18:10:52.486+0000] {subprocess.py:93} INFO - ✅ Données d"horaire de vol sauvegardées dans PostgreSQL.
+[2025-06-29T18:10:52.486+0000] {subprocess.py:93} INFO -   Traitement du vol : LH457 (LAX-FRA) pour le 2025-06-28
+[2025-06-29T18:10:52.486+0000] {subprocess.py:93} INFO - 
+[2025-06-29T18:10:52.486+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/LAX/FRA/2025-06-28?flightNumber=457&airlineID=LH
+[2025-06-29T18:10:52.487+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-06-29T18:10:52.487+0000] {subprocess.py:93} INFO - ✅ Données d"horaire de vol sauvegardées dans PostgreSQL.
+[2025-06-29T18:10:52.488+0000] {subprocess.py:93} INFO - 
+[2025-06-29T18:10:52.488+0000] {subprocess.py:93} INFO - --- Début de la récupération des horaires pour les vols du 2025-06-27 ---
+[2025-06-29T18:10:52.488+0000] {subprocess.py:93} INFO - ℹ️ Aucune donnée de vol trouvée pour le 2025-06-27 dans la table flight_status.
+[2025-06-29T18:10:52.489+0000] {subprocess.py:93} INFO - 
+[2025-06-29T18:10:52.489+0000] {subprocess.py:93} INFO - --- Début de la récupération des horaires pour les vols du 2025-06-26 ---
+[2025-06-29T18:10:52.489+0000] {subprocess.py:93} INFO - ℹ️ Aucune donnée de vol trouvée pour le 2025-06-26 dans la table flight_status.
+[2025-06-29T18:10:52.489+0000] {subprocess.py:93} INFO - 
+[2025-06-29T18:10:52.490+0000] {subprocess.py:93} INFO - --- Début de la récupération des horaires pour les vols du 2025-06-25 ---
+[2025-06-29T18:10:52.490+0000] {subprocess.py:93} INFO - ℹ️ Aucune donnée de vol trouvée pour le 2025-06-25 dans la table flight_status.
+[2025-06-29T18:10:52.490+0000] {subprocess.py:93} INFO - 
+[2025-06-29T18:10:52.491+0000] {subprocess.py:93} INFO - --- Début de la récupération des horaires pour les vols du 2025-06-24 ---
+[2025-06-29T18:10:52.491+0000] {subprocess.py:93} INFO - ℹ️ Aucune donnée de vol trouvée pour le 2025-06-24 dans la table flight_status.
+[2025-06-29T18:10:52.491+0000] {subprocess.py:93} INFO - 
+[2025-06-29T18:10:52.491+0000] {subprocess.py:93} INFO - --- Début de la récupération des horaires pour les vols du 2025-06-23 ---
+[2025-06-29T18:10:52.492+0000] {subprocess.py:93} INFO - ℹ️ Aucune donnée de vol trouvée pour le 2025-06-23 dans la table flight_status.
+[2025-06-29T18:10:52.492+0000] {subprocess.py:93} INFO - 
+[2025-06-29T18:10:52.492+0000] {subprocess.py:93} INFO - --- Fin de la collecte des horaires pour les 7 derniers jours. ---
+[2025-06-29T18:10:52.509+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2025-06-29T18:10:52.544+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=flight_data_collection, task_id=collect_flight_schedules, execution_date=20250629T181019, start_date=20250629T181033, end_date=20250629T181052
+[2025-06-29T18:10:52.608+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2025-06-29T18:10:52.637+0000] {taskinstance.py:3280} INFO - 1 downstream tasks scheduled from follow-on schedule check

@@ -1,0 +1,209 @@
+
+import requests
+import psycopg2
+import os
+from datetime import datetime, timedelta
+import time
+from config import airport_coordinates # Assurez-vous que ce fichier 'config.py' existe et contient 'airport_coordinates'
+
+# === Configuration de la base de données PostgreSQL ===
+DB_HOST = "db"
+DB_NAME = "flight_data_db"
+DB_USER = "user"
+DB_PASSWORD = "password"
+
+def get_db_connection():
+    """Tente d'établir une connexion à la base de données PostgreSQL."""
+    try:
+        conn = psycopg2.connect(host=DB_HOST, database=DB_NAME, user=DB_USER, password=DB_PASSWORD)
+        return conn
+    except psycopg2.Error as e:
+        print(f"❌ Connexion PostgreSQL échouée : {e}")
+        return None
+
+def init_db():
+    """
+    Initialise la base de données en créant la table 'weather_data' si elle n'existe pas.
+    La colonne 'airport_code' est incluse dans la définition de la table.
+    """
+    conn = get_db_connection()
+    if conn:
+        cursor = conn.cursor()
+        try:
+            cursor.execute("""
+                CREATE TABLE IF NOT EXISTS weather_data (
+                    id SERIAL PRIMARY KEY,
+                    airport_code TEXT,
+                    latitude REAL,
+                    longitude REAL,
+                    date TEXT,
+                    hour INTEGER,
+                    temperature_2m REAL,
+                    relative_humidity_2m REAL,
+                    dew_point_2m REAL,
+                    apparent_temperature REAL,
+                    pressure_msl REAL,
+                    surface_pressure REAL,
+                    precipitation REAL,
+                    rain REAL,
+                    snowfall REAL,
+                    weather_code INTEGER,
+                    cloud_cover REAL,
+                    wind_speed_10m REAL,
+                    wind_direction_10m REAL,
+                    wind_gusts_10m REAL,
+                    record_date TEXT
+                )
+            """)
+            conn.commit()
+            print("✅ Table PostgreSQL `weather_data` prête.")
+        except psycopg2.Error as e:
+            print(f"❌ Échec de création/vérification de la table : {e}")
+            conn.rollback() # Annule la transaction en cas d'erreur
+        finally:
+            cursor.close()
+            conn.close()
+    else:
+        print("❌ Impossible d'initialiser la base de données : connexion échouée.")
+
+# === Configuration de l'API météo historique ===
+API_URL = "https://archive-api.open-meteo.com/v1/archive"
+
+def get_historical_weather(latitude, longitude, start_date, end_date):
+    """
+    Récupère les données météorologiques historiques pour des coordonnées et une période données
+    via l'API Open-Meteo.
+    """
+    params = {
+        "latitude": latitude,
+        "longitude": longitude,
+        "start_date": start_date.strftime("%Y-%m-%d"),
+        "end_date": end_date.strftime("%Y-%m-%d"),
+        "hourly": ",".join([
+            "temperature_2m", "relative_humidity_2m", "dew_point_2m",
+            "apparent_temperature", "pressure_msl", "surface_pressure",
+            "precipitation", "rain", "snowfall", "weather_code", "cloud_cover",
+            "wind_speed_10m", "wind_direction_10m", "wind_gusts_10m"
+        ])
+    }
+    try:
+        response = requests.get(API_URL, params=params)
+        response.raise_for_status() # Lève une exception pour les codes d'état HTTP d'erreur
+        return response.json()
+    except requests.exceptions.RequestException as e:
+        print(f"❌ Erreur lors de l'appel à l'API météo : {e}")
+        return None
+
+def parse_and_save_weather_data(weather_json, airport_code, latitude, longitude):
+    """
+    Analyse les données JSON de l'API météo et les insère dans la table 'weather_data' de PostgreSQL.
+    """
+    if not weather_json or "hourly" not in weather_json:
+        print("❌ Données météo absentes ou format inattendu.")
+        return
+
+    hourly = weather_json["hourly"]
+    times = hourly.get("time", [])
+
+    meteo_cols = [
+        "temperature_2m", "relative_humidity_2m", "dew_point_2m",
+        "apparent_temperature", "pressure_msl", "surface_pressure",
+        "precipitation", "rain", "snowfall", "weather_code", "cloud_cover",
+        "wind_speed_10m", "wind_direction_10m", "wind_gusts_10m"
+    ]
+
+    conn = get_db_connection()
+    if conn:
+        cursor = conn.cursor()
+        total_inserted = 0
+        for i, timestamp in enumerate(times):
+            record = {
+                "airport_code": airport_code, # Ceci est bien inclus
+                "latitude": latitude,
+                "longitude": longitude,
+                "date": timestamp[:10],
+                "hour": int(timestamp[11:13]),
+                "record_date": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+            }
+
+            # Ajouter les colonnes météo spécifiques
+            empty = True
+            for col in meteo_cols:
+                val = hourly.get(col, [None]*len(times))[i]
+                record[col] = val
+                if val is not None:
+                    empty = False
+
+            if empty:
+                continue  # Passe à l'enregistrement suivant si toutes les valeurs météo sont nulles
+
+            # Construction et exécution de la requête d'insertion
+            try:
+                cols = ', '.join(record.keys())
+                placeholders = ', '.join([f'%({k})s' for k in record.keys()])
+                query = f"INSERT INTO weather_data ({cols}) VALUES ({placeholders})"
+                cursor.execute(query, record)
+                total_inserted += 1
+            except Exception as e:
+                print(f"❌ Insertion échouée pour l'enregistrement {timestamp} : {e}")
+                conn.rollback() # !! IMPORTANT : Annule la transaction courante pour permettre les insertions suivantes
+                continue # Passe à l'enregistrement suivant
+
+        conn.commit() # Valide toutes les insertions réussies
+        cursor.close()
+        conn.close()
+        print(f"✅ {total_inserted} enregistrements insérés dans PostgreSQL.")
+    else:
+        print("❌ Connexion à la base de données impossible pour la sauvegarde des données.")
+
+if __name__ == "__main__":
+    init_db() # Assure que la table existe avec le bon schéma
+
+    # Récupération des codes d'aéroport depuis la table flight_status
+    # (Assurez-vous que cette table existe et est peuplée)
+    conn = get_db_connection()
+    airport_codes = []
+    if conn:
+        cursor = conn.cursor()
+        try:
+            cursor.execute("""
+                SELECT DISTINCT departure_airport_code FROM flight_status
+                UNION
+                SELECT DISTINCT arrival_airport_code FROM flight_status
+            """)
+            airport_codes = [row[0] for row in cursor.fetchall()]
+        except psycopg2.Error as e:
+            print(f"❌ Erreur lors de la lecture des codes aéroport depuis 'flight_status' : {e}")
+        finally:
+            cursor.close()
+            conn.close()
+    else:
+        print("❌ Impossible de lire les codes aéroport : connexion DB échouée.")
+
+    if not airport_codes:
+        print("⚠️ Aucun code d'aéroport trouvé pour le traitement. Vérifiez la table 'flight_status'.")
+        # Ajoutez des codes d'aéroport par défaut si vous voulez tester sans la table flight_status
+        # airport_codes = ["LAX", "JFK", "LHR", "FRA", "MUC", "DUS"]
+        # print(f"Utilisation des codes d'aéroport par défaut : {airport_codes}")
+
+    # Itération sur les 7 derniers jours et pour tous les aéroports valides
+    today = datetime.now().date()
+    for i in range(7): # Pour les 7 derniers jours (aujourd'hui inclus)
+        date_check = today - timedelta(days=i)
+        print(f"\n📆 Traitement pour le {date_check}")
+
+        for code in airport_codes:
+            coords = airport_coordinates.get(code)
+            if not coords:
+                print(f"⚠️ Coordonnées absentes pour l'aéroport {code}. Passage au suivant.")
+                continue
+
+            print(f"➡️ Récupération météo : {code}")
+            meteo = get_historical_weather(coords["latitude"], coords["longitude"], date_check, date_check)
+            if meteo:
+                parse_and_save_weather_data(meteo, code, coords["latitude"], coords["longitude"])
+            else:
+                print(f"❌ Météo non disponible pour l'aéroport {code} à la date {date_check}.")
+            time.sleep(0.2) # Petite pause pour éviter de surcharger l'API
+
+    print("\n✅ Fin de la collecte des données météorologiques enrichies.")

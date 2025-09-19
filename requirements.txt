@@ -1,0 +1,8 @@
+requests
+pandas
+psycopg2-binary
+joblib
+scikit-learn
+joblib
+pendulum
+numpy<2.0 

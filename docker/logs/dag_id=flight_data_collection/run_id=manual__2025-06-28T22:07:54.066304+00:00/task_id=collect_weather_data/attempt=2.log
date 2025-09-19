@@ -1,0 +1,243 @@
+[2025-06-28T22:16:32.389+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: flight_data_collection.collect_weather_data manual__2025-06-28T22:07:54.066304+00:00 [queued]>
+[2025-06-28T22:16:32.405+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: flight_data_collection.collect_weather_data manual__2025-06-28T22:07:54.066304+00:00 [queued]>
+[2025-06-28T22:16:32.406+0000] {taskinstance.py:2170} INFO - Starting attempt 2 of 2
+[2025-06-28T22:16:32.424+0000] {taskinstance.py:2191} INFO - Executing <Task(BashOperator): collect_weather_data> on 2025-06-28 22:07:54.066304+00:00
+[2025-06-28T22:16:32.431+0000] {standard_task_runner.py:60} INFO - Started process 171 to run task
+[2025-06-28T22:16:32.436+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'flight_data_collection', 'collect_weather_data', 'manual__2025-06-28T22:07:54.066304+00:00', '--job-id', '28', '--raw', '--subdir', 'DAGS_FOLDER/collect_flight_data_dag.py', '--cfg-path', '/tmp/tmp_3y5km6s']
+[2025-06-28T22:16:32.440+0000] {standard_task_runner.py:88} INFO - Job 28: Subtask collect_weather_data
+[2025-06-28T22:16:32.518+0000] {task_command.py:423} INFO - Running <TaskInstance: flight_data_collection.collect_weather_data manual__2025-06-28T22:07:54.066304+00:00 [running]> on host 71d62f5fcbf9
+[2025-06-28T22:16:32.636+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='flight_data_collection' AIRFLOW_CTX_TASK_ID='collect_weather_data' AIRFLOW_CTX_EXECUTION_DATE='2025-06-28T22:07:54.066304+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-06-28T22:07:54.066304+00:00'
+[2025-06-28T22:16:32.637+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-06-28T22:16:32.638+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'python /opt/airflow/scripts/get_weather_data.py']
+[2025-06-28T22:16:32.658+0000] {subprocess.py:86} INFO - Output:
+[2025-06-28T22:16:42.720+0000] {subprocess.py:93} INFO - ✅ Table weather_data vérifiée/créée dans PostgreSQL.
+[2025-06-28T22:16:42.720+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:42.721+0000] {subprocess.py:93} INFO - --- Récupération des données météo pour le 2025-06-28 ---
+[2025-06-28T22:16:42.721+0000] {subprocess.py:93} INFO -   Collecte météo pour LAX (Lat: 33.9416, Lon: -118.4085)
+[2025-06-28T22:16:42.721+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:42.722+0000] {subprocess.py:93} INFO - Requête URL pour la météo : https://archive-api.open-meteo.com/v1/archive avec lat=33.9416, lon=-118.4085, du 2025-06-28 au 2025-06-28
+[2025-06-28T22:16:42.722+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Météo : 200
+[2025-06-28T22:16:42.723+0000] {subprocess.py:93} INFO - ✅ Données météorologiques sauvegardées dans PostgreSQL.
+[2025-06-28T22:16:42.723+0000] {subprocess.py:93} INFO -   Collecte météo pour LHR (Lat: 51.47, Lon: -0.4543)
+[2025-06-28T22:16:42.723+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:42.724+0000] {subprocess.py:93} INFO - Requête URL pour la météo : https://archive-api.open-meteo.com/v1/archive avec lat=51.47, lon=-0.4543, du 2025-06-28 au 2025-06-28
+[2025-06-28T22:16:42.724+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Météo : 200
+[2025-06-28T22:16:42.724+0000] {subprocess.py:93} INFO - ✅ Données météorologiques sauvegardées dans PostgreSQL.
+[2025-06-28T22:16:42.724+0000] {subprocess.py:93} INFO -   Collecte météo pour FRA (Lat: 50.0333, Lon: 8.5706)
+[2025-06-28T22:16:42.725+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:42.725+0000] {subprocess.py:93} INFO - Requête URL pour la météo : https://archive-api.open-meteo.com/v1/archive avec lat=50.0333, lon=8.5706, du 2025-06-28 au 2025-06-28
+[2025-06-28T22:16:42.725+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Météo : 200
+[2025-06-28T22:16:42.725+0000] {subprocess.py:93} INFO - ✅ Données météorologiques sauvegardées dans PostgreSQL.
+[2025-06-28T22:16:42.726+0000] {subprocess.py:93} INFO -   Collecte météo pour MUC (Lat: 48.3538, Lon: 11.7861)
+[2025-06-28T22:16:42.726+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:42.726+0000] {subprocess.py:93} INFO - Requête URL pour la météo : https://archive-api.open-meteo.com/v1/archive avec lat=48.3538, lon=11.7861, du 2025-06-28 au 2025-06-28
+[2025-06-28T22:16:42.726+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Météo : 200
+[2025-06-28T22:16:42.727+0000] {subprocess.py:93} INFO - ✅ Données météorologiques sauvegardées dans PostgreSQL.
+[2025-06-28T22:16:42.727+0000] {subprocess.py:93} INFO -   Collecte météo pour DUS (Lat: 51.2895, Lon: 6.7667)
+[2025-06-28T22:16:42.727+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:42.727+0000] {subprocess.py:93} INFO - Requête URL pour la météo : https://archive-api.open-meteo.com/v1/archive avec lat=51.2895, lon=6.7667, du 2025-06-28 au 2025-06-28
+[2025-06-28T22:16:42.728+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Météo : 200
+[2025-06-28T22:16:42.728+0000] {subprocess.py:93} INFO - ✅ Données météorologiques sauvegardées dans PostgreSQL.
+[2025-06-28T22:16:42.728+0000] {subprocess.py:93} INFO -   Collecte météo pour JFK (Lat: 40.6413, Lon: -73.7781)
+[2025-06-28T22:16:42.728+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:42.729+0000] {subprocess.py:93} INFO - Requête URL pour la météo : https://archive-api.open-meteo.com/v1/archive avec lat=40.6413, lon=-73.7781, du 2025-06-28 au 2025-06-28
+[2025-06-28T22:16:42.729+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Météo : 200
+[2025-06-28T22:16:42.730+0000] {subprocess.py:93} INFO - ✅ Données météorologiques sauvegardées dans PostgreSQL.
+[2025-06-28T22:16:42.730+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:42.730+0000] {subprocess.py:93} INFO - --- Récupération des données météo pour le 2025-06-27 ---
+[2025-06-28T22:16:42.730+0000] {subprocess.py:93} INFO -   Collecte météo pour LAX (Lat: 33.9416, Lon: -118.4085)
+[2025-06-28T22:16:42.731+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:42.731+0000] {subprocess.py:93} INFO - Requête URL pour la météo : https://archive-api.open-meteo.com/v1/archive avec lat=33.9416, lon=-118.4085, du 2025-06-27 au 2025-06-27
+[2025-06-28T22:16:42.731+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Météo : 200
+[2025-06-28T22:16:42.731+0000] {subprocess.py:93} INFO - ✅ Données météorologiques sauvegardées dans PostgreSQL.
+[2025-06-28T22:16:42.732+0000] {subprocess.py:93} INFO -   Collecte météo pour LHR (Lat: 51.47, Lon: -0.4543)
+[2025-06-28T22:16:42.732+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:42.732+0000] {subprocess.py:93} INFO - Requête URL pour la météo : https://archive-api.open-meteo.com/v1/archive avec lat=51.47, lon=-0.4543, du 2025-06-27 au 2025-06-27
+[2025-06-28T22:16:42.732+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Météo : 200
+[2025-06-28T22:16:42.733+0000] {subprocess.py:93} INFO - ✅ Données météorologiques sauvegardées dans PostgreSQL.
+[2025-06-28T22:16:42.733+0000] {subprocess.py:93} INFO -   Collecte météo pour FRA (Lat: 50.0333, Lon: 8.5706)
+[2025-06-28T22:16:42.733+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:42.734+0000] {subprocess.py:93} INFO - Requête URL pour la météo : https://archive-api.open-meteo.com/v1/archive avec lat=50.0333, lon=8.5706, du 2025-06-27 au 2025-06-27
+[2025-06-28T22:16:42.734+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Météo : 200
+[2025-06-28T22:16:42.734+0000] {subprocess.py:93} INFO - ✅ Données météorologiques sauvegardées dans PostgreSQL.
+[2025-06-28T22:16:42.734+0000] {subprocess.py:93} INFO -   Collecte météo pour MUC (Lat: 48.3538, Lon: 11.7861)
+[2025-06-28T22:16:42.735+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:42.735+0000] {subprocess.py:93} INFO - Requête URL pour la météo : https://archive-api.open-meteo.com/v1/archive avec lat=48.3538, lon=11.7861, du 2025-06-27 au 2025-06-27
+[2025-06-28T22:16:42.735+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Météo : 200
+[2025-06-28T22:16:42.736+0000] {subprocess.py:93} INFO - ✅ Données météorologiques sauvegardées dans PostgreSQL.
+[2025-06-28T22:16:42.736+0000] {subprocess.py:93} INFO -   Collecte météo pour DUS (Lat: 51.2895, Lon: 6.7667)
+[2025-06-28T22:16:42.736+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:42.737+0000] {subprocess.py:93} INFO - Requête URL pour la météo : https://archive-api.open-meteo.com/v1/archive avec lat=51.2895, lon=6.7667, du 2025-06-27 au 2025-06-27
+[2025-06-28T22:16:42.737+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Météo : 200
+[2025-06-28T22:16:42.737+0000] {subprocess.py:93} INFO - ✅ Données météorologiques sauvegardées dans PostgreSQL.
+[2025-06-28T22:16:42.737+0000] {subprocess.py:93} INFO -   Collecte météo pour JFK (Lat: 40.6413, Lon: -73.7781)
+[2025-06-28T22:16:42.738+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:42.738+0000] {subprocess.py:93} INFO - Requête URL pour la météo : https://archive-api.open-meteo.com/v1/archive avec lat=40.6413, lon=-73.7781, du 2025-06-27 au 2025-06-27
+[2025-06-28T22:16:42.738+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Météo : 200
+[2025-06-28T22:16:42.738+0000] {subprocess.py:93} INFO - ✅ Données météorologiques sauvegardées dans PostgreSQL.
+[2025-06-28T22:16:42.739+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:42.739+0000] {subprocess.py:93} INFO - --- Récupération des données météo pour le 2025-06-26 ---
+[2025-06-28T22:16:42.739+0000] {subprocess.py:93} INFO -   Collecte météo pour LAX (Lat: 33.9416, Lon: -118.4085)
+[2025-06-28T22:16:42.739+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:42.740+0000] {subprocess.py:93} INFO - Requête URL pour la météo : https://archive-api.open-meteo.com/v1/archive avec lat=33.9416, lon=-118.4085, du 2025-06-26 au 2025-06-26
+[2025-06-28T22:16:42.740+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Météo : 200
+[2025-06-28T22:16:42.740+0000] {subprocess.py:93} INFO - ✅ Données météorologiques sauvegardées dans PostgreSQL.
+[2025-06-28T22:16:42.740+0000] {subprocess.py:93} INFO -   Collecte météo pour LHR (Lat: 51.47, Lon: -0.4543)
+[2025-06-28T22:16:42.741+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:42.741+0000] {subprocess.py:93} INFO - Requête URL pour la météo : https://archive-api.open-meteo.com/v1/archive avec lat=51.47, lon=-0.4543, du 2025-06-26 au 2025-06-26
+[2025-06-28T22:16:42.741+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Météo : 200
+[2025-06-28T22:16:42.742+0000] {subprocess.py:93} INFO - ✅ Données météorologiques sauvegardées dans PostgreSQL.
+[2025-06-28T22:16:42.742+0000] {subprocess.py:93} INFO -   Collecte météo pour FRA (Lat: 50.0333, Lon: 8.5706)
+[2025-06-28T22:16:42.742+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:42.742+0000] {subprocess.py:93} INFO - Requête URL pour la météo : https://archive-api.open-meteo.com/v1/archive avec lat=50.0333, lon=8.5706, du 2025-06-26 au 2025-06-26
+[2025-06-28T22:16:42.743+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Météo : 200
+[2025-06-28T22:16:42.743+0000] {subprocess.py:93} INFO - ✅ Données météorologiques sauvegardées dans PostgreSQL.
+[2025-06-28T22:16:42.743+0000] {subprocess.py:93} INFO -   Collecte météo pour MUC (Lat: 48.3538, Lon: 11.7861)
+[2025-06-28T22:16:42.743+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:42.744+0000] {subprocess.py:93} INFO - Requête URL pour la météo : https://archive-api.open-meteo.com/v1/archive avec lat=48.3538, lon=11.7861, du 2025-06-26 au 2025-06-26
+[2025-06-28T22:16:42.744+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Météo : 200
+[2025-06-28T22:16:42.744+0000] {subprocess.py:93} INFO - ✅ Données météorologiques sauvegardées dans PostgreSQL.
+[2025-06-28T22:16:42.744+0000] {subprocess.py:93} INFO -   Collecte météo pour DUS (Lat: 51.2895, Lon: 6.7667)
+[2025-06-28T22:16:42.745+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:42.745+0000] {subprocess.py:93} INFO - Requête URL pour la météo : https://archive-api.open-meteo.com/v1/archive avec lat=51.2895, lon=6.7667, du 2025-06-26 au 2025-06-26
+[2025-06-28T22:16:42.745+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Météo : 200
+[2025-06-28T22:16:42.745+0000] {subprocess.py:93} INFO - ✅ Données météorologiques sauvegardées dans PostgreSQL.
+[2025-06-28T22:16:42.746+0000] {subprocess.py:93} INFO -   Collecte météo pour JFK (Lat: 40.6413, Lon: -73.7781)
+[2025-06-28T22:16:42.746+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:42.746+0000] {subprocess.py:93} INFO - Requête URL pour la météo : https://archive-api.open-meteo.com/v1/archive avec lat=40.6413, lon=-73.7781, du 2025-06-26 au 2025-06-26
+[2025-06-28T22:16:42.747+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Météo : 200
+[2025-06-28T22:16:42.747+0000] {subprocess.py:93} INFO - ✅ Données météorologiques sauvegardées dans PostgreSQL.
+[2025-06-28T22:16:42.747+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:42.748+0000] {subprocess.py:93} INFO - --- Récupération des données météo pour le 2025-06-25 ---
+[2025-06-28T22:16:42.748+0000] {subprocess.py:93} INFO -   Collecte météo pour LAX (Lat: 33.9416, Lon: -118.4085)
+[2025-06-28T22:16:42.749+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:42.749+0000] {subprocess.py:93} INFO - Requête URL pour la météo : https://archive-api.open-meteo.com/v1/archive avec lat=33.9416, lon=-118.4085, du 2025-06-25 au 2025-06-25
+[2025-06-28T22:16:42.749+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Météo : 200
+[2025-06-28T22:16:42.749+0000] {subprocess.py:93} INFO - ✅ Données météorologiques sauvegardées dans PostgreSQL.
+[2025-06-28T22:16:42.750+0000] {subprocess.py:93} INFO -   Collecte météo pour LHR (Lat: 51.47, Lon: -0.4543)
+[2025-06-28T22:16:42.750+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:42.750+0000] {subprocess.py:93} INFO - Requête URL pour la météo : https://archive-api.open-meteo.com/v1/archive avec lat=51.47, lon=-0.4543, du 2025-06-25 au 2025-06-25
+[2025-06-28T22:16:42.750+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Météo : 200
+[2025-06-28T22:16:42.751+0000] {subprocess.py:93} INFO - ✅ Données météorologiques sauvegardées dans PostgreSQL.
+[2025-06-28T22:16:42.751+0000] {subprocess.py:93} INFO -   Collecte météo pour FRA (Lat: 50.0333, Lon: 8.5706)
+[2025-06-28T22:16:42.751+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:42.751+0000] {subprocess.py:93} INFO - Requête URL pour la météo : https://archive-api.open-meteo.com/v1/archive avec lat=50.0333, lon=8.5706, du 2025-06-25 au 2025-06-25
+[2025-06-28T22:16:42.752+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Météo : 200
+[2025-06-28T22:16:42.752+0000] {subprocess.py:93} INFO - ✅ Données météorologiques sauvegardées dans PostgreSQL.
+[2025-06-28T22:16:42.752+0000] {subprocess.py:93} INFO -   Collecte météo pour MUC (Lat: 48.3538, Lon: 11.7861)
+[2025-06-28T22:16:42.752+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:42.753+0000] {subprocess.py:93} INFO - Requête URL pour la météo : https://archive-api.open-meteo.com/v1/archive avec lat=48.3538, lon=11.7861, du 2025-06-25 au 2025-06-25
+[2025-06-28T22:16:42.753+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Météo : 200
+[2025-06-28T22:16:42.753+0000] {subprocess.py:93} INFO - ✅ Données météorologiques sauvegardées dans PostgreSQL.
+[2025-06-28T22:16:42.753+0000] {subprocess.py:93} INFO -   Collecte météo pour DUS (Lat: 51.2895, Lon: 6.7667)
+[2025-06-28T22:16:42.754+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:42.754+0000] {subprocess.py:93} INFO - Requête URL pour la météo : https://archive-api.open-meteo.com/v1/archive avec lat=51.2895, lon=6.7667, du 2025-06-25 au 2025-06-25
+[2025-06-28T22:16:42.754+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Météo : 200
+[2025-06-28T22:16:42.754+0000] {subprocess.py:93} INFO - ✅ Données météorologiques sauvegardées dans PostgreSQL.
+[2025-06-28T22:16:42.755+0000] {subprocess.py:93} INFO -   Collecte météo pour JFK (Lat: 40.6413, Lon: -73.7781)
+[2025-06-28T22:16:42.755+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:42.755+0000] {subprocess.py:93} INFO - Requête URL pour la météo : https://archive-api.open-meteo.com/v1/archive avec lat=40.6413, lon=-73.7781, du 2025-06-25 au 2025-06-25
+[2025-06-28T22:16:42.756+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Météo : 200
+[2025-06-28T22:16:42.756+0000] {subprocess.py:93} INFO - ✅ Données météorologiques sauvegardées dans PostgreSQL.
+[2025-06-28T22:16:42.756+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:42.756+0000] {subprocess.py:93} INFO - --- Récupération des données météo pour le 2025-06-24 ---
+[2025-06-28T22:16:42.757+0000] {subprocess.py:93} INFO -   Collecte météo pour LAX (Lat: 33.9416, Lon: -118.4085)
+[2025-06-28T22:16:42.757+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:42.757+0000] {subprocess.py:93} INFO - Requête URL pour la météo : https://archive-api.open-meteo.com/v1/archive avec lat=33.9416, lon=-118.4085, du 2025-06-24 au 2025-06-24
+[2025-06-28T22:16:42.757+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Météo : 200
+[2025-06-28T22:16:42.758+0000] {subprocess.py:93} INFO - ✅ Données météorologiques sauvegardées dans PostgreSQL.
+[2025-06-28T22:16:42.758+0000] {subprocess.py:93} INFO -   Collecte météo pour LHR (Lat: 51.47, Lon: -0.4543)
+[2025-06-28T22:16:42.758+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:42.758+0000] {subprocess.py:93} INFO - Requête URL pour la météo : https://archive-api.open-meteo.com/v1/archive avec lat=51.47, lon=-0.4543, du 2025-06-24 au 2025-06-24
+[2025-06-28T22:16:49.107+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Météo : 200
+[2025-06-28T22:16:49.108+0000] {subprocess.py:93} INFO - ✅ Données météorologiques sauvegardées dans PostgreSQL.
+[2025-06-28T22:16:49.108+0000] {subprocess.py:93} INFO -   Collecte météo pour FRA (Lat: 50.0333, Lon: 8.5706)
+[2025-06-28T22:16:49.108+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:49.109+0000] {subprocess.py:93} INFO - Requête URL pour la météo : https://archive-api.open-meteo.com/v1/archive avec lat=50.0333, lon=8.5706, du 2025-06-24 au 2025-06-24
+[2025-06-28T22:16:49.109+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Météo : 200
+[2025-06-28T22:16:49.109+0000] {subprocess.py:93} INFO - ✅ Données météorologiques sauvegardées dans PostgreSQL.
+[2025-06-28T22:16:49.109+0000] {subprocess.py:93} INFO -   Collecte météo pour MUC (Lat: 48.3538, Lon: 11.7861)
+[2025-06-28T22:16:49.109+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:49.110+0000] {subprocess.py:93} INFO - Requête URL pour la météo : https://archive-api.open-meteo.com/v1/archive avec lat=48.3538, lon=11.7861, du 2025-06-24 au 2025-06-24
+[2025-06-28T22:16:49.110+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Météo : 200
+[2025-06-28T22:16:49.110+0000] {subprocess.py:93} INFO - ✅ Données météorologiques sauvegardées dans PostgreSQL.
+[2025-06-28T22:16:49.110+0000] {subprocess.py:93} INFO -   Collecte météo pour DUS (Lat: 51.2895, Lon: 6.7667)
+[2025-06-28T22:16:49.110+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:49.110+0000] {subprocess.py:93} INFO - Requête URL pour la météo : https://archive-api.open-meteo.com/v1/archive avec lat=51.2895, lon=6.7667, du 2025-06-24 au 2025-06-24
+[2025-06-28T22:16:49.111+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Météo : 200
+[2025-06-28T22:16:49.111+0000] {subprocess.py:93} INFO - ✅ Données météorologiques sauvegardées dans PostgreSQL.
+[2025-06-28T22:16:49.111+0000] {subprocess.py:93} INFO -   Collecte météo pour JFK (Lat: 40.6413, Lon: -73.7781)
+[2025-06-28T22:16:49.111+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:49.111+0000] {subprocess.py:93} INFO - Requête URL pour la météo : https://archive-api.open-meteo.com/v1/archive avec lat=40.6413, lon=-73.7781, du 2025-06-24 au 2025-06-24
+[2025-06-28T22:16:49.112+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Météo : 200
+[2025-06-28T22:16:49.112+0000] {subprocess.py:93} INFO - ✅ Données météorologiques sauvegardées dans PostgreSQL.
+[2025-06-28T22:16:49.112+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:49.112+0000] {subprocess.py:93} INFO - --- Récupération des données météo pour le 2025-06-23 ---
+[2025-06-28T22:16:49.112+0000] {subprocess.py:93} INFO -   Collecte météo pour LAX (Lat: 33.9416, Lon: -118.4085)
+[2025-06-28T22:16:49.113+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:49.113+0000] {subprocess.py:93} INFO - Requête URL pour la météo : https://archive-api.open-meteo.com/v1/archive avec lat=33.9416, lon=-118.4085, du 2025-06-23 au 2025-06-23
+[2025-06-28T22:16:49.113+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Météo : 200
+[2025-06-28T22:16:49.113+0000] {subprocess.py:93} INFO - ✅ Données météorologiques sauvegardées dans PostgreSQL.
+[2025-06-28T22:16:49.113+0000] {subprocess.py:93} INFO -   Collecte météo pour LHR (Lat: 51.47, Lon: -0.4543)
+[2025-06-28T22:16:49.113+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:49.114+0000] {subprocess.py:93} INFO - Requête URL pour la météo : https://archive-api.open-meteo.com/v1/archive avec lat=51.47, lon=-0.4543, du 2025-06-23 au 2025-06-23
+[2025-06-28T22:16:49.114+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Météo : 200
+[2025-06-28T22:16:49.114+0000] {subprocess.py:93} INFO - ✅ Données météorologiques sauvegardées dans PostgreSQL.
+[2025-06-28T22:16:49.114+0000] {subprocess.py:93} INFO -   Collecte météo pour FRA (Lat: 50.0333, Lon: 8.5706)
+[2025-06-28T22:16:49.114+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:49.114+0000] {subprocess.py:93} INFO - Requête URL pour la météo : https://archive-api.open-meteo.com/v1/archive avec lat=50.0333, lon=8.5706, du 2025-06-23 au 2025-06-23
+[2025-06-28T22:16:49.115+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Météo : 200
+[2025-06-28T22:16:49.115+0000] {subprocess.py:93} INFO - ✅ Données météorologiques sauvegardées dans PostgreSQL.
+[2025-06-28T22:16:49.115+0000] {subprocess.py:93} INFO -   Collecte météo pour MUC (Lat: 48.3538, Lon: 11.7861)
+[2025-06-28T22:16:49.115+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:49.115+0000] {subprocess.py:93} INFO - Requête URL pour la météo : https://archive-api.open-meteo.com/v1/archive avec lat=48.3538, lon=11.7861, du 2025-06-23 au 2025-06-23
+[2025-06-28T22:16:49.116+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Météo : 200
+[2025-06-28T22:16:49.116+0000] {subprocess.py:93} INFO - ✅ Données météorologiques sauvegardées dans PostgreSQL.
+[2025-06-28T22:16:49.116+0000] {subprocess.py:93} INFO -   Collecte météo pour DUS (Lat: 51.2895, Lon: 6.7667)
+[2025-06-28T22:16:49.116+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:49.116+0000] {subprocess.py:93} INFO - Requête URL pour la météo : https://archive-api.open-meteo.com/v1/archive avec lat=51.2895, lon=6.7667, du 2025-06-23 au 2025-06-23
+[2025-06-28T22:16:49.117+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Météo : 200
+[2025-06-28T22:16:49.117+0000] {subprocess.py:93} INFO - ✅ Données météorologiques sauvegardées dans PostgreSQL.
+[2025-06-28T22:16:49.117+0000] {subprocess.py:93} INFO -   Collecte météo pour JFK (Lat: 40.6413, Lon: -73.7781)
+[2025-06-28T22:16:49.117+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:49.117+0000] {subprocess.py:93} INFO - Requête URL pour la météo : https://archive-api.open-meteo.com/v1/archive avec lat=40.6413, lon=-73.7781, du 2025-06-23 au 2025-06-23
+[2025-06-28T22:16:49.118+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Météo : 200
+[2025-06-28T22:16:49.118+0000] {subprocess.py:93} INFO - ✅ Données météorologiques sauvegardées dans PostgreSQL.
+[2025-06-28T22:16:49.118+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:49.118+0000] {subprocess.py:93} INFO - --- Récupération des données météo pour le 2025-06-22 ---
+[2025-06-28T22:16:49.118+0000] {subprocess.py:93} INFO -   Collecte météo pour LAX (Lat: 33.9416, Lon: -118.4085)
+[2025-06-28T22:16:49.118+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:49.119+0000] {subprocess.py:93} INFO - Requête URL pour la météo : https://archive-api.open-meteo.com/v1/archive avec lat=33.9416, lon=-118.4085, du 2025-06-22 au 2025-06-22
+[2025-06-28T22:16:49.119+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Météo : 200
+[2025-06-28T22:16:49.119+0000] {subprocess.py:93} INFO - ✅ Données météorologiques sauvegardées dans PostgreSQL.
+[2025-06-28T22:16:49.119+0000] {subprocess.py:93} INFO -   Collecte météo pour LHR (Lat: 51.47, Lon: -0.4543)
+[2025-06-28T22:16:49.119+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:49.120+0000] {subprocess.py:93} INFO - Requête URL pour la météo : https://archive-api.open-meteo.com/v1/archive avec lat=51.47, lon=-0.4543, du 2025-06-22 au 2025-06-22
+[2025-06-28T22:16:49.120+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Météo : 200
+[2025-06-28T22:16:49.120+0000] {subprocess.py:93} INFO - ✅ Données météorologiques sauvegardées dans PostgreSQL.
+[2025-06-28T22:16:49.120+0000] {subprocess.py:93} INFO -   Collecte météo pour FRA (Lat: 50.0333, Lon: 8.5706)
+[2025-06-28T22:16:49.120+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:49.121+0000] {subprocess.py:93} INFO - Requête URL pour la météo : https://archive-api.open-meteo.com/v1/archive avec lat=50.0333, lon=8.5706, du 2025-06-22 au 2025-06-22
+[2025-06-28T22:16:49.121+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Météo : 200
+[2025-06-28T22:16:49.121+0000] {subprocess.py:93} INFO - ✅ Données météorologiques sauvegardées dans PostgreSQL.
+[2025-06-28T22:16:49.121+0000] {subprocess.py:93} INFO -   Collecte météo pour MUC (Lat: 48.3538, Lon: 11.7861)
+[2025-06-28T22:16:49.121+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:49.121+0000] {subprocess.py:93} INFO - Requête URL pour la météo : https://archive-api.open-meteo.com/v1/archive avec lat=48.3538, lon=11.7861, du 2025-06-22 au 2025-06-22
+[2025-06-28T22:16:49.122+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Météo : 200
+[2025-06-28T22:16:49.122+0000] {subprocess.py:93} INFO - ✅ Données météorologiques sauvegardées dans PostgreSQL.
+[2025-06-28T22:16:49.122+0000] {subprocess.py:93} INFO -   Collecte météo pour DUS (Lat: 51.2895, Lon: 6.7667)
+[2025-06-28T22:16:49.122+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:49.122+0000] {subprocess.py:93} INFO - Requête URL pour la météo : https://archive-api.open-meteo.com/v1/archive avec lat=51.2895, lon=6.7667, du 2025-06-22 au 2025-06-22
+[2025-06-28T22:16:49.123+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Météo : 200
+[2025-06-28T22:16:49.123+0000] {subprocess.py:93} INFO - ✅ Données météorologiques sauvegardées dans PostgreSQL.
+[2025-06-28T22:16:49.123+0000] {subprocess.py:93} INFO -   Collecte météo pour JFK (Lat: 40.6413, Lon: -73.7781)
+[2025-06-28T22:16:49.123+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:49.123+0000] {subprocess.py:93} INFO - Requête URL pour la météo : https://archive-api.open-meteo.com/v1/archive avec lat=40.6413, lon=-73.7781, du 2025-06-22 au 2025-06-22
+[2025-06-28T22:16:49.123+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Météo : 200
+[2025-06-28T22:16:49.124+0000] {subprocess.py:93} INFO - ✅ Données météorologiques sauvegardées dans PostgreSQL.
+[2025-06-28T22:16:49.124+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:16:49.124+0000] {subprocess.py:93} INFO - --- Fin de la collecte des données météorologiques. ---
+[2025-06-28T22:16:49.141+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2025-06-28T22:16:49.175+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=flight_data_collection, task_id=collect_weather_data, execution_date=20250628T220754, start_date=20250628T221632, end_date=20250628T221649
+[2025-06-28T22:16:49.224+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2025-06-28T22:16:49.248+0000] {taskinstance.py:3280} INFO - 1 downstream tasks scheduled from follow-on schedule check

@@ -1,0 +1,61 @@
+[2025-07-08T07:37:50.335+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: collect_flight_data_dag_new.collect_weather_data scheduled__2025-07-07T00:00:00+00:00 [queued]>
+[2025-07-08T07:37:50.347+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: collect_flight_data_dag_new.collect_weather_data scheduled__2025-07-07T00:00:00+00:00 [queued]>
+[2025-07-08T07:37:50.347+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 2
+[2025-07-08T07:37:50.368+0000] {taskinstance.py:2191} INFO - Executing <Task(BashOperator): collect_weather_data> on 2025-07-07 00:00:00+00:00
+[2025-07-08T07:37:50.376+0000] {standard_task_runner.py:60} INFO - Started process 205 to run task
+[2025-07-08T07:37:50.383+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'collect_flight_data_dag_new', 'collect_weather_data', 'scheduled__2025-07-07T00:00:00+00:00', '--job-id', '377', '--raw', '--subdir', 'DAGS_FOLDER/collect_flight_data_dag_new.py', '--cfg-path', '/tmp/tmptf1rh59l']
+[2025-07-08T07:37:50.386+0000] {standard_task_runner.py:88} INFO - Job 377: Subtask collect_weather_data
+[2025-07-08T07:37:50.462+0000] {task_command.py:423} INFO - Running <TaskInstance: collect_flight_data_dag_new.collect_weather_data scheduled__2025-07-07T00:00:00+00:00 [running]> on host f8e944b3e2c8
+[2025-07-08T07:37:50.595+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='collect_flight_data_dag_new' AIRFLOW_CTX_TASK_ID='collect_weather_data' AIRFLOW_CTX_EXECUTION_DATE='2025-07-07T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-07-07T00:00:00+00:00'
+[2025-07-08T07:37:50.596+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-07-08T07:37:50.597+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'python /opt/airflow/scripts/get_weather_data.py']
+[2025-07-08T07:37:50.616+0000] {subprocess.py:86} INFO - Output:
+[2025-07-08T07:37:55.607+0000] {subprocess.py:93} INFO - ✅ Connexion à la base de données PostgreSQL établie.
+[2025-07-08T07:37:55.608+0000] {subprocess.py:93} INFO - ✅ Table PostgreSQL `weather_data` vérifiée/créée avec contrainte unique.
+[2025-07-08T07:37:55.609+0000] {subprocess.py:93} INFO - ℹ️ Variable d'environnement AIRFLOW_EXECUTION_DATE non trouvée. Utilisation de la date d'hier UTC.
+[2025-07-08T07:37:55.609+0000] {subprocess.py:93} INFO - La date de collecte météo déterminée est : 2025-07-07 (J-1 par rapport à l'exécution du DAG)
+[2025-07-08T07:37:55.609+0000] {subprocess.py:93} INFO - 
+[2025-07-08T07:37:55.610+0000] {subprocess.py:93} INFO - --- Début de la récupération des données météorologiques pour le 2025-07-07 (J-1) ---
+[2025-07-08T07:37:55.610+0000] {subprocess.py:93} INFO - Aéroports à traiter : FRA, JFK, LAX, LHR, MUC, BER, CDG, DUS, ZMU, HND, SFO, FCO
+[2025-07-08T07:37:55.611+0000] {subprocess.py:93} INFO - ➡️ Récupération météo : FRA pour le 2025-07-07
+[2025-07-08T07:37:55.611+0000] {subprocess.py:93} INFO - ✅ Connexion à la base de données PostgreSQL établie.
+[2025-07-08T07:37:55.611+0000] {subprocess.py:93} INFO - ✅ Tentative d'insertion/mise à jour de 1 enregistrements météo pour FRA. Les doublons existants ont été ignorés.
+[2025-07-08T07:37:55.612+0000] {subprocess.py:93} INFO - ➡️ Récupération météo : JFK pour le 2025-07-07
+[2025-07-08T07:37:55.612+0000] {subprocess.py:93} INFO - ✅ Connexion à la base de données PostgreSQL établie.
+[2025-07-08T07:37:55.613+0000] {subprocess.py:93} INFO - ✅ Tentative d'insertion/mise à jour de 1 enregistrements météo pour JFK. Les doublons existants ont été ignorés.
+[2025-07-08T07:37:55.613+0000] {subprocess.py:93} INFO - ➡️ Récupération météo : LAX pour le 2025-07-07
+[2025-07-08T07:37:55.613+0000] {subprocess.py:93} INFO - ✅ Connexion à la base de données PostgreSQL établie.
+[2025-07-08T07:37:55.614+0000] {subprocess.py:93} INFO - ✅ Tentative d'insertion/mise à jour de 1 enregistrements météo pour LAX. Les doublons existants ont été ignorés.
+[2025-07-08T07:37:55.614+0000] {subprocess.py:93} INFO - ➡️ Récupération météo : LHR pour le 2025-07-07
+[2025-07-08T07:37:55.614+0000] {subprocess.py:93} INFO - ✅ Connexion à la base de données PostgreSQL établie.
+[2025-07-08T07:37:55.615+0000] {subprocess.py:93} INFO - ✅ Tentative d'insertion/mise à jour de 1 enregistrements météo pour LHR. Les doublons existants ont été ignorés.
+[2025-07-08T07:37:55.615+0000] {subprocess.py:93} INFO - ➡️ Récupération météo : MUC pour le 2025-07-07
+[2025-07-08T07:37:55.615+0000] {subprocess.py:93} INFO - ✅ Connexion à la base de données PostgreSQL établie.
+[2025-07-08T07:37:55.616+0000] {subprocess.py:93} INFO - ✅ Tentative d'insertion/mise à jour de 1 enregistrements météo pour MUC. Les doublons existants ont été ignorés.
+[2025-07-08T07:37:55.616+0000] {subprocess.py:93} INFO - ➡️ Récupération météo : BER pour le 2025-07-07
+[2025-07-08T07:37:55.617+0000] {subprocess.py:93} INFO - ✅ Connexion à la base de données PostgreSQL établie.
+[2025-07-08T07:37:55.617+0000] {subprocess.py:93} INFO - ✅ Tentative d'insertion/mise à jour de 1 enregistrements météo pour BER. Les doublons existants ont été ignorés.
+[2025-07-08T07:37:55.617+0000] {subprocess.py:93} INFO - ➡️ Récupération météo : CDG pour le 2025-07-07
+[2025-07-08T07:37:55.618+0000] {subprocess.py:93} INFO - ✅ Connexion à la base de données PostgreSQL établie.
+[2025-07-08T07:37:55.618+0000] {subprocess.py:93} INFO - ✅ Tentative d'insertion/mise à jour de 1 enregistrements météo pour CDG. Les doublons existants ont été ignorés.
+[2025-07-08T07:37:55.618+0000] {subprocess.py:93} INFO - ➡️ Récupération météo : DUS pour le 2025-07-07
+[2025-07-08T07:37:55.619+0000] {subprocess.py:93} INFO - ✅ Connexion à la base de données PostgreSQL établie.
+[2025-07-08T07:37:55.619+0000] {subprocess.py:93} INFO - ✅ Tentative d'insertion/mise à jour de 1 enregistrements météo pour DUS. Les doublons existants ont été ignorés.
+[2025-07-08T07:37:55.619+0000] {subprocess.py:93} INFO - ➡️ Récupération météo : ZMU pour le 2025-07-07
+[2025-07-08T07:37:55.620+0000] {subprocess.py:93} INFO - ✅ Connexion à la base de données PostgreSQL établie.
+[2025-07-08T07:37:55.620+0000] {subprocess.py:93} INFO - ✅ Tentative d'insertion/mise à jour de 1 enregistrements météo pour ZMU. Les doublons existants ont été ignorés.
+[2025-07-08T07:37:55.621+0000] {subprocess.py:93} INFO - ➡️ Récupération météo : HND pour le 2025-07-07
+[2025-07-08T07:37:55.621+0000] {subprocess.py:93} INFO - ✅ Connexion à la base de données PostgreSQL établie.
+[2025-07-08T07:37:55.622+0000] {subprocess.py:93} INFO - ✅ Tentative d'insertion/mise à jour de 1 enregistrements météo pour HND. Les doublons existants ont été ignorés.
+[2025-07-08T07:37:55.623+0000] {subprocess.py:93} INFO - ➡️ Récupération météo : SFO pour le 2025-07-07
+[2025-07-08T07:37:55.623+0000] {subprocess.py:93} INFO - ✅ Connexion à la base de données PostgreSQL établie.
+[2025-07-08T07:37:55.623+0000] {subprocess.py:93} INFO - ✅ Tentative d'insertion/mise à jour de 1 enregistrements météo pour SFO. Les doublons existants ont été ignorés.
+[2025-07-08T07:37:55.624+0000] {subprocess.py:93} INFO - ➡️ Récupération météo : FCO pour le 2025-07-07
+[2025-07-08T07:37:55.624+0000] {subprocess.py:93} INFO - ✅ Connexion à la base de données PostgreSQL établie.
+[2025-07-08T07:37:55.625+0000] {subprocess.py:93} INFO - ✅ Tentative d'insertion/mise à jour de 1 enregistrements météo pour FCO. Les doublons existants ont été ignorés.
+[2025-07-08T07:37:55.625+0000] {subprocess.py:93} INFO - 
+[2025-07-08T07:37:55.625+0000] {subprocess.py:93} INFO - ✅ Fin de la collecte des données météorologiques.
+[2025-07-08T07:37:55.684+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2025-07-08T07:37:55.731+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=collect_flight_data_dag_new, task_id=collect_weather_data, execution_date=20250707T000000, start_date=20250708T073750, end_date=20250708T073755
+[2025-07-08T07:37:55.784+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2025-07-08T07:37:55.836+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check

@@ -1,0 +1,1015 @@
+[2025-09-06T00:00:09.134+0000] {processor.py:161} INFO - Started process (PID=6608) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T00:00:09.135+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T00:00:09.136+0000] {logging_mixin.py:188} INFO - [2025-09-06T00:00:09.135+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T00:00:09.152+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T00:00:09.200+0000] {logging_mixin.py:188} INFO - [2025-09-06T00:00:09.200+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T00:00:09.222+0000] {logging_mixin.py:188} INFO - [2025-09-06T00:00:09.221+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T00:00:09.248+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.119 seconds
+[2025-09-06T00:00:39.758+0000] {processor.py:161} INFO - Started process (PID=6633) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T00:00:39.759+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T00:00:39.760+0000] {logging_mixin.py:188} INFO - [2025-09-06T00:00:39.760+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T00:00:39.775+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T00:00:39.810+0000] {logging_mixin.py:188} INFO - [2025-09-06T00:00:39.809+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T00:00:39.826+0000] {logging_mixin.py:188} INFO - [2025-09-06T00:00:39.825+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T00:00:39.851+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.097 seconds
+[2025-09-06T00:01:10.200+0000] {processor.py:161} INFO - Started process (PID=6658) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T00:01:10.201+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T00:01:10.202+0000] {logging_mixin.py:188} INFO - [2025-09-06T00:01:10.202+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T00:01:10.219+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T00:01:10.258+0000] {logging_mixin.py:188} INFO - [2025-09-06T00:01:10.257+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T00:01:10.278+0000] {logging_mixin.py:188} INFO - [2025-09-06T00:01:10.277+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T00:01:10.308+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.112 seconds
+[2025-09-06T00:01:40.683+0000] {processor.py:161} INFO - Started process (PID=6683) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T00:01:40.685+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T00:01:40.686+0000] {logging_mixin.py:188} INFO - [2025-09-06T00:01:40.686+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T00:01:40.701+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T00:01:40.742+0000] {logging_mixin.py:188} INFO - [2025-09-06T00:01:40.741+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T00:01:40.762+0000] {logging_mixin.py:188} INFO - [2025-09-06T00:01:40.761+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T00:01:40.791+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.112 seconds
+[2025-09-06T00:02:11.175+0000] {processor.py:161} INFO - Started process (PID=6708) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T00:02:11.177+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T00:02:11.178+0000] {logging_mixin.py:188} INFO - [2025-09-06T00:02:11.177+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T00:02:11.194+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T00:02:11.233+0000] {logging_mixin.py:188} INFO - [2025-09-06T00:02:11.232+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T00:02:11.252+0000] {logging_mixin.py:188} INFO - [2025-09-06T00:02:11.252+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T00:02:11.280+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.110 seconds
+[2025-09-06T00:02:41.640+0000] {processor.py:161} INFO - Started process (PID=6733) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T00:02:41.641+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T00:02:41.642+0000] {logging_mixin.py:188} INFO - [2025-09-06T00:02:41.642+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T00:02:41.658+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T00:02:41.698+0000] {logging_mixin.py:188} INFO - [2025-09-06T00:02:41.698+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T00:02:41.718+0000] {logging_mixin.py:188} INFO - [2025-09-06T00:02:41.718+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T00:02:41.750+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.115 seconds
+[2025-09-06T00:03:12.119+0000] {processor.py:161} INFO - Started process (PID=6758) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T00:03:12.121+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T00:03:12.122+0000] {logging_mixin.py:188} INFO - [2025-09-06T00:03:12.122+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T00:03:12.139+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T00:03:12.174+0000] {logging_mixin.py:188} INFO - [2025-09-06T00:03:12.174+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T00:03:12.192+0000] {logging_mixin.py:188} INFO - [2025-09-06T00:03:12.192+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T00:03:12.222+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.107 seconds
+[2025-09-06T22:50:14.575+0000] {processor.py:161} INFO - Started process (PID=177) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:50:14.577+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T22:50:14.578+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:50:14.578+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:50:14.596+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:50:14.686+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:50:14.685+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T22:50:14.727+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:50:14.727+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T22:50:14.763+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.192 seconds
+[2025-09-06T22:50:45.261+0000] {processor.py:161} INFO - Started process (PID=206) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:50:45.262+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T22:50:45.263+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:50:45.262+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:50:45.276+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:50:45.316+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:50:45.315+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T22:50:45.332+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:50:45.332+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T22:50:45.357+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.100 seconds
+[2025-09-06T22:51:15.797+0000] {processor.py:161} INFO - Started process (PID=231) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:51:15.799+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T22:51:15.801+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:51:15.800+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:51:15.821+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:51:15.854+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:51:15.853+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T22:51:15.871+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:51:15.870+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T22:51:15.895+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.110 seconds
+[2025-09-06T22:51:46.420+0000] {processor.py:161} INFO - Started process (PID=256) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:51:46.421+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T22:51:46.422+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:51:46.422+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:51:46.441+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:51:46.486+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:51:46.486+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T22:51:46.508+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:51:46.507+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T22:51:46.542+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.127 seconds
+[2025-09-06T22:52:16.946+0000] {processor.py:161} INFO - Started process (PID=290) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:52:16.948+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T22:52:16.949+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:52:16.949+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:52:16.965+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:52:17.005+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:52:17.005+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T22:52:17.025+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:52:17.025+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T22:52:17.054+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.112 seconds
+[2025-09-06T22:52:47.577+0000] {processor.py:161} INFO - Started process (PID=315) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:52:47.578+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T22:52:47.579+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:52:47.579+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:52:47.596+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:52:47.639+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:52:47.638+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T22:52:47.656+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:52:47.656+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T22:52:47.683+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.111 seconds
+[2025-09-06T22:53:18.065+0000] {processor.py:161} INFO - Started process (PID=340) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:53:18.067+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T22:53:18.068+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:53:18.067+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:53:18.087+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:53:18.135+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:53:18.135+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T22:53:18.153+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:53:18.153+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T22:53:18.198+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.138 seconds
+[2025-09-06T22:53:48.586+0000] {processor.py:161} INFO - Started process (PID=365) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:53:48.587+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T22:53:48.589+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:53:48.588+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:53:48.614+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:53:48.665+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:53:48.665+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T22:53:48.690+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:53:48.689+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T22:53:48.733+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.155 seconds
+[2025-09-06T22:54:19.132+0000] {processor.py:161} INFO - Started process (PID=390) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:54:19.133+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T22:54:19.135+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:54:19.134+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:54:19.150+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:54:19.185+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:54:19.185+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T22:54:19.204+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:54:19.204+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T22:54:19.232+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.105 seconds
+[2025-09-06T22:54:49.614+0000] {processor.py:161} INFO - Started process (PID=415) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:54:49.615+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T22:54:49.617+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:54:49.616+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:54:49.635+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:54:49.690+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:54:49.690+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T22:54:49.712+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:54:49.712+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T22:54:49.741+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.132 seconds
+[2025-09-06T22:55:20.183+0000] {processor.py:161} INFO - Started process (PID=457) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:55:20.184+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T22:55:20.185+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:55:20.184+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:55:20.201+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:55:20.238+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:55:20.238+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T22:55:20.257+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:55:20.256+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T22:55:20.298+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.119 seconds
+[2025-09-06T22:55:50.865+0000] {processor.py:161} INFO - Started process (PID=482) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:55:50.866+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T22:55:50.867+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:55:50.867+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:55:50.886+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:55:50.925+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:55:50.925+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T22:55:50.944+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:55:50.943+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T22:55:50.970+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.109 seconds
+[2025-09-06T22:56:21.345+0000] {processor.py:161} INFO - Started process (PID=507) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:56:21.347+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T22:56:21.348+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:56:21.347+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:56:21.363+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:56:21.398+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:56:21.398+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T22:56:21.414+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:56:21.414+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T22:56:21.441+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.100 seconds
+[2025-09-06T22:56:51.799+0000] {processor.py:161} INFO - Started process (PID=532) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:56:51.800+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T22:56:51.802+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:56:51.801+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:56:51.821+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:56:51.889+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:56:51.888+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T22:56:51.917+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:56:51.916+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T22:56:51.967+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.173 seconds
+[2025-09-06T22:57:22.510+0000] {processor.py:161} INFO - Started process (PID=557) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:57:22.512+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T22:57:22.513+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:57:22.512+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:57:22.531+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:57:22.568+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:57:22.568+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T22:57:22.586+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:57:22.586+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T22:57:22.619+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.113 seconds
+[2025-09-06T22:57:53.036+0000] {processor.py:161} INFO - Started process (PID=582) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:57:53.037+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T22:57:53.038+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:57:53.038+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:57:53.060+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:57:53.109+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:57:53.108+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T22:57:53.129+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:57:53.129+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T22:57:53.163+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.133 seconds
+[2025-09-06T22:58:23.738+0000] {processor.py:161} INFO - Started process (PID=607) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:58:23.739+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T22:58:23.741+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:58:23.740+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:58:23.757+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:58:23.796+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:58:23.796+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T22:58:23.819+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:58:23.819+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T22:58:23.845+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.112 seconds
+[2025-09-06T22:58:54.363+0000] {processor.py:161} INFO - Started process (PID=632) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:58:54.365+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T22:58:54.366+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:58:54.366+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:58:54.384+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:58:54.419+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:58:54.418+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T22:58:54.436+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:58:54.435+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T22:58:54.460+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.101 seconds
+[2025-09-06T22:59:24.860+0000] {processor.py:161} INFO - Started process (PID=657) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:59:24.862+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T22:59:24.864+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:59:24.863+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:59:24.882+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:59:24.924+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:59:24.924+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T22:59:24.942+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:59:24.941+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T22:59:24.969+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.118 seconds
+[2025-09-06T22:59:55.427+0000] {processor.py:161} INFO - Started process (PID=682) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:59:55.428+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T22:59:55.429+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:59:55.429+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:59:55.444+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T22:59:55.479+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:59:55.478+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T22:59:55.497+0000] {logging_mixin.py:188} INFO - [2025-09-06T22:59:55.496+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T22:59:55.521+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.098 seconds
+[2025-09-06T23:00:25.906+0000] {processor.py:161} INFO - Started process (PID=707) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:00:25.908+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:00:25.909+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:00:25.908+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:00:25.923+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:00:25.962+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:00:25.962+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:00:25.985+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:00:25.985+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:00:26.021+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.119 seconds
+[2025-09-06T23:00:56.506+0000] {processor.py:161} INFO - Started process (PID=732) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:00:56.509+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:00:56.510+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:00:56.509+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:00:56.529+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:00:56.567+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:00:56.566+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:00:56.589+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:00:56.588+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:00:56.656+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.154 seconds
+[2025-09-06T23:01:27.103+0000] {processor.py:161} INFO - Started process (PID=757) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:01:27.105+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:01:27.106+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:01:27.105+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:01:27.124+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:01:27.170+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:01:27.169+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:01:27.194+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:01:27.194+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:01:27.231+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.133 seconds
+[2025-09-06T23:01:57.671+0000] {processor.py:161} INFO - Started process (PID=782) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:01:57.673+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:01:57.674+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:01:57.674+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:01:57.691+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:01:57.726+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:01:57.725+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:01:57.741+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:01:57.741+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:01:57.766+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.099 seconds
+[2025-09-06T23:02:28.132+0000] {processor.py:161} INFO - Started process (PID=807) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:02:28.134+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:02:28.135+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:02:28.135+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:02:28.153+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:02:28.187+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:02:28.187+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:02:28.206+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:02:28.205+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:02:28.230+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.102 seconds
+[2025-09-06T23:02:58.619+0000] {processor.py:161} INFO - Started process (PID=832) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:02:58.620+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:02:58.622+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:02:58.621+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:02:58.638+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:02:58.672+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:02:58.671+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:02:58.689+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:02:58.688+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:02:58.713+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.099 seconds
+[2025-09-06T23:03:29.215+0000] {processor.py:161} INFO - Started process (PID=857) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:03:29.216+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:03:29.217+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:03:29.217+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:03:29.232+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:03:29.266+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:03:29.265+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:03:29.282+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:03:29.281+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:03:29.308+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.097 seconds
+[2025-09-06T23:03:59.658+0000] {processor.py:161} INFO - Started process (PID=882) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:03:59.659+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:03:59.660+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:03:59.659+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:03:59.674+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:03:59.708+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:03:59.708+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:03:59.725+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:03:59.725+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:03:59.752+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.099 seconds
+[2025-09-06T23:04:30.103+0000] {processor.py:161} INFO - Started process (PID=907) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:04:30.105+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:04:30.106+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:04:30.105+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:04:30.119+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:04:30.157+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:04:30.156+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:04:30.174+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:04:30.174+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:04:30.199+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.100 seconds
+[2025-09-06T23:05:00.546+0000] {processor.py:161} INFO - Started process (PID=932) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:05:00.547+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:05:00.548+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:05:00.548+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:05:00.566+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:05:00.607+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:05:00.606+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:05:00.630+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:05:00.629+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:05:00.660+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.117 seconds
+[2025-09-06T23:05:31.052+0000] {processor.py:161} INFO - Started process (PID=957) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:05:31.054+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:05:31.055+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:05:31.055+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:05:31.069+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:05:31.108+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:05:31.108+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:05:31.128+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:05:31.128+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:05:31.156+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.107 seconds
+[2025-09-06T23:06:01.509+0000] {processor.py:161} INFO - Started process (PID=982) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:06:01.510+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:06:01.512+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:06:01.511+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:06:01.528+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:06:01.564+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:06:01.564+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:06:01.583+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:06:01.583+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:06:01.613+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.109 seconds
+[2025-09-06T23:06:32.121+0000] {processor.py:161} INFO - Started process (PID=1007) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:06:32.123+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:06:32.124+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:06:32.124+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:06:32.142+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:06:32.184+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:06:32.184+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:06:32.206+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:06:32.206+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:06:32.241+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.124 seconds
+[2025-09-06T23:07:02.713+0000] {processor.py:161} INFO - Started process (PID=1032) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:07:02.714+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:07:02.715+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:07:02.714+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:07:02.729+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:07:02.764+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:07:02.764+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:07:02.783+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:07:02.782+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:07:02.808+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.099 seconds
+[2025-09-06T23:07:33.208+0000] {processor.py:161} INFO - Started process (PID=1057) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:07:33.210+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:07:33.211+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:07:33.210+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:07:33.228+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:07:33.263+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:07:33.263+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:07:33.280+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:07:33.280+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:07:33.308+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.105 seconds
+[2025-09-06T23:08:03.784+0000] {processor.py:161} INFO - Started process (PID=1082) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:08:03.785+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:08:03.786+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:08:03.785+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:08:03.801+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:08:03.841+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:08:03.840+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:08:03.858+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:08:03.858+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:08:03.886+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.107 seconds
+[2025-09-06T23:08:34.271+0000] {processor.py:161} INFO - Started process (PID=1107) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:08:34.273+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:08:34.274+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:08:34.274+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:08:34.290+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:08:34.328+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:08:34.328+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:08:34.345+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:08:34.345+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:08:34.373+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.106 seconds
+[2025-09-06T23:09:04.743+0000] {processor.py:161} INFO - Started process (PID=1132) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:09:04.744+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:09:04.745+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:09:04.745+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:09:04.763+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:09:04.801+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:09:04.800+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:09:04.819+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:09:04.818+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:09:04.847+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.109 seconds
+[2025-09-06T23:09:35.238+0000] {processor.py:161} INFO - Started process (PID=1157) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:09:35.240+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:09:35.241+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:09:35.241+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:09:35.257+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:09:35.297+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:09:35.297+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:09:35.319+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:09:35.319+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:09:35.346+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.113 seconds
+[2025-09-06T23:10:05.721+0000] {processor.py:161} INFO - Started process (PID=1182) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:10:05.722+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:10:05.724+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:10:05.723+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:10:05.744+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:10:05.786+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:10:05.786+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:10:05.806+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:10:05.806+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:10:05.854+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.138 seconds
+[2025-09-06T23:10:36.470+0000] {processor.py:161} INFO - Started process (PID=1207) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:10:36.471+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:10:36.472+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:10:36.472+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:10:36.487+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:10:36.523+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:10:36.523+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:10:36.539+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:10:36.539+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:10:36.563+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.098 seconds
+[2025-09-06T23:11:06.935+0000] {processor.py:161} INFO - Started process (PID=1232) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:11:06.936+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:11:06.937+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:11:06.936+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:11:06.954+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:11:07.007+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:11:07.007+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:11:07.026+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:11:07.026+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:11:07.055+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.125 seconds
+[2025-09-06T23:11:37.626+0000] {processor.py:161} INFO - Started process (PID=1257) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:11:37.627+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:11:37.628+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:11:37.628+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:11:37.645+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:11:37.678+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:11:37.677+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:11:37.694+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:11:37.694+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:11:37.718+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.097 seconds
+[2025-09-06T23:12:08.106+0000] {processor.py:161} INFO - Started process (PID=1282) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:12:08.108+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:12:08.113+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:12:08.112+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:12:08.136+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:12:08.182+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:12:08.182+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:12:08.200+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:12:08.200+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:12:08.224+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.127 seconds
+[2025-09-06T23:12:38.616+0000] {processor.py:161} INFO - Started process (PID=1307) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:12:38.618+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:12:38.619+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:12:38.619+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:12:38.633+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:12:38.673+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:12:38.673+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:12:38.693+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:12:38.693+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:12:38.719+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.107 seconds
+[2025-09-06T23:13:09.090+0000] {processor.py:161} INFO - Started process (PID=1332) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:13:09.091+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:13:09.092+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:13:09.092+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:13:09.107+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:13:09.150+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:13:09.150+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:13:09.167+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:13:09.166+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:13:09.191+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.105 seconds
+[2025-09-06T23:13:39.601+0000] {processor.py:161} INFO - Started process (PID=1357) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:13:39.602+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:13:39.603+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:13:39.603+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:13:39.619+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:13:39.655+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:13:39.655+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:13:39.673+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:13:39.672+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:13:39.697+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.100 seconds
+[2025-09-06T23:14:10.053+0000] {processor.py:161} INFO - Started process (PID=1382) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:14:10.054+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:14:10.056+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:14:10.055+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:14:10.075+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:14:10.126+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:14:10.126+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:14:10.145+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:14:10.145+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:14:10.174+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.126 seconds
+[2025-09-06T23:14:40.570+0000] {processor.py:161} INFO - Started process (PID=1407) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:14:40.571+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:14:40.572+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:14:40.572+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:14:40.587+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:14:40.648+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:14:40.647+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:14:40.672+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:14:40.672+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:14:40.708+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.142 seconds
+[2025-09-06T23:15:11.086+0000] {processor.py:161} INFO - Started process (PID=1432) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:15:11.087+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:15:11.088+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:15:11.088+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:15:11.103+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:15:11.145+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:15:11.144+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:15:11.164+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:15:11.164+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:15:11.196+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.114 seconds
+[2025-09-06T23:15:41.592+0000] {processor.py:161} INFO - Started process (PID=1457) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:15:41.593+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:15:41.594+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:15:41.594+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:15:41.608+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:15:41.645+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:15:41.644+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:15:41.663+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:15:41.663+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:15:41.689+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.101 seconds
+[2025-09-06T23:16:12.048+0000] {processor.py:161} INFO - Started process (PID=1482) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:16:12.050+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:16:12.051+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:16:12.051+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:16:12.071+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:16:12.113+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:16:12.113+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:16:12.135+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:16:12.134+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:16:12.164+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.121 seconds
+[2025-09-06T23:16:42.524+0000] {processor.py:161} INFO - Started process (PID=1507) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:16:42.525+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:16:42.526+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:16:42.526+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:16:42.541+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:16:42.579+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:16:42.578+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:16:42.595+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:16:42.595+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:16:42.619+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.100 seconds
+[2025-09-06T23:17:12.994+0000] {processor.py:161} INFO - Started process (PID=1532) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:17:12.994+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:17:12.995+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:17:12.995+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:17:13.009+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:17:13.045+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:17:13.044+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:17:13.061+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:17:13.061+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:17:13.085+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.096 seconds
+[2025-09-06T23:17:43.457+0000] {processor.py:161} INFO - Started process (PID=1557) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:17:43.458+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:17:43.460+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:17:43.459+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:17:43.475+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:17:43.512+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:17:43.512+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:17:43.530+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:17:43.529+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:17:43.561+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.108 seconds
+[2025-09-06T23:18:13.933+0000] {processor.py:161} INFO - Started process (PID=1582) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:18:13.935+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:18:13.936+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:18:13.935+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:18:13.950+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:18:13.991+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:18:13.991+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:18:14.013+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:18:14.012+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:18:14.055+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.132 seconds
+[2025-09-06T23:18:44.415+0000] {processor.py:161} INFO - Started process (PID=1607) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:18:44.416+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:18:44.417+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:18:44.416+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:18:44.431+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:18:44.464+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:18:44.464+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:18:44.481+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:18:44.481+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:18:44.506+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.095 seconds
+[2025-09-06T23:19:14.906+0000] {processor.py:161} INFO - Started process (PID=1632) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:19:14.909+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:19:14.910+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:19:14.910+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:19:14.942+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:19:15.028+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:19:15.027+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:19:15.053+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:19:15.052+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:19:15.096+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.197 seconds
+[2025-09-06T23:19:45.503+0000] {processor.py:161} INFO - Started process (PID=1657) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:19:45.504+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:19:45.505+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:19:45.505+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:19:45.523+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:19:45.564+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:19:45.564+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:19:45.585+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:19:45.584+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:19:45.615+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.118 seconds
+[2025-09-06T23:20:16.113+0000] {processor.py:161} INFO - Started process (PID=1682) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:20:16.114+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:20:16.116+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:20:16.115+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:20:16.131+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:20:16.170+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:20:16.170+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:20:16.190+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:20:16.190+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:20:16.220+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.112 seconds
+[2025-09-06T23:20:46.590+0000] {processor.py:161} INFO - Started process (PID=1707) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:20:46.592+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:20:46.593+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:20:46.592+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:20:46.610+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:20:46.646+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:20:46.646+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:20:46.665+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:20:46.665+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:20:46.694+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.109 seconds
+[2025-09-06T23:21:17.201+0000] {processor.py:161} INFO - Started process (PID=1732) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:21:17.202+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:21:17.203+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:21:17.203+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:21:17.218+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:21:17.262+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:21:17.262+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:21:17.284+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:21:17.284+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:21:17.313+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.120 seconds
+[2025-09-06T23:21:47.697+0000] {processor.py:161} INFO - Started process (PID=1757) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:21:47.699+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:21:47.700+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:21:47.699+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:21:47.718+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:21:47.767+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:21:47.767+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:21:47.790+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:21:47.789+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:21:47.825+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.133 seconds
+[2025-09-06T23:22:18.267+0000] {processor.py:161} INFO - Started process (PID=1782) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:22:18.269+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:22:18.270+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:22:18.269+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:22:18.288+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:22:18.329+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:22:18.329+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:22:18.353+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:22:18.353+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:22:18.385+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.123 seconds
+[2025-09-06T23:22:48.875+0000] {processor.py:161} INFO - Started process (PID=1807) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:22:48.875+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:22:48.876+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:22:48.876+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:22:48.892+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:22:48.927+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:22:48.926+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:22:48.945+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:22:48.944+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:22:48.973+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.103 seconds
+[2025-09-06T23:23:19.354+0000] {processor.py:161} INFO - Started process (PID=1832) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:23:19.356+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:23:19.357+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:23:19.356+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:23:19.371+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:23:19.409+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:23:19.409+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:23:19.425+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:23:19.425+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:23:19.451+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.102 seconds
+[2025-09-06T23:23:49.841+0000] {processor.py:161} INFO - Started process (PID=1857) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:23:49.843+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:23:49.844+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:23:49.843+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:23:49.863+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:23:49.904+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:23:49.903+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:23:49.923+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:23:49.922+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:23:49.962+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.126 seconds
+[2025-09-06T23:24:20.469+0000] {processor.py:161} INFO - Started process (PID=1882) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:24:20.470+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:24:20.471+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:24:20.471+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:24:20.485+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:24:20.522+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:24:20.522+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:24:20.544+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:24:20.543+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:24:20.572+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.108 seconds
+[2025-09-06T23:24:50.957+0000] {processor.py:161} INFO - Started process (PID=1907) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:24:50.958+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:24:50.960+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:24:50.959+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:24:50.975+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:24:51.011+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:24:51.010+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:24:51.028+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:24:51.028+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:24:51.053+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.101 seconds
+[2025-09-06T23:25:21.459+0000] {processor.py:161} INFO - Started process (PID=1931) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:25:21.460+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:25:21.461+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:25:21.461+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:25:21.481+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:25:21.524+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:25:21.524+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:25:21.549+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:25:21.549+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:25:21.582+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.127 seconds
+[2025-09-06T23:25:51.976+0000] {processor.py:161} INFO - Started process (PID=1957) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:25:51.977+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:25:51.978+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:25:51.978+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:25:51.995+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:25:52.035+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:25:52.034+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:25:52.056+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:25:52.055+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:25:52.087+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.116 seconds
+[2025-09-06T23:26:22.550+0000] {processor.py:161} INFO - Started process (PID=1982) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:26:22.554+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:26:22.556+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:26:22.555+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:26:22.601+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:26:22.703+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:26:22.703+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:26:22.728+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:26:22.727+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:26:22.758+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.213 seconds
+[2025-09-06T23:26:53.138+0000] {processor.py:161} INFO - Started process (PID=2007) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:26:53.138+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:26:53.139+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:26:53.139+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:26:53.156+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:26:53.191+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:26:53.191+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:26:53.209+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:26:53.209+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:26:53.236+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.102 seconds
+[2025-09-06T23:27:23.636+0000] {processor.py:161} INFO - Started process (PID=2032) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:27:23.638+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:27:23.639+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:27:23.638+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:27:23.656+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:27:23.700+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:27:23.700+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:27:23.720+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:27:23.720+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:27:23.752+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.121 seconds
+[2025-09-06T23:27:54.130+0000] {processor.py:161} INFO - Started process (PID=2057) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:27:54.131+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:27:54.132+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:27:54.132+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:27:54.147+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:27:54.187+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:27:54.187+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:27:54.207+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:27:54.207+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:27:54.236+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.110 seconds
+[2025-09-06T23:28:24.610+0000] {processor.py:161} INFO - Started process (PID=2082) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:28:24.611+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:28:24.612+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:28:24.612+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:28:24.627+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:28:24.662+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:28:24.662+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:28:24.680+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:28:24.679+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:28:24.725+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.119 seconds
+[2025-09-06T23:28:55.105+0000] {processor.py:161} INFO - Started process (PID=2107) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:28:55.107+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:28:55.108+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:28:55.107+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:28:55.127+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:28:55.168+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:28:55.168+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:28:55.203+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:28:55.203+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:28:55.243+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.143 seconds
+[2025-09-06T23:29:25.822+0000] {processor.py:161} INFO - Started process (PID=2132) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:29:25.824+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:29:25.825+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:29:25.825+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:29:25.842+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:29:25.876+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:29:25.875+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:29:25.893+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:29:25.893+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:29:25.923+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.109 seconds
+[2025-09-06T23:29:56.416+0000] {processor.py:161} INFO - Started process (PID=2157) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:29:56.418+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:29:56.419+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:29:56.419+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:29:56.438+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:29:56.482+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:29:56.481+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:29:56.505+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:29:56.505+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:29:56.564+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.154 seconds
+[2025-09-06T23:30:27.127+0000] {processor.py:161} INFO - Started process (PID=2182) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:30:27.131+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:30:27.135+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:30:27.133+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:30:27.171+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:30:27.219+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:30:27.218+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:30:27.240+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:30:27.239+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:30:27.269+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.154 seconds
+[2025-09-06T23:30:57.681+0000] {processor.py:161} INFO - Started process (PID=2207) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:30:57.682+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:30:57.684+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:30:57.683+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:30:57.701+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:30:57.748+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:30:57.748+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:30:57.767+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:30:57.766+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:30:57.795+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.121 seconds
+[2025-09-06T23:31:28.318+0000] {processor.py:161} INFO - Started process (PID=2232) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:31:28.320+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:31:28.321+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:31:28.320+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:31:28.338+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:31:28.373+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:31:28.373+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:31:28.390+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:31:28.390+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:31:28.419+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.105 seconds
+[2025-09-06T23:31:58.789+0000] {processor.py:161} INFO - Started process (PID=2257) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:31:58.790+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:31:58.791+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:31:58.791+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:31:58.809+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:31:58.843+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:31:58.843+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:31:58.867+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:31:58.866+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:31:58.895+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.111 seconds
+[2025-09-06T23:32:29.261+0000] {processor.py:161} INFO - Started process (PID=2282) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:32:29.262+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:32:29.263+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:32:29.263+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:32:29.279+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:32:29.317+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:32:29.317+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:32:29.340+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:32:29.339+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:32:29.373+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.116 seconds
+[2025-09-06T23:32:59.863+0000] {processor.py:161} INFO - Started process (PID=2307) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:32:59.865+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:32:59.866+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:32:59.866+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:32:59.884+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:32:59.919+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:32:59.919+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:32:59.940+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:32:59.940+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:32:59.970+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.111 seconds
+[2025-09-06T23:33:30.494+0000] {processor.py:161} INFO - Started process (PID=2332) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:33:30.496+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:33:30.497+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:33:30.496+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:33:30.513+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:33:30.553+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:33:30.552+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:33:30.573+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:33:30.573+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:33:30.607+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.119 seconds
+[2025-09-06T23:34:01.102+0000] {processor.py:161} INFO - Started process (PID=2357) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:34:01.103+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:34:01.104+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:34:01.104+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:34:01.119+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:34:01.154+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:34:01.154+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:34:01.172+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:34:01.171+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:34:01.201+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.103 seconds
+[2025-09-06T23:34:31.584+0000] {processor.py:161} INFO - Started process (PID=2382) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:34:31.586+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:34:31.587+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:34:31.586+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:34:31.600+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:34:31.635+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:34:31.635+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:34:31.653+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:34:31.653+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:34:31.681+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.101 seconds
+[2025-09-06T23:35:02.019+0000] {processor.py:161} INFO - Started process (PID=2407) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:35:02.020+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:35:02.021+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:35:02.021+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:35:02.035+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:35:02.068+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:35:02.068+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:35:02.084+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:35:02.084+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:35:02.109+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.094 seconds
+[2025-09-06T23:35:32.525+0000] {processor.py:161} INFO - Started process (PID=2432) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:35:32.527+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:35:32.528+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:35:32.528+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:35:32.546+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:35:32.588+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:35:32.588+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:35:32.610+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:35:32.609+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:35:32.640+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.119 seconds
+[2025-09-06T23:36:03.104+0000] {processor.py:161} INFO - Started process (PID=2457) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:36:03.105+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:36:03.106+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:36:03.106+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:36:03.133+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:36:03.190+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:36:03.189+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:36:03.221+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:36:03.220+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:36:03.263+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.165 seconds
+[2025-09-06T23:36:33.834+0000] {processor.py:161} INFO - Started process (PID=2482) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:36:33.836+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:36:33.837+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:36:33.836+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:36:33.854+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:36:33.893+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:36:33.893+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:36:33.913+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:36:33.913+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:36:33.944+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.114 seconds
+[2025-09-06T23:37:04.319+0000] {processor.py:161} INFO - Started process (PID=2507) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:37:04.320+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:37:04.321+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:37:04.321+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:37:04.335+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:37:04.370+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:37:04.370+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:37:04.386+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:37:04.386+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:37:04.411+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.096 seconds
+[2025-09-06T23:37:34.771+0000] {processor.py:161} INFO - Started process (PID=2532) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:37:34.772+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:37:34.773+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:37:34.772+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:37:34.786+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:37:34.820+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:37:34.820+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:37:34.837+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:37:34.836+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:37:34.868+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.102 seconds
+[2025-09-06T23:38:05.325+0000] {processor.py:161} INFO - Started process (PID=2557) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:38:05.326+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:38:05.327+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:38:05.327+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:38:05.343+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:38:05.378+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:38:05.378+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:38:05.398+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:38:05.397+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:38:05.423+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.103 seconds
+[2025-09-06T23:38:35.808+0000] {processor.py:161} INFO - Started process (PID=2582) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:38:35.809+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:38:35.810+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:38:35.810+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:38:35.825+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:38:35.859+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:38:35.859+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:38:35.880+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:38:35.880+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:38:35.907+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.103 seconds
+[2025-09-06T23:39:06.319+0000] {processor.py:161} INFO - Started process (PID=2607) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:39:06.321+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:39:06.322+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:39:06.322+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:39:06.340+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:39:06.381+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:39:06.380+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:39:06.397+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:39:06.397+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:39:06.421+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.107 seconds
+[2025-09-06T23:39:36.817+0000] {processor.py:161} INFO - Started process (PID=2632) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:39:36.819+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:39:36.820+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:39:36.819+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:39:36.835+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:39:36.899+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:39:36.898+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:39:36.920+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:39:36.920+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:39:36.954+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.142 seconds
+[2025-09-06T23:40:07.339+0000] {processor.py:161} INFO - Started process (PID=2657) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:40:07.341+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:40:07.342+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:40:07.342+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:40:07.364+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:40:07.401+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:40:07.401+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:40:07.420+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:40:07.419+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:40:07.450+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.115 seconds
+[2025-09-06T23:40:37.846+0000] {processor.py:161} INFO - Started process (PID=2682) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:40:37.848+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:40:37.849+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:40:37.848+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:40:37.863+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:40:37.901+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:40:37.901+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:40:37.922+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:40:37.921+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:40:37.953+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.110 seconds
+[2025-09-06T23:41:08.360+0000] {processor.py:161} INFO - Started process (PID=2707) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:41:08.361+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:41:08.362+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:41:08.362+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:41:08.390+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:41:08.455+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:41:08.455+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:41:08.481+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:41:08.481+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:41:08.508+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.154 seconds
+[2025-09-06T23:41:38.899+0000] {processor.py:161} INFO - Started process (PID=2732) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:41:38.901+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:41:38.902+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:41:38.901+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:41:38.921+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:41:38.963+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:41:38.963+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:41:38.981+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:41:38.981+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:41:39.008+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.113 seconds
+[2025-09-06T23:42:09.402+0000] {processor.py:161} INFO - Started process (PID=2757) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:42:09.403+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:42:09.404+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:42:09.403+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:42:09.419+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:42:09.468+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:42:09.468+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:42:09.486+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:42:09.486+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:42:09.513+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.115 seconds
+[2025-09-06T23:42:39.921+0000] {processor.py:161} INFO - Started process (PID=2782) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:42:39.922+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:42:39.924+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:42:39.923+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:42:39.946+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:42:40.002+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:42:40.002+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:42:40.028+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:42:40.028+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:42:40.072+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.156 seconds
+[2025-09-06T23:43:10.633+0000] {processor.py:161} INFO - Started process (PID=2807) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:43:10.633+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:43:10.634+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:43:10.634+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:43:10.649+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:43:10.690+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:43:10.690+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:43:10.714+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:43:10.713+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:43:10.740+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.111 seconds
+[2025-09-06T23:43:41.120+0000] {processor.py:161} INFO - Started process (PID=2832) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:43:41.121+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:43:41.122+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:43:41.122+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:43:41.145+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:43:41.185+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:43:41.184+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:43:41.205+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:43:41.205+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:43:41.238+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.123 seconds
+[2025-09-06T23:44:11.623+0000] {processor.py:161} INFO - Started process (PID=2857) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:44:11.624+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:44:11.625+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:44:11.624+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:44:11.675+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:44:11.723+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:44:11.722+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:44:11.746+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:44:11.745+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:44:11.774+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.161 seconds
+[2025-09-06T23:44:42.285+0000] {processor.py:161} INFO - Started process (PID=2882) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:44:42.286+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:44:42.287+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:44:42.287+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:44:42.301+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:44:42.336+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:44:42.336+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:44:42.353+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:44:42.353+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:44:42.378+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.097 seconds
+[2025-09-06T23:45:12.736+0000] {processor.py:161} INFO - Started process (PID=2907) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:45:12.737+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:45:12.738+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:45:12.737+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:45:12.754+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:45:12.789+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:45:12.788+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:45:12.805+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:45:12.805+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:45:12.831+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.099 seconds
+[2025-09-06T23:45:43.354+0000] {processor.py:161} INFO - Started process (PID=2932) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:45:43.356+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:45:43.357+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:45:43.356+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:45:43.376+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:45:43.412+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:45:43.412+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:45:43.428+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:45:43.428+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:45:43.453+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.103 seconds
+[2025-09-06T23:46:13.801+0000] {processor.py:161} INFO - Started process (PID=2957) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:46:13.802+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:46:13.803+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:46:13.803+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:46:13.818+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:46:13.855+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:46:13.855+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:46:13.873+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:46:13.873+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:46:13.900+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.103 seconds
+[2025-09-06T23:46:44.266+0000] {processor.py:161} INFO - Started process (PID=2982) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:46:44.267+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:46:44.268+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:46:44.268+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:46:44.283+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:46:44.319+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:46:44.319+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:46:44.338+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:46:44.338+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:46:44.363+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.101 seconds
+[2025-09-06T23:47:14.702+0000] {processor.py:161} INFO - Started process (PID=3007) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:47:14.704+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:47:14.705+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:47:14.704+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:47:14.721+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:47:14.762+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:47:14.761+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:47:14.781+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:47:14.780+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:47:14.809+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.112 seconds
+[2025-09-06T23:47:45.162+0000] {processor.py:161} INFO - Started process (PID=3032) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:47:45.164+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:47:45.165+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:47:45.164+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:47:45.183+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:47:45.218+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:47:45.218+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:47:45.235+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:47:45.234+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:47:45.261+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.103 seconds
+[2025-09-06T23:48:15.647+0000] {processor.py:161} INFO - Started process (PID=3057) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:48:15.649+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:48:15.650+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:48:15.650+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:48:15.666+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:48:15.707+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:48:15.707+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:48:15.726+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:48:15.725+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:48:15.755+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.113 seconds
+[2025-09-06T23:48:46.130+0000] {processor.py:161} INFO - Started process (PID=3082) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:48:46.131+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:48:46.132+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:48:46.132+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:48:46.151+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:48:46.195+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:48:46.194+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:48:46.215+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:48:46.215+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:48:46.246+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.121 seconds
+[2025-09-06T23:49:16.654+0000] {processor.py:161} INFO - Started process (PID=3107) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:49:16.657+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:49:16.658+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:49:16.658+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:49:16.674+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:49:16.712+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:49:16.711+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:49:16.729+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:49:16.729+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:49:16.757+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.107 seconds
+[2025-09-06T23:49:47.189+0000] {processor.py:161} INFO - Started process (PID=3132) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:49:47.191+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:49:47.192+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:49:47.192+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:49:47.210+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:49:47.249+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:49:47.248+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:49:47.268+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:49:47.268+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:49:47.306+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.122 seconds
+[2025-09-06T23:50:17.679+0000] {processor.py:161} INFO - Started process (PID=3157) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:50:17.680+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:50:17.681+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:50:17.681+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:50:17.696+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:50:17.741+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:50:17.740+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:50:17.757+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:50:17.757+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:50:17.783+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.108 seconds
+[2025-09-06T23:50:48.191+0000] {processor.py:161} INFO - Started process (PID=3182) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:50:48.192+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:50:48.193+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:50:48.193+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:50:48.208+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:50:48.242+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:50:48.242+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:50:48.259+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:50:48.258+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:50:48.285+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.098 seconds
+[2025-09-06T23:51:18.668+0000] {processor.py:161} INFO - Started process (PID=3207) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:51:18.669+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:51:18.670+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:51:18.670+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:51:18.687+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:51:18.723+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:51:18.722+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:51:18.744+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:51:18.743+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:51:18.773+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.111 seconds
+[2025-09-06T23:51:49.270+0000] {processor.py:161} INFO - Started process (PID=3232) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:51:49.271+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:51:49.272+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:51:49.271+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:51:49.286+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:51:49.322+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:51:49.322+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:51:49.342+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:51:49.341+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:51:49.370+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.105 seconds
+[2025-09-06T23:52:19.757+0000] {processor.py:161} INFO - Started process (PID=3257) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:52:19.759+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:52:19.761+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:52:19.760+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:52:19.779+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:52:19.813+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:52:19.813+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:52:19.832+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:52:19.832+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:52:19.859+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.107 seconds
+[2025-09-06T23:52:50.293+0000] {processor.py:161} INFO - Started process (PID=3282) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:52:50.295+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:52:50.296+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:52:50.296+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:52:50.313+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:52:50.348+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:52:50.348+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:52:50.365+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:52:50.365+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:52:50.389+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.101 seconds
+[2025-09-06T23:53:20.749+0000] {processor.py:161} INFO - Started process (PID=3307) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:53:20.750+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:53:20.751+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:53:20.750+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:53:20.766+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:53:20.802+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:53:20.801+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:53:20.820+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:53:20.820+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:53:20.846+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.101 seconds
+[2025-09-06T23:53:51.210+0000] {processor.py:161} INFO - Started process (PID=3332) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:53:51.212+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:53:51.213+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:53:51.212+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:53:51.227+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:53:51.262+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:53:51.262+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:53:51.280+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:53:51.279+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:53:51.307+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.101 seconds
+[2025-09-06T23:54:21.705+0000] {processor.py:161} INFO - Started process (PID=3357) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:54:21.706+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:54:21.707+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:54:21.707+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:54:21.723+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:54:21.762+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:54:21.761+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:54:21.780+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:54:21.780+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:54:21.808+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.107 seconds
+[2025-09-06T23:54:52.328+0000] {processor.py:161} INFO - Started process (PID=3382) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:54:52.329+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:54:52.330+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:54:52.330+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:54:52.346+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:54:52.390+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:54:52.390+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:54:52.412+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:54:52.412+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:54:52.441+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.118 seconds
+[2025-09-06T23:55:22.833+0000] {processor.py:161} INFO - Started process (PID=3407) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:55:22.835+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:55:22.836+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:55:22.835+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:55:22.850+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:55:22.889+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:55:22.888+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:55:22.909+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:55:22.909+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:55:22.938+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.108 seconds
+[2025-09-06T23:55:53.325+0000] {processor.py:161} INFO - Started process (PID=3432) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:55:53.327+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:55:53.328+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:55:53.327+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:55:53.344+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:55:53.396+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:55:53.395+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:55:53.412+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:55:53.412+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:55:53.439+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.118 seconds
+[2025-09-06T23:56:23.922+0000] {processor.py:161} INFO - Started process (PID=3457) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:56:23.924+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:56:23.927+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:56:23.926+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:56:23.953+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:56:24.020+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:56:24.020+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:56:24.044+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:56:24.044+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:56:24.082+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.175 seconds
+[2025-09-06T23:56:54.556+0000] {processor.py:161} INFO - Started process (PID=3482) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:56:54.558+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:56:54.559+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:56:54.558+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:56:54.573+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:56:54.625+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:56:54.625+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:56:54.642+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:56:54.642+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:56:54.681+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.128 seconds
+[2025-09-06T23:57:25.200+0000] {processor.py:161} INFO - Started process (PID=3507) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:57:25.201+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:57:25.202+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:57:25.201+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:57:25.216+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:57:25.251+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:57:25.251+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:57:25.270+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:57:25.269+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:57:25.296+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.100 seconds
+[2025-09-06T23:57:55.650+0000] {processor.py:161} INFO - Started process (PID=3532) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:57:55.650+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:57:55.651+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:57:55.651+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:57:55.666+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:57:55.704+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:57:55.704+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:57:55.733+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:57:55.733+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:57:55.759+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.114 seconds
+[2025-09-06T23:58:26.147+0000] {processor.py:161} INFO - Started process (PID=3557) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:58:26.148+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:58:26.149+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:58:26.149+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:58:26.164+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:58:26.201+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:58:26.201+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:58:26.221+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:58:26.220+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:58:26.253+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.111 seconds
+[2025-09-06T23:58:56.637+0000] {processor.py:161} INFO - Started process (PID=3582) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:58:56.638+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:58:56.639+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:58:56.639+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:58:56.654+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:58:56.692+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:58:56.692+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:58:56.725+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:58:56.725+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:58:56.752+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.119 seconds
+[2025-09-06T23:59:27.147+0000] {processor.py:161} INFO - Started process (PID=3607) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:59:27.148+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:59:27.149+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:59:27.149+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:59:27.164+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:59:27.207+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:59:27.206+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:59:27.233+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:59:27.233+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:59:27.269+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.126 seconds
+[2025-09-06T23:59:57.782+0000] {processor.py:161} INFO - Started process (PID=3632) to work on /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:59:57.783+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/train_flight_delay_models_dag.py for tasks to queue
+[2025-09-06T23:59:57.784+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:59:57.784+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:59:57.798+0000] {processor.py:840} INFO - DAG(s) 'train_flight_delay_models' retrieved from /opt/airflow/dags/train_flight_delay_models_dag.py
+[2025-09-06T23:59:57.832+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:59:57.831+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-09-06T23:59:57.848+0000] {logging_mixin.py:188} INFO - [2025-09-06T23:59:57.847+0000] {dag.py:3823} INFO - Setting next_dagrun for train_flight_delay_models to None, run_after=None
+[2025-09-06T23:59:57.871+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/train_flight_delay_models_dag.py took 0.093 seconds

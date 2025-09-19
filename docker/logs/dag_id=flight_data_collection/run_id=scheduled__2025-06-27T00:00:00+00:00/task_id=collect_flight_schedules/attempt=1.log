@@ -1,0 +1,30 @@
+[2025-06-28T01:15:18.738+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: flight_data_collection.collect_flight_schedules scheduled__2025-06-27T00:00:00+00:00 [queued]>
+[2025-06-28T01:15:18.761+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: flight_data_collection.collect_flight_schedules scheduled__2025-06-27T00:00:00+00:00 [queued]>
+[2025-06-28T01:15:18.762+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 2
+[2025-06-28T01:15:18.785+0000] {taskinstance.py:2191} INFO - Executing <Task(BashOperator): collect_flight_schedules> on 2025-06-27 00:00:00+00:00
+[2025-06-28T01:15:18.792+0000] {standard_task_runner.py:60} INFO - Started process 184 to run task
+[2025-06-28T01:15:18.795+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'flight_data_collection', 'collect_flight_schedules', 'scheduled__2025-06-27T00:00:00+00:00', '--job-id', '3', '--raw', '--subdir', 'DAGS_FOLDER/collect_flight_data_dag.py', '--cfg-path', '/tmp/tmp7i0kj38f']
+[2025-06-28T01:15:18.797+0000] {standard_task_runner.py:88} INFO - Job 3: Subtask collect_flight_schedules
+[2025-06-28T01:15:18.867+0000] {task_command.py:423} INFO - Running <TaskInstance: flight_data_collection.collect_flight_schedules scheduled__2025-06-27T00:00:00+00:00 [running]> on host 35b51c92ff4a
+[2025-06-28T01:15:18.993+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='flight_data_collection' AIRFLOW_CTX_TASK_ID='collect_flight_schedules' AIRFLOW_CTX_EXECUTION_DATE='2025-06-27T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-06-27T00:00:00+00:00'
+[2025-06-28T01:15:18.994+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-06-28T01:15:18.995+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'python /opt/airflow/scripts/get_flight_schedules.py']
+[2025-06-28T01:15:19.014+0000] {subprocess.py:86} INFO - Output:
+[2025-06-28T01:15:19.651+0000] {subprocess.py:93} INFO - ❌ Erreur de connexion à la base de données PostgreSQL : connection to server at "localhost" (127.0.0.1), port 5432 failed: Connection refused
+[2025-06-28T01:15:19.651+0000] {subprocess.py:93} INFO - 	Is the server running on that host and accepting TCP/IP connections?
+[2025-06-28T01:15:19.651+0000] {subprocess.py:93} INFO - connection to server at "localhost" (::1), port 5432 failed: Cannot assign requested address
+[2025-06-28T01:15:19.652+0000] {subprocess.py:93} INFO - 	Is the server running on that host and accepting TCP/IP connections?
+[2025-06-28T01:15:19.652+0000] {subprocess.py:93} INFO - 
+[2025-06-28T01:15:19.652+0000] {subprocess.py:93} INFO - ❌ Impossible d'initialiser la base de données : connexion échouée.
+[2025-06-28T01:15:19.652+0000] {subprocess.py:93} INFO - Tentative de récupération du token d'accès...
+[2025-06-28T01:15:19.653+0000] {subprocess.py:93} INFO - ✅ Token obtenu avec succès.
+[2025-06-28T01:15:19.653+0000] {subprocess.py:93} INFO - ❌ Erreur de connexion à la base de données PostgreSQL : connection to server at "localhost" (127.0.0.1), port 5432 failed: Connection refused
+[2025-06-28T01:15:19.653+0000] {subprocess.py:93} INFO - 	Is the server running on that host and accepting TCP/IP connections?
+[2025-06-28T01:15:19.653+0000] {subprocess.py:93} INFO - connection to server at "localhost" (::1), port 5432 failed: Cannot assign requested address
+[2025-06-28T01:15:19.654+0000] {subprocess.py:93} INFO - 	Is the server running on that host and accepting TCP/IP connections?
+[2025-06-28T01:15:19.654+0000] {subprocess.py:93} INFO - 
+[2025-06-28T01:15:19.654+0000] {subprocess.py:93} INFO - ❌ Impossible de se connecter à la base de données pour récupérer les vols à traiter.
+[2025-06-28T01:15:19.687+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2025-06-28T01:15:19.720+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=flight_data_collection, task_id=collect_flight_schedules, execution_date=20250627T000000, start_date=20250628T011518, end_date=20250628T011519
+[2025-06-28T01:15:19.774+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2025-06-28T01:15:19.806+0000] {taskinstance.py:3280} INFO - 1 downstream tasks scheduled from follow-on schedule check

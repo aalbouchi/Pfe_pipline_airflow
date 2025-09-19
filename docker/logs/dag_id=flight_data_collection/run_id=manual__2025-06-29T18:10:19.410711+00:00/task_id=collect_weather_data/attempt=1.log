@@ -1,0 +1,46 @@
+[2025-06-29T18:10:20.415+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: flight_data_collection.collect_weather_data manual__2025-06-29T18:10:19.410711+00:00 [queued]>
+[2025-06-29T18:10:20.427+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: flight_data_collection.collect_weather_data manual__2025-06-29T18:10:19.410711+00:00 [queued]>
+[2025-06-29T18:10:20.428+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 2
+[2025-06-29T18:10:20.448+0000] {taskinstance.py:2191} INFO - Executing <Task(BashOperator): collect_weather_data> on 2025-06-29 18:10:19.410711+00:00
+[2025-06-29T18:10:20.455+0000] {standard_task_runner.py:60} INFO - Started process 206 to run task
+[2025-06-29T18:10:20.458+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'flight_data_collection', 'collect_weather_data', 'manual__2025-06-29T18:10:19.410711+00:00', '--job-id', '113', '--raw', '--subdir', 'DAGS_FOLDER/collect_flight_data_dag.py', '--cfg-path', '/tmp/tmpqsldwucc']
+[2025-06-29T18:10:20.461+0000] {standard_task_runner.py:88} INFO - Job 113: Subtask collect_weather_data
+[2025-06-29T18:10:20.526+0000] {task_command.py:423} INFO - Running <TaskInstance: flight_data_collection.collect_weather_data manual__2025-06-29T18:10:19.410711+00:00 [running]> on host 689cdcc4298c
+[2025-06-29T18:10:20.668+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='flight_data_collection' AIRFLOW_CTX_TASK_ID='collect_weather_data' AIRFLOW_CTX_EXECUTION_DATE='2025-06-29T18:10:19.410711+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-06-29T18:10:19.410711+00:00'
+[2025-06-29T18:10:20.669+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-06-29T18:10:20.670+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'python /opt/airflow/scripts/get_weather_data.py']
+[2025-06-29T18:10:20.688+0000] {subprocess.py:86} INFO - Output:
+[2025-06-29T18:10:22.896+0000] {subprocess.py:93} INFO - ✅ Table PostgreSQL `weather_data` prête avec contrainte unique.
+[2025-06-29T18:10:22.897+0000] {subprocess.py:93} INFO - La date de collecte météo déterminée est : 2025-06-28
+[2025-06-29T18:10:22.897+0000] {subprocess.py:93} INFO -   0 codes d'aéroport distincts trouvés dans flight_status pour le 2025-06-28.
+[2025-06-29T18:10:22.898+0000] {subprocess.py:93} INFO - ⚠️ Aucun code d'aéroport valide trouvé pour le 2025-06-28 dans la table flight_status ou le fichier config.py.
+[2025-06-29T18:10:22.898+0000] {subprocess.py:93} INFO - Utilisation d'une liste par défaut pour le test (si disponible).
+[2025-06-29T18:10:22.898+0000] {subprocess.py:93} INFO - 
+[2025-06-29T18:10:22.899+0000] {subprocess.py:93} INFO - --- Début de la récupération des données météorologiques pour le 2025-06-28 (J-1) ---
+[2025-06-29T18:10:22.899+0000] {subprocess.py:93} INFO - Aéroports à traiter : FRA, JFK, LHR, MUC, CDG
+[2025-06-29T18:10:22.899+0000] {subprocess.py:93} INFO - ➡️ Récupération météo : FRA pour le 2025-06-28
+[2025-06-29T18:10:22.900+0000] {subprocess.py:93} INFO - ❌ Échec de l'insertion/mise à jour pour FRA le 2025-06-28T00:00 : multiple assignments to same column "record_date"
+[2025-06-29T18:10:22.900+0000] {subprocess.py:93} INFO - 
+[2025-06-29T18:10:22.900+0000] {subprocess.py:93} INFO - ✅ 0 enregistrements météo traités (insérés ou mis à jour) dans PostgreSQL pour FRA.
+[2025-06-29T18:10:22.900+0000] {subprocess.py:93} INFO - ➡️ Récupération météo : JFK pour le 2025-06-28
+[2025-06-29T18:10:22.901+0000] {subprocess.py:93} INFO - ❌ Échec de l'insertion/mise à jour pour JFK le 2025-06-28T00:00 : multiple assignments to same column "record_date"
+[2025-06-29T18:10:22.901+0000] {subprocess.py:93} INFO - 
+[2025-06-29T18:10:22.901+0000] {subprocess.py:93} INFO - ✅ 0 enregistrements météo traités (insérés ou mis à jour) dans PostgreSQL pour JFK.
+[2025-06-29T18:10:22.901+0000] {subprocess.py:93} INFO - ➡️ Récupération météo : LHR pour le 2025-06-28
+[2025-06-29T18:10:22.902+0000] {subprocess.py:93} INFO - ❌ Échec de l'insertion/mise à jour pour LHR le 2025-06-28T00:00 : multiple assignments to same column "record_date"
+[2025-06-29T18:10:22.902+0000] {subprocess.py:93} INFO - 
+[2025-06-29T18:10:22.902+0000] {subprocess.py:93} INFO - ✅ 0 enregistrements météo traités (insérés ou mis à jour) dans PostgreSQL pour LHR.
+[2025-06-29T18:10:22.903+0000] {subprocess.py:93} INFO - ➡️ Récupération météo : MUC pour le 2025-06-28
+[2025-06-29T18:10:22.903+0000] {subprocess.py:93} INFO - ❌ Échec de l'insertion/mise à jour pour MUC le 2025-06-28T00:00 : multiple assignments to same column "record_date"
+[2025-06-29T18:10:22.903+0000] {subprocess.py:93} INFO - 
+[2025-06-29T18:10:22.903+0000] {subprocess.py:93} INFO - ✅ 0 enregistrements météo traités (insérés ou mis à jour) dans PostgreSQL pour MUC.
+[2025-06-29T18:10:22.904+0000] {subprocess.py:93} INFO - ➡️ Récupération météo : CDG pour le 2025-06-28
+[2025-06-29T18:10:22.904+0000] {subprocess.py:93} INFO - ❌ Échec de l'insertion/mise à jour pour CDG le 2025-06-28T00:00 : multiple assignments to same column "record_date"
+[2025-06-29T18:10:22.904+0000] {subprocess.py:93} INFO - 
+[2025-06-29T18:10:22.904+0000] {subprocess.py:93} INFO - ✅ 0 enregistrements météo traités (insérés ou mis à jour) dans PostgreSQL pour CDG.
+[2025-06-29T18:10:22.905+0000] {subprocess.py:93} INFO - 
+[2025-06-29T18:10:22.905+0000] {subprocess.py:93} INFO - ✅ Fin de la collecte des données météorologiques enrichies.
+[2025-06-29T18:10:22.950+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2025-06-29T18:10:22.986+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=flight_data_collection, task_id=collect_weather_data, execution_date=20250629T181019, start_date=20250629T181020, end_date=20250629T181022
+[2025-06-29T18:10:23.042+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2025-06-29T18:10:23.078+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check

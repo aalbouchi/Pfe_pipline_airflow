@@ -1,0 +1,34 @@
+[2025-07-17T22:20:11.200+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: collect_flight_data_dag_new.combine_and_insert_flight_data manual__2025-07-17T22:15:31.391676+00:00 [queued]>
+[2025-07-17T22:20:11.213+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: collect_flight_data_dag_new.combine_and_insert_flight_data manual__2025-07-17T22:15:31.391676+00:00 [queued]>
+[2025-07-17T22:20:11.213+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 2
+[2025-07-17T22:20:11.232+0000] {taskinstance.py:2191} INFO - Executing <Task(BashOperator): combine_and_insert_flight_data> on 2025-07-17 22:15:31.391676+00:00
+[2025-07-17T22:20:11.240+0000] {standard_task_runner.py:60} INFO - Started process 7602 to run task
+[2025-07-17T22:20:11.245+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'collect_flight_data_dag_new', 'combine_and_insert_flight_data', 'manual__2025-07-17T22:15:31.391676+00:00', '--job-id', '618', '--raw', '--subdir', 'DAGS_FOLDER/collect_flight_data_dag_new.py', '--cfg-path', '/tmp/tmpu28rmwzl']
+[2025-07-17T22:20:11.248+0000] {standard_task_runner.py:88} INFO - Job 618: Subtask combine_and_insert_flight_data
+[2025-07-17T22:20:11.311+0000] {task_command.py:423} INFO - Running <TaskInstance: collect_flight_data_dag_new.combine_and_insert_flight_data manual__2025-07-17T22:15:31.391676+00:00 [running]> on host 4fc01f97d7d7
+[2025-07-17T22:20:11.438+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='collect_flight_data_dag_new' AIRFLOW_CTX_TASK_ID='combine_and_insert_flight_data' AIRFLOW_CTX_EXECUTION_DATE='2025-07-17T22:15:31.391676+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-07-17T22:15:31.391676+00:00'
+[2025-07-17T22:20:11.440+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-07-17T22:20:11.441+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'python /opt/airflow/scripts/flight_data_combined.py']
+[2025-07-17T22:20:11.463+0000] {subprocess.py:86} INFO - Output:
+[2025-07-17T22:20:11.632+0000] {subprocess.py:93} INFO - 
+[2025-07-17T22:20:11.632+0000] {subprocess.py:93} INFO - --- Démarrage du job de jointure et d'insertion pour les dates: [datetime.date(2025, 7, 16), datetime.date(2025, 7, 17), datetime.date(2025, 7, 18)] ---
+[2025-07-17T22:20:11.633+0000] {subprocess.py:93} INFO - ✅ Connexion à la base de données PostgreSQL établie.
+[2025-07-17T22:20:11.633+0000] {subprocess.py:93} INFO - ✅ Table 'flight_data_combined' vérifiée/créée (avec unicité) dans PostgreSQL.
+[2025-07-17T22:20:11.633+0000] {subprocess.py:93} INFO - 
+[2025-07-17T22:20:11.633+0000] {subprocess.py:93} INFO - --- Traitement des données combinées pour le 2025-07-16 ---
+[2025-07-17T22:20:11.633+0000] {subprocess.py:93} INFO - ✅ Connexion à la base de données PostgreSQL établie.
+[2025-07-17T22:20:11.634+0000] {subprocess.py:93} INFO - ✅ Tentative d'insertion/mise à jour pour 29 enregistrements combinés pour le 2025-07-16.
+[2025-07-17T22:20:11.634+0000] {subprocess.py:93} INFO - 
+[2025-07-17T22:20:11.634+0000] {subprocess.py:93} INFO - --- Traitement des données combinées pour le 2025-07-17 ---
+[2025-07-17T22:20:11.635+0000] {subprocess.py:93} INFO - ✅ Connexion à la base de données PostgreSQL établie.
+[2025-07-17T22:20:11.635+0000] {subprocess.py:93} INFO - ℹ️ Aucune donnée combinée à insérer pour le 2025-07-17.
+[2025-07-17T22:20:11.635+0000] {subprocess.py:93} INFO - 
+[2025-07-17T22:20:11.635+0000] {subprocess.py:93} INFO - --- Traitement des données combinées pour le 2025-07-18 ---
+[2025-07-17T22:20:11.635+0000] {subprocess.py:93} INFO - ✅ Connexion à la base de données PostgreSQL établie.
+[2025-07-17T22:20:11.636+0000] {subprocess.py:93} INFO - ℹ️ Aucune donnée combinée à insérer pour le 2025-07-18.
+[2025-07-17T22:20:11.636+0000] {subprocess.py:93} INFO - 
+[2025-07-17T22:20:11.636+0000] {subprocess.py:93} INFO - --- Fin du job de jointure et d'insertion pour toutes les dates cibles. ---
+[2025-07-17T22:20:11.650+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2025-07-17T22:20:11.686+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=collect_flight_data_dag_new, task_id=combine_and_insert_flight_data, execution_date=20250717T221531, start_date=20250717T222011, end_date=20250717T222011
+[2025-07-17T22:20:11.739+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2025-07-17T22:20:11.770+0000] {taskinstance.py:3280} INFO - 2 downstream tasks scheduled from follow-on schedule check

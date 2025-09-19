@@ -1,0 +1,29 @@
+[2025-07-25T14:24:11.239+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: collect_flight_data_dag_new.prepare_model_data_j_3 scheduled__2025-07-24T06:00:00+00:00 [queued]>
+[2025-07-25T14:24:11.253+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: collect_flight_data_dag_new.prepare_model_data_j_3 scheduled__2025-07-24T06:00:00+00:00 [queued]>
+[2025-07-25T14:24:11.253+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 2
+[2025-07-25T14:24:11.273+0000] {taskinstance.py:2191} INFO - Executing <Task(BashOperator): prepare_model_data_j_3> on 2025-07-24 06:00:00+00:00
+[2025-07-25T14:24:11.282+0000] {standard_task_runner.py:60} INFO - Started process 444 to run task
+[2025-07-25T14:24:11.286+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'collect_flight_data_dag_new', 'prepare_model_data_j_3', 'scheduled__2025-07-24T06:00:00+00:00', '--job-id', '824', '--raw', '--subdir', 'DAGS_FOLDER/collect_flight_data_dag_new.py', '--cfg-path', '/tmp/tmpqo4mm22a']
+[2025-07-25T14:24:11.289+0000] {standard_task_runner.py:88} INFO - Job 824: Subtask prepare_model_data_j_3
+[2025-07-25T14:24:11.364+0000] {task_command.py:423} INFO - Running <TaskInstance: collect_flight_data_dag_new.prepare_model_data_j_3 scheduled__2025-07-24T06:00:00+00:00 [running]> on host efb6bcb23fd1
+[2025-07-25T14:24:11.488+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='collect_flight_data_dag_new' AIRFLOW_CTX_TASK_ID='prepare_model_data_j_3' AIRFLOW_CTX_EXECUTION_DATE='2025-07-24T06:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-07-24T06:00:00+00:00'
+[2025-07-25T14:24:11.490+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-07-25T14:24:11.490+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'python /opt/airflow/scripts/prepare_model_data_j_3.py']
+[2025-07-25T14:24:11.511+0000] {subprocess.py:86} INFO - Output:
+[2025-07-25T14:24:12.980+0000] {subprocess.py:93} INFO - /opt/airflow/scripts/prepare_model_data_j_3.py:94: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+[2025-07-25T14:24:12.981+0000] {subprocess.py:93} INFO -   flights_df = pd.read_sql_query(f"""
+[2025-07-25T14:24:12.995+0000] {subprocess.py:93} INFO - ✅ Connexion à la base de données PostgreSQL établie.
+[2025-07-25T14:24:12.996+0000] {subprocess.py:93} INFO - ✅ Table PostgreSQL `model_training_data_j_3` vérifiée/créée.
+[2025-07-25T14:24:12.996+0000] {subprocess.py:93} INFO - ℹ️ Variable d'environnement AIRFLOW_EXECUTION_DATE non trouvée. Utilisation de la date d'aujourd'hui UTC.
+[2025-07-25T14:24:12.996+0000] {subprocess.py:93} INFO - Dates de données à préparer pour le modèle (J-3 seulement) : ['2025-07-22']
+[2025-07-25T14:24:12.996+0000] {subprocess.py:93} INFO - 
+[2025-07-25T14:24:12.997+0000] {subprocess.py:93} INFO - --- Préparation des données pour le modèle pour la date : 2025-07-22 ---
+[2025-07-25T14:24:12.997+0000] {subprocess.py:93} INFO - ✅ Connexion à la base de données PostgreSQL établie.
+[2025-07-25T14:24:12.997+0000] {subprocess.py:93} INFO - Chargement des données de vol pour la date : 2025-07-22
+[2025-07-25T14:24:12.997+0000] {subprocess.py:93} INFO - ⚠️ Aucune donnée de vol trouvée pour la date 2025-07-22.
+[2025-07-25T14:24:12.997+0000] {subprocess.py:93} INFO - 
+[2025-07-25T14:24:12.998+0000] {subprocess.py:93} INFO - ✅ Processus de préparation des données du modèle terminé.
+[2025-07-25T14:24:13.190+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2025-07-25T14:24:13.230+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=collect_flight_data_dag_new, task_id=prepare_model_data_j_3, execution_date=20250724T060000, start_date=20250725T142411, end_date=20250725T142413
+[2025-07-25T14:24:13.269+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2025-07-25T14:24:13.296+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check

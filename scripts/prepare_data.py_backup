@@ -1,0 +1,152 @@
+
+import psycopg2
+import pandas as pd
+from datetime import datetime
+
+# Assurez-vous que ce fichier 'config.py' existe et contient airport_coordinates
+# Par exemple, config.py pourrait ressembler à ceci:
+# airport_coordinates = {
+#     "JFK": {"latitude": 40.6413, "longitude": -73.7781},
+#     "LAX": {"latitude": 33.9416, "longitude": -118.4085},
+#     # ... ajoutez d'autres aéroports
+# }
+from config import airport_coordinates
+
+# === Configuration de la base de données PostgreSQL ===
+DB_HOST = "db" # Nom du service Docker si vous utilisez Docker Compose
+DB_NAME = "flight_data_db"
+DB_USER = "user"
+DB_PASSWORD = "password"
+
+def get_db_connection():
+    """
+    Établit une connexion à la base de données PostgreSQL.
+    """
+    conn = None
+    try:
+        conn = psycopg2.connect(host=DB_HOST, database=DB_NAME, user=DB_USER, password=DB_PASSWORD)
+        print("Connexion à la base de données réussie.")
+        return conn
+    except psycopg2.Error as e:
+        print(f"❌ Erreur de connexion à la base de données PostgreSQL : {e}")
+        return None
+
+def prepare_flight_data():
+    """
+    Récupère, joint et prépare les données de vol et météorologiques,
+    puis les sauvegarde dans une nouvelle table.
+    """
+    conn = get_db_connection()
+    if not conn:
+        print("Impossible de se connecter à la base de données pour préparer les données.")
+        return
+
+    try:
+        # 1. Récupérer les données de flight_status
+        print("Récupération des données de flight_status...")
+        df_status = pd.read_sql("SELECT * FROM flight_status", conn)
+        print(f"  {len(df_status)} enregistrements de statut récupérés.")
+
+        # 2. Récupérer les données de flight_schedules
+        print("Récupération des données de flight_schedules...")
+        df_schedules = pd.read_sql("SELECT * FROM flight_schedules", conn)
+        print(f"  {len(df_schedules)} enregistrements d'horaires récupérés.")
+
+        # 3. Récupérer les données de weather_data
+        print("Récupération des données météorologiques...")
+        df_weather = pd.read_sql("SELECT * FROM weather_data", conn)
+        print(f"  {len(df_weather)} enregistrements météo récupérés.")
+
+        # --- Préparation des données météo pour la jointure ---
+        # Créer un DataFrame de correspondance aéroport-coordonnées
+        airport_coords_list = []
+        for code, coords in airport_coordinates.items():
+            airport_coords_list.append({"airport_code": code, "latitude": coords["latitude"], "longitude": coords["longitude"]})
+        df_airport_coords = pd.DataFrame(airport_coords_list)
+
+        # Joindre df_weather avec les codes d'aéroport
+        # On joint sur latitude et longitude pour associer les données météo à un aéroport
+        df_weather_with_airport = pd.merge(df_weather,
+                                            df_airport_coords,
+                                            on=["latitude", "longitude"],
+                                            how="left")
+
+        # Renommer la colonne 'date' de df_weather en 'weather_date' pour éviter les conflits lors de la jointure finale
+        # C'est la ligne où la correction a été appliquée: suppression des backslashes
+        df_weather_with_airport = df_weather_with_airport.rename(columns={'date': 'weather_date'})
+
+        # --- Jointure des données ---
+        print("Jointure des tables...")
+        # Jointure entre status et schedules
+        df_merged = pd.merge(df_status,
+                             df_schedules,
+                             left_on=["airline_id", "flight_number", "flight_date", "departure_airport_code", "arrival_airport_code"],
+                             right_on=["airline_id", "flight_number", "flight_date", "origin_airport", "destination_airport"],
+                             how="left",
+                             suffixes=('_status', '_schedule'))
+        print(f"  Après jointure status-schedules : {len(df_merged)} enregistrements.")
+
+        # Jointure avec les données météo (départ)
+        df_merged = pd.merge(df_merged,
+                             df_weather_with_airport,
+                             left_on=["departure_airport_code", "flight_date"],
+                             right_on=["airport_code", "weather_date"],
+                             how="left",
+                             suffixes=('', '_dep_weather'))
+        print(f"  Après jointure avec météo départ : {len(df_merged)} enregistrements.")
+
+        # Jointure avec les données météo (arrivée)
+        df_merged = pd.merge(df_merged,
+                             df_weather_with_airport,
+                             left_on=["arrival_airport_code", "flight_date"],
+                             right_on=["airport_code", "weather_date"],
+                             how="left",
+                             suffixes=('', '_arr_weather'))
+        print(f"  Après jointure avec météo arrivée : {len(df_merged)} enregistrements.")
+
+        # --- Nettoyage et Ingénierie de Fonctionnalités (Exemples) ---
+        print("Nettoyage et ingénierie de fonctionnalités...")
+        # Convertir les colonnes de temps en datetime
+        time_cols = [
+            'actual_departure_time_local',
+            'estimated_departure_time_local',
+            'actual_arrival_time_local',
+            'estimated_arrival_time_local',
+            'scheduled_departure_time_local',
+            'scheduled_arrival_time_local'
+        ]
+        for col in time_cols:
+            df_merged[col] = pd.to_datetime(df_merged[col], errors='coerce')
+
+        # Calculer le retard (exemple simple: différence entre heure réelle et prévue au départ)
+        df_merged['departure_delay_minutes'] = (df_merged['actual_departure_time_local'] - df_merged['scheduled_departure_time_local']).dt.total_seconds() / 60
+
+        # Créer une variable cible binaire pour le retard (par exemple, > 15 minutes)
+        df_merged['is_delayed'] = (df_merged['departure_delay_minutes'] > 15).astype(int)
+
+        # Gérer les valeurs manquantes (exemple simple: remplir avec la moyenne ou 0)
+        df_merged['departure_delay_minutes'] = df_merged['departure_delay_minutes'].fillna(0)
+
+        # Supprimer les colonnes intermédiaires ou redondantes si nécessaire
+        df_merged = df_merged.drop(columns=[
+            'id_status', 'id_schedule', # Supprimer les IDs après jointure
+            'origin_airport', 'destination_airport', # Redondant après jointure
+            'id_dep_weather', 'latitude_dep_weather', 'longitude_dep_weather', 'weather_date_dep_weather', 'airport_code_dep_weather', # Colonnes météo intermédiaires
+            'id_arr_weather', 'latitude_arr_weather', 'longitude_arr_weather', 'weather_date_arr_weather', 'airport_code_arr_weather', # Colonnes météo intermédiaires
+            'record_date_dep_weather', 'record_date_arr_weather' # Redondant
+        ], errors='ignore')
+
+        # Sauvegarder les données préparées dans une nouvelle table PostgreSQL
+        print("Sauvegarde des données préparées dans la table prepared_flight_data...")
+        df_merged.to_sql('prepared_flight_data', conn, if_exists='replace', index=False)
+        print(f"✅ {len(df_merged)} enregistrements préparés et sauvegardés dans prepared_flight_data.")
+
+    except Exception as e:
+        print(f"❌ Erreur lors de la préparation des données : {e}")
+    finally:
+        if conn:
+            conn.close()
+            print("Connexion à la base de données fermée.")
+
+if __name__ == "__main__":
+    prepare_flight_data()

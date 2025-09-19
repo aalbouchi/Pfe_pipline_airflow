@@ -1,0 +1,348 @@
+[2025-07-16T16:49:32.415+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: collect_flight_data_dag_new.collect_flight_schedules scheduled__2025-07-15T06:00:00+00:00 [queued]>
+[2025-07-16T16:49:32.426+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: collect_flight_data_dag_new.collect_flight_schedules scheduled__2025-07-15T06:00:00+00:00 [queued]>
+[2025-07-16T16:49:32.426+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 2
+[2025-07-16T16:49:32.443+0000] {taskinstance.py:2191} INFO - Executing <Task(BashOperator): collect_flight_schedules> on 2025-07-15 06:00:00+00:00
+[2025-07-16T16:49:32.451+0000] {standard_task_runner.py:60} INFO - Started process 281 to run task
+[2025-07-16T16:49:32.455+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'collect_flight_data_dag_new', 'collect_flight_schedules', 'scheduled__2025-07-15T06:00:00+00:00', '--job-id', '574', '--raw', '--subdir', 'DAGS_FOLDER/collect_flight_data_dag_new.py', '--cfg-path', '/tmp/tmpa0x2uiq5']
+[2025-07-16T16:49:32.458+0000] {standard_task_runner.py:88} INFO - Job 574: Subtask collect_flight_schedules
+[2025-07-16T16:49:32.531+0000] {task_command.py:423} INFO - Running <TaskInstance: collect_flight_data_dag_new.collect_flight_schedules scheduled__2025-07-15T06:00:00+00:00 [running]> on host 4fc01f97d7d7
+[2025-07-16T16:49:32.652+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='collect_flight_data_dag_new' AIRFLOW_CTX_TASK_ID='collect_flight_schedules' AIRFLOW_CTX_EXECUTION_DATE='2025-07-15T06:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-07-15T06:00:00+00:00'
+[2025-07-16T16:49:32.653+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-07-16T16:49:32.654+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'python /opt/airflow/scripts/get_flight_schedules.py']
+[2025-07-16T16:49:32.673+0000] {subprocess.py:86} INFO - Output:
+[2025-07-16T16:50:33.299+0000] {subprocess.py:93} INFO - ✅ Table flight_schedules vérifiée/créée et contrainte d'unicité ajoutée (si nécessaire) dans PostgreSQL.
+[2025-07-16T16:50:33.299+0000] {subprocess.py:93} INFO - Tentative de récupération du token d'accès...
+[2025-07-16T16:50:33.300+0000] {subprocess.py:93} INFO - ✅ Token obtenu avec succès.
+[2025-07-16T16:50:33.300+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:50:33.300+0000] {subprocess.py:93} INFO - --- Début de la récupération des horaires pour les vols du 2025-07-15 ---
+[2025-07-16T16:50:33.300+0000] {subprocess.py:93} INFO -   Traitement du vol : AC840 (YYZ-FRA) pour le 2025-07-15
+[2025-07-16T16:50:33.301+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:50:33.301+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/YYZ/FRA/2025-07-15?flightNumber=840&airlineID=AC
+[2025-07-16T16:50:33.301+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:50:33.301+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH6789 du 2025-07-15.
+[2025-07-16T16:50:33.301+0000] {subprocess.py:93} INFO -   Traitement du vol : AC841 (FRA-YYZ) pour le 2025-07-15
+[2025-07-16T16:50:33.303+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:50:33.303+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/YYZ/2025-07-15?flightNumber=841&airlineID=AC
+[2025-07-16T16:50:33.304+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:50:33.304+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH6676 du 2025-07-15.
+[2025-07-16T16:50:33.304+0000] {subprocess.py:93} INFO -   Traitement du vol : AC872 (YYZ-CDG) pour le 2025-07-15
+[2025-07-16T16:50:33.304+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:50:33.304+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/YYZ/CDG/2025-07-15?flightNumber=872&airlineID=AC
+[2025-07-16T16:50:33.306+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:50:33.306+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH6825 du 2025-07-15.
+[2025-07-16T16:50:33.306+0000] {subprocess.py:93} INFO -   Traitement du vol : AC873 (CDG-YYZ) pour le 2025-07-15
+[2025-07-16T16:50:33.306+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:50:33.307+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/CDG/YYZ/2025-07-15?flightNumber=873&airlineID=AC
+[2025-07-16T16:50:33.307+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:50:33.307+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH6824 du 2025-07-15.
+[2025-07-16T16:50:33.308+0000] {subprocess.py:93} INFO -   Traitement du vol : LH094 (FRA-MUC) pour le 2025-07-15
+[2025-07-16T16:50:33.308+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:50:33.308+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/MUC/2025-07-15?flightNumber=094&airlineID=LH
+[2025-07-16T16:50:33.308+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:50:33.308+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH94 du 2025-07-15.
+[2025-07-16T16:50:33.308+0000] {subprocess.py:93} INFO -   Traitement du vol : LH100 (FRA-MUC) pour le 2025-07-15
+[2025-07-16T16:50:33.309+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:50:33.309+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/MUC/2025-07-15?flightNumber=100&airlineID=LH
+[2025-07-16T16:50:33.309+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:50:33.309+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH94 du 2025-07-15.
+[2025-07-16T16:50:33.309+0000] {subprocess.py:93} INFO -   Traitement du vol : LH101 (MUC-FRA) pour le 2025-07-15
+[2025-07-16T16:50:33.309+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:50:33.310+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/MUC/FRA/2025-07-15?flightNumber=101&airlineID=LH
+[2025-07-16T16:50:33.310+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:50:33.310+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH3447 du 2025-07-15.
+[2025-07-16T16:50:33.310+0000] {subprocess.py:93} INFO -   Traitement du vol : LH102 (FRA-MUC) pour le 2025-07-15
+[2025-07-16T16:50:33.310+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:50:33.311+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/MUC/2025-07-15?flightNumber=102&airlineID=LH
+[2025-07-16T16:50:33.311+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:50:33.311+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH94 du 2025-07-15.
+[2025-07-16T16:50:33.312+0000] {subprocess.py:93} INFO -   Traitement du vol : LH103 (MUC-FRA) pour le 2025-07-15
+[2025-07-16T16:50:33.312+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:50:33.312+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/MUC/FRA/2025-07-15?flightNumber=103&airlineID=LH
+[2025-07-16T16:50:33.312+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:50:33.312+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH3447 du 2025-07-15.
+[2025-07-16T16:50:33.312+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2000 (MUC-DUS) pour le 2025-07-15
+[2025-07-16T16:50:33.313+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:50:33.313+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/MUC/DUS/2025-07-15?flightNumber=2000&airlineID=LH
+[2025-07-16T16:50:33.313+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:50:33.313+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH2000 du 2025-07-15.
+[2025-07-16T16:50:33.313+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2001 (DUS-MUC) pour le 2025-07-15
+[2025-07-16T16:50:33.314+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:50:33.314+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/DUS/MUC/2025-07-15?flightNumber=2001&airlineID=LH
+[2025-07-16T16:50:33.314+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:50:33.314+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH2031 du 2025-07-15.
+[2025-07-16T16:50:33.314+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2004 (MUC-DUS) pour le 2025-07-15
+[2025-07-16T16:50:33.315+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:50:33.315+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/MUC/DUS/2025-07-15?flightNumber=2004&airlineID=LH
+[2025-07-16T16:50:33.315+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:50:33.315+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH2000 du 2025-07-15.
+[2025-07-16T16:50:33.316+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2031 (DUS-MUC) pour le 2025-07-15
+[2025-07-16T16:50:33.316+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:50:33.316+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/DUS/MUC/2025-07-15?flightNumber=2031&airlineID=LH
+[2025-07-16T16:50:33.316+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:50:33.316+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH2031 du 2025-07-15.
+[2025-07-16T16:50:33.317+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2478 (MUC-LHR) pour le 2025-07-15
+[2025-07-16T16:50:33.317+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:50:33.317+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/MUC/LHR/2025-07-15?flightNumber=2478&airlineID=LH
+[2025-07-16T16:50:33.317+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:50:33.317+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH2470 du 2025-07-15.
+[2025-07-16T16:50:33.317+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2479 (LHR-MUC) pour le 2025-07-15
+[2025-07-16T16:50:33.318+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:50:33.318+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/LHR/MUC/2025-07-15?flightNumber=2479&airlineID=LH
+[2025-07-16T16:50:33.318+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:50:33.318+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH2483 du 2025-07-15.
+[2025-07-16T16:50:33.318+0000] {subprocess.py:93} INFO -   Traitement du vol : LH400 (FRA-JFK) pour le 2025-07-15
+[2025-07-16T16:50:33.318+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:50:33.319+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/JFK/2025-07-15?flightNumber=400&airlineID=LH
+[2025-07-16T16:50:33.319+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:50:33.319+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH400 du 2025-07-15.
+[2025-07-16T16:50:33.319+0000] {subprocess.py:93} INFO -   Traitement du vol : LH401 (JFK-FRA) pour le 2025-07-15
+[2025-07-16T16:50:33.320+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:50:33.320+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/JFK/FRA/2025-07-15?flightNumber=401&airlineID=LH
+[2025-07-16T16:50:33.320+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:50:33.320+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH401 du 2025-07-15.
+[2025-07-16T16:50:33.320+0000] {subprocess.py:93} INFO -   Traitement du vol : LH410 (MUC-JFK) pour le 2025-07-15
+[2025-07-16T16:50:33.321+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:50:33.321+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/MUC/JFK/2025-07-15?flightNumber=410&airlineID=LH
+[2025-07-16T16:50:33.321+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:50:33.322+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH410 du 2025-07-15.
+[2025-07-16T16:50:33.322+0000] {subprocess.py:93} INFO -   Traitement du vol : LH411 (JFK-MUC) pour le 2025-07-15
+[2025-07-16T16:50:33.322+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:50:33.322+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/JFK/MUC/2025-07-15?flightNumber=411&airlineID=LH
+[2025-07-16T16:50:33.322+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:50:33.322+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH411 du 2025-07-15.
+[2025-07-16T16:50:33.323+0000] {subprocess.py:93} INFO -   Traitement du vol : LH414 (MUC-IAD) pour le 2025-07-15
+[2025-07-16T16:50:33.323+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:50:33.323+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/MUC/IAD/2025-07-15?flightNumber=414&airlineID=LH
+[2025-07-16T16:50:33.326+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:50:33.326+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH9280 du 2025-07-15.
+[2025-07-16T16:50:33.326+0000] {subprocess.py:93} INFO -   Traitement du vol : LH415 (IAD-MUC) pour le 2025-07-15
+[2025-07-16T16:50:33.327+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:50:33.327+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/IAD/MUC/2025-07-15?flightNumber=415&airlineID=LH
+[2025-07-16T16:50:33.331+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:50:33.331+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH9281 du 2025-07-15.
+[2025-07-16T16:50:33.331+0000] {subprocess.py:93} INFO -   Traitement du vol : LH430 (FRA-ORD) pour le 2025-07-15
+[2025-07-16T16:50:33.332+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:50:33.332+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/ORD/2025-07-15?flightNumber=430&airlineID=LH
+[2025-07-16T16:50:33.332+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:50:33.332+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH9152 du 2025-07-15.
+[2025-07-16T16:50:33.332+0000] {subprocess.py:93} INFO -   Traitement du vol : LH431 (ORD-FRA) pour le 2025-07-15
+[2025-07-16T16:50:33.332+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:50:33.333+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/ORD/FRA/2025-07-15?flightNumber=431&airlineID=LH
+[2025-07-16T16:50:33.333+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:51:31.051+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH9153 du 2025-07-15.
+[2025-07-16T16:51:31.052+0000] {subprocess.py:93} INFO -   Traitement du vol : LH440 (FRA-IAH) pour le 2025-07-15
+[2025-07-16T16:51:31.052+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:51:31.052+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/IAH/2025-07-15?flightNumber=440&airlineID=LH
+[2025-07-16T16:51:31.053+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:51:31.053+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH440 du 2025-07-15.
+[2025-07-16T16:51:31.053+0000] {subprocess.py:93} INFO -   Traitement du vol : LH441 (IAH-FRA) pour le 2025-07-15
+[2025-07-16T16:51:31.053+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:51:31.054+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/IAH/FRA/2025-07-15?flightNumber=441&airlineID=LH
+[2025-07-16T16:51:31.054+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:51:31.054+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH441 du 2025-07-15.
+[2025-07-16T16:51:31.054+0000] {subprocess.py:93} INFO -   Traitement du vol : LH446 (FRA-DEN) pour le 2025-07-15
+[2025-07-16T16:51:31.055+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:51:31.055+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/DEN/2025-07-15?flightNumber=446&airlineID=LH
+[2025-07-16T16:51:31.055+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:51:31.055+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH7586 du 2025-07-15.
+[2025-07-16T16:51:31.055+0000] {subprocess.py:93} INFO -   Traitement du vol : LH447 (DEN-FRA) pour le 2025-07-15
+[2025-07-16T16:51:31.055+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:51:31.056+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/DEN/FRA/2025-07-15?flightNumber=447&airlineID=LH
+[2025-07-16T16:51:31.056+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:51:31.056+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH7582 du 2025-07-15.
+[2025-07-16T16:51:31.056+0000] {subprocess.py:93} INFO -   Traitement du vol : LH454 (FRA-SFO) pour le 2025-07-15
+[2025-07-16T16:51:31.056+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:51:31.057+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/SFO/2025-07-15?flightNumber=454&airlineID=LH
+[2025-07-16T16:51:31.057+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:51:31.057+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH454 du 2025-07-15.
+[2025-07-16T16:51:31.057+0000] {subprocess.py:93} INFO -   Traitement du vol : LH455 (SFO-FRA) pour le 2025-07-15
+[2025-07-16T16:51:31.057+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:51:31.057+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/SFO/FRA/2025-07-15?flightNumber=455&airlineID=LH
+[2025-07-16T16:51:31.058+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:51:31.058+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH9403 du 2025-07-15.
+[2025-07-16T16:51:31.058+0000] {subprocess.py:93} INFO -   Traitement du vol : LH457 (LAX-FRA) pour le 2025-07-15
+[2025-07-16T16:51:31.058+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:51:31.059+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/LAX/FRA/2025-07-15?flightNumber=457&airlineID=LH
+[2025-07-16T16:51:31.059+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:51:31.059+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH457 du 2025-07-15.
+[2025-07-16T16:51:31.059+0000] {subprocess.py:93} INFO -   Traitement du vol : LH458 (MUC-SFO) pour le 2025-07-15
+[2025-07-16T16:51:31.059+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:51:31.060+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/MUC/SFO/2025-07-15?flightNumber=458&airlineID=LH
+[2025-07-16T16:51:31.060+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:51:31.060+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH7995 du 2025-07-15.
+[2025-07-16T16:51:31.060+0000] {subprocess.py:93} INFO -   Traitement du vol : LH459 (SFO-MUC) pour le 2025-07-15
+[2025-07-16T16:51:31.060+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:51:31.060+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/SFO/MUC/2025-07-15?flightNumber=459&airlineID=LH
+[2025-07-16T16:51:31.061+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:51:31.061+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH7996 du 2025-07-15.
+[2025-07-16T16:51:31.061+0000] {subprocess.py:93} INFO -   Traitement du vol : LH470 (FRA-YYZ) pour le 2025-07-15
+[2025-07-16T16:51:31.061+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:51:31.061+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/YYZ/2025-07-15?flightNumber=470&airlineID=LH
+[2025-07-16T16:51:31.062+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:51:31.062+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH6676 du 2025-07-15.
+[2025-07-16T16:51:31.062+0000] {subprocess.py:93} INFO -   Traitement du vol : LH471 (YYZ-FRA) pour le 2025-07-15
+[2025-07-16T16:51:31.062+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:51:31.062+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/YYZ/FRA/2025-07-15?flightNumber=471&airlineID=LH
+[2025-07-16T16:51:31.062+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:51:31.063+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH6789 du 2025-07-15.
+[2025-07-16T16:51:31.063+0000] {subprocess.py:93} INFO -   Traitement du vol : LH480 (MUC-DEN) pour le 2025-07-15
+[2025-07-16T16:51:31.063+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:51:31.063+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/MUC/DEN/2025-07-15?flightNumber=480&airlineID=LH
+[2025-07-16T16:51:31.063+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:51:31.064+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH480 du 2025-07-15.
+[2025-07-16T16:51:31.064+0000] {subprocess.py:93} INFO -   Traitement du vol : LH481 (DEN-MUC) pour le 2025-07-15
+[2025-07-16T16:51:31.064+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:51:31.064+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/DEN/MUC/2025-07-15?flightNumber=481&airlineID=LH
+[2025-07-16T16:51:31.064+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:51:31.064+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH481 du 2025-07-15.
+[2025-07-16T16:51:31.065+0000] {subprocess.py:93} INFO -   Traitement du vol : LH490 (FRA-SEA) pour le 2025-07-15
+[2025-07-16T16:51:31.065+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:51:31.065+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/SEA/2025-07-15?flightNumber=490&airlineID=LH
+[2025-07-16T16:51:31.065+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:51:31.065+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH490 du 2025-07-15.
+[2025-07-16T16:51:31.065+0000] {subprocess.py:93} INFO -   Traitement du vol : LH491 (SEA-FRA) pour le 2025-07-15
+[2025-07-16T16:51:31.066+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:51:31.066+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/SEA/FRA/2025-07-15?flightNumber=491&airlineID=LH
+[2025-07-16T16:51:31.066+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:51:31.066+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH491 du 2025-07-15.
+[2025-07-16T16:51:31.066+0000] {subprocess.py:93} INFO -   Traitement du vol : LH572 (FRA-JNB) pour le 2025-07-15
+[2025-07-16T16:51:31.067+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:51:31.067+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/JNB/2025-07-15?flightNumber=572&airlineID=LH
+[2025-07-16T16:51:31.067+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:51:31.067+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH572 du 2025-07-15.
+[2025-07-16T16:51:31.067+0000] {subprocess.py:93} INFO -   Traitement du vol : LH573 (JNB-FRA) pour le 2025-07-15
+[2025-07-16T16:51:31.068+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:51:31.068+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/JNB/FRA/2025-07-15?flightNumber=573&airlineID=LH
+[2025-07-16T16:51:31.068+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:51:31.068+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH573 du 2025-07-15.
+[2025-07-16T16:51:31.068+0000] {subprocess.py:93} INFO -   Traitement du vol : LH630 (FRA-DXB) pour le 2025-07-15
+[2025-07-16T16:51:31.068+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:51:31.069+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/DXB/2025-07-15?flightNumber=630&airlineID=LH
+[2025-07-16T16:51:31.069+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:51:31.069+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH630 du 2025-07-15.
+[2025-07-16T16:51:31.069+0000] {subprocess.py:93} INFO -   Traitement du vol : LH631 (DXB-FRA) pour le 2025-07-15
+[2025-07-16T16:51:31.069+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:51:31.070+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/DXB/FRA/2025-07-15?flightNumber=631&airlineID=LH
+[2025-07-16T16:51:31.070+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:51:31.070+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH631 du 2025-07-15.
+[2025-07-16T16:51:31.070+0000] {subprocess.py:93} INFO -   Traitement du vol : LH712 (FRA-ICN) pour le 2025-07-15
+[2025-07-16T16:51:31.070+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:51:31.070+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/ICN/2025-07-15?flightNumber=712&airlineID=LH
+[2025-07-16T16:51:31.071+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:51:31.071+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH712 du 2025-07-15.
+[2025-07-16T16:51:31.071+0000] {subprocess.py:93} INFO -   Traitement du vol : LH713 (ICN-FRA) pour le 2025-07-15
+[2025-07-16T16:51:31.071+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:51:31.071+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/ICN/FRA/2025-07-15?flightNumber=713&airlineID=LH
+[2025-07-16T16:51:31.071+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:51:31.072+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH713 du 2025-07-15.
+[2025-07-16T16:51:31.072+0000] {subprocess.py:93} INFO -   Traitement du vol : LH726 (MUC-PVG) pour le 2025-07-15
+[2025-07-16T16:51:31.072+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:51:31.072+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/MUC/PVG/2025-07-15?flightNumber=726&airlineID=LH
+[2025-07-16T16:51:31.072+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:51:31.073+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH726 du 2025-07-15.
+[2025-07-16T16:51:31.073+0000] {subprocess.py:93} INFO -   Traitement du vol : LH727 (PVG-MUC) pour le 2025-07-15
+[2025-07-16T16:51:31.073+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:51:31.073+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/PVG/MUC/2025-07-15?flightNumber=727&airlineID=LH
+[2025-07-16T16:51:31.073+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:51:31.073+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH727 du 2025-07-15.
+[2025-07-16T16:51:31.074+0000] {subprocess.py:93} INFO -   Traitement du vol : LH760 (FRA-DEL) pour le 2025-07-15
+[2025-07-16T16:52:19.961+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:52:19.963+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/DEL/2025-07-15?flightNumber=760&airlineID=LH
+[2025-07-16T16:52:19.963+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:52:19.963+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH5294 du 2025-07-15.
+[2025-07-16T16:52:19.964+0000] {subprocess.py:93} INFO -   Traitement du vol : LH761 (DEL-FRA) pour le 2025-07-15
+[2025-07-16T16:52:19.964+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:52:19.964+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/DEL/FRA/2025-07-15?flightNumber=761&airlineID=LH
+[2025-07-16T16:52:19.964+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:52:19.965+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH761 du 2025-07-15.
+[2025-07-16T16:52:19.965+0000] {subprocess.py:93} INFO -   Traitement du vol : LH764 (MUC-BLR) pour le 2025-07-15
+[2025-07-16T16:52:19.965+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:52:19.966+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/MUC/BLR/2025-07-15?flightNumber=764&airlineID=LH
+[2025-07-16T16:52:19.966+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:52:19.966+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH764 du 2025-07-15.
+[2025-07-16T16:52:19.966+0000] {subprocess.py:93} INFO -   Traitement du vol : LH772 (MUC-BKK) pour le 2025-07-15
+[2025-07-16T16:52:19.967+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:52:19.967+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/MUC/BKK/2025-07-15?flightNumber=772&airlineID=LH
+[2025-07-16T16:52:19.967+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:52:19.967+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH772 du 2025-07-15.
+[2025-07-16T16:52:19.968+0000] {subprocess.py:93} INFO -   Traitement du vol : LH773 (BKK-MUC) pour le 2025-07-15
+[2025-07-16T16:52:19.968+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:52:19.969+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/BKK/MUC/2025-07-15?flightNumber=773&airlineID=LH
+[2025-07-16T16:52:19.969+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:52:19.969+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH773 du 2025-07-15.
+[2025-07-16T16:52:19.970+0000] {subprocess.py:93} INFO -   Traitement du vol : LH900 (FRA-LHR) pour le 2025-07-15
+[2025-07-16T16:52:19.970+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:52:19.970+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/LHR/2025-07-15?flightNumber=900&airlineID=LH
+[2025-07-16T16:52:19.971+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:52:19.971+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH924 du 2025-07-15.
+[2025-07-16T16:52:19.971+0000] {subprocess.py:93} INFO -   Traitement du vol : LH901 (LHR-FRA) pour le 2025-07-15
+[2025-07-16T16:52:19.972+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:52:19.972+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/LHR/FRA/2025-07-15?flightNumber=901&airlineID=LH
+[2025-07-16T16:52:19.972+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:52:19.972+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH921 du 2025-07-15.
+[2025-07-16T16:52:19.973+0000] {subprocess.py:93} INFO -   Traitement du vol : LH904 (FRA-LHR) pour le 2025-07-15
+[2025-07-16T16:52:19.973+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:52:19.973+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/LHR/2025-07-15?flightNumber=904&airlineID=LH
+[2025-07-16T16:52:19.973+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:52:19.974+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH924 du 2025-07-15.
+[2025-07-16T16:52:19.974+0000] {subprocess.py:93} INFO -   Traitement du vol : LH905 (LHR-FRA) pour le 2025-07-15
+[2025-07-16T16:52:19.974+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:52:19.975+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/LHR/FRA/2025-07-15?flightNumber=905&airlineID=LH
+[2025-07-16T16:52:19.975+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:52:19.975+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH921 du 2025-07-15.
+[2025-07-16T16:52:19.976+0000] {subprocess.py:93} INFO -   Traitement du vol : LH921 (LHR-FRA) pour le 2025-07-15
+[2025-07-16T16:52:19.976+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:52:19.976+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/LHR/FRA/2025-07-15?flightNumber=921&airlineID=LH
+[2025-07-16T16:52:19.977+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:52:19.977+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH921 du 2025-07-15.
+[2025-07-16T16:52:19.977+0000] {subprocess.py:93} INFO -   Traitement du vol : LH924 (FRA-LHR) pour le 2025-07-15
+[2025-07-16T16:52:19.978+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:52:19.978+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/LHR/2025-07-15?flightNumber=924&airlineID=LH
+[2025-07-16T16:52:19.978+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:52:19.978+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH924 du 2025-07-15.
+[2025-07-16T16:52:19.979+0000] {subprocess.py:93} INFO -   Traitement du vol : LX1072 (ZRH-FRA) pour le 2025-07-15
+[2025-07-16T16:52:19.979+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:52:19.979+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/ZRH/FRA/2025-07-15?flightNumber=1072&airlineID=LX
+[2025-07-16T16:52:19.980+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:52:19.980+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH5737 du 2025-07-15.
+[2025-07-16T16:52:19.980+0000] {subprocess.py:93} INFO -   Traitement du vol : LX1073 (FRA-ZRH) pour le 2025-07-15
+[2025-07-16T16:52:19.980+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:52:19.981+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/ZRH/2025-07-15?flightNumber=1073&airlineID=LX
+[2025-07-16T16:52:19.981+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:52:19.981+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH1182 du 2025-07-15.
+[2025-07-16T16:52:19.981+0000] {subprocess.py:93} INFO -   Traitement du vol : LX976 (ZRH-BER) pour le 2025-07-15
+[2025-07-16T16:52:19.982+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:52:19.982+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/ZRH/BER/2025-07-15?flightNumber=976&airlineID=LX
+[2025-07-16T16:52:19.983+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:52:19.983+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LX974 du 2025-07-15.
+[2025-07-16T16:52:19.983+0000] {subprocess.py:93} INFO -   Traitement du vol : LX977 (BER-ZRH) pour le 2025-07-15
+[2025-07-16T16:52:19.984+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:52:19.984+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/BER/ZRH/2025-07-15?flightNumber=977&airlineID=LX
+[2025-07-16T16:52:19.984+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:52:19.984+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour EW8760 du 2025-07-15.
+[2025-07-16T16:52:19.985+0000] {subprocess.py:93} INFO -   Traitement du vol : UA8838 (EWR-FRA) pour le 2025-07-15
+[2025-07-16T16:52:19.985+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:52:19.986+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/EWR/FRA/2025-07-15?flightNumber=8838&airlineID=UA
+[2025-07-16T16:52:19.987+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:52:19.987+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH403 du 2025-07-15.
+[2025-07-16T16:52:19.987+0000] {subprocess.py:93} INFO -   Traitement du vol : UA8839 (FRA-EWR) pour le 2025-07-15
+[2025-07-16T16:52:19.988+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:52:19.988+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/EWR/2025-07-15?flightNumber=8839&airlineID=UA
+[2025-07-16T16:52:19.988+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:52:19.989+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH7603 du 2025-07-15.
+[2025-07-16T16:52:19.989+0000] {subprocess.py:93} INFO -   Traitement du vol : UA906 (FRA-ORD) pour le 2025-07-15
+[2025-07-16T16:52:19.989+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:52:19.989+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/ORD/2025-07-15?flightNumber=906&airlineID=UA
+[2025-07-16T16:52:19.990+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:52:19.990+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH9152 du 2025-07-15.
+[2025-07-16T16:52:19.990+0000] {subprocess.py:93} INFO -   Traitement du vol : UA907 (ORD-FRA) pour le 2025-07-15
+[2025-07-16T16:52:19.990+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:52:19.991+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/ORD/FRA/2025-07-15?flightNumber=907&airlineID=UA
+[2025-07-16T16:52:19.991+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-16T16:52:19.991+0000] {subprocess.py:93} INFO - ✅ Données d'horaire de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour LH9153 du 2025-07-15.
+[2025-07-16T16:52:19.992+0000] {subprocess.py:93} INFO - 
+[2025-07-16T16:52:19.992+0000] {subprocess.py:93} INFO - --- Fin de la collecte des horaires pour toutes les dates cibles (J-1, J, J+1). ---
+[2025-07-16T16:52:20.002+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2025-07-16T16:52:20.036+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=collect_flight_data_dag_new, task_id=collect_flight_schedules, execution_date=20250715T060000, start_date=20250716T164932, end_date=20250716T165220
+[2025-07-16T16:52:20.100+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2025-07-16T16:52:20.135+0000] {taskinstance.py:3280} INFO - 1 downstream tasks scheduled from follow-on schedule check

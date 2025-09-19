@@ -1,0 +1,308 @@
+[2025-07-02T20:28:04.953+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: collect_flight_data_dag_new.collect_flight_schedules manual__2025-07-02T20:27:42.980715+00:00 [queued]>
+[2025-07-02T20:28:04.967+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: collect_flight_data_dag_new.collect_flight_schedules manual__2025-07-02T20:27:42.980715+00:00 [queued]>
+[2025-07-02T20:28:04.967+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 2
+[2025-07-02T20:28:04.988+0000] {taskinstance.py:2191} INFO - Executing <Task(BashOperator): collect_flight_schedules> on 2025-07-02 20:27:42.980715+00:00
+[2025-07-02T20:28:04.996+0000] {standard_task_runner.py:60} INFO - Started process 225 to run task
+[2025-07-02T20:28:05.000+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'collect_flight_data_dag_new', 'collect_flight_schedules', 'manual__2025-07-02T20:27:42.980715+00:00', '--job-id', '296', '--raw', '--subdir', 'DAGS_FOLDER/collect_flight_data_dag_new.py', '--cfg-path', '/tmp/tmpv9h4ssoy']
+[2025-07-02T20:28:05.003+0000] {standard_task_runner.py:88} INFO - Job 296: Subtask collect_flight_schedules
+[2025-07-02T20:28:05.068+0000] {task_command.py:423} INFO - Running <TaskInstance: collect_flight_data_dag_new.collect_flight_schedules manual__2025-07-02T20:27:42.980715+00:00 [running]> on host 4ef38f9b25c8
+[2025-07-02T20:28:05.208+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='collect_flight_data_dag_new' AIRFLOW_CTX_TASK_ID='collect_flight_schedules' AIRFLOW_CTX_EXECUTION_DATE='2025-07-02T20:27:42.980715+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-07-02T20:27:42.980715+00:00'
+[2025-07-02T20:28:05.209+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-07-02T20:28:05.210+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'python /opt/airflow/scripts/get_flight_schedules.py']
+[2025-07-02T20:28:05.233+0000] {subprocess.py:86} INFO - Output:
+[2025-07-02T20:29:02.115+0000] {subprocess.py:93} INFO - ✅ Table flight_schedules vérifiée/créée dans PostgreSQL (avec contrainte UNIQUE).
+[2025-07-02T20:29:02.115+0000] {subprocess.py:93} INFO - Tentative de récupération du token d'accès...
+[2025-07-02T20:29:02.116+0000] {subprocess.py:93} INFO - ✅ Token obtenu avec succès.
+[2025-07-02T20:29:02.116+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:02.116+0000] {subprocess.py:93} INFO - --- Début de la récupération des horaires pour les vols du 2025-07-02 ---
+[2025-07-02T20:29:02.117+0000] {subprocess.py:93} INFO - ℹ️ Aucune donnée de vol trouvée pour le 2025-07-02 dans la table flight_status.
+[2025-07-02T20:29:02.117+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:02.117+0000] {subprocess.py:93} INFO - --- Début de la récupération des horaires pour les vols du 2025-07-01 ---
+[2025-07-02T20:29:02.117+0000] {subprocess.py:93} INFO -   Traitement du vol : LH094 (FRA-MUC) pour le 2025-07-01
+[2025-07-02T20:29:02.118+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:02.118+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/MUC/2025-07-01?flightNumber=094&airlineID=LH
+[2025-07-02T20:29:02.118+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-02T20:29:02.119+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'écriture dans la base de données : there is no unique or exclusion constraint matching the ON CONFLICT specification
+[2025-07-02T20:29:02.119+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:02.119+0000] {subprocess.py:93} INFO -   Traitement du vol : LH100 (FRA-MUC) pour le 2025-07-01
+[2025-07-02T20:29:02.119+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:02.119+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/MUC/2025-07-01?flightNumber=100&airlineID=LH
+[2025-07-02T20:29:02.120+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-02T20:29:02.120+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'écriture dans la base de données : there is no unique or exclusion constraint matching the ON CONFLICT specification
+[2025-07-02T20:29:02.120+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:02.120+0000] {subprocess.py:93} INFO -   Traitement du vol : LH101 (MUC-FRA) pour le 2025-07-01
+[2025-07-02T20:29:02.120+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:02.120+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/MUC/FRA/2025-07-01?flightNumber=101&airlineID=LH
+[2025-07-02T20:29:02.121+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-02T20:29:02.121+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'écriture dans la base de données : there is no unique or exclusion constraint matching the ON CONFLICT specification
+[2025-07-02T20:29:02.121+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:02.121+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2000 (MUC-DUS) pour le 2025-07-01
+[2025-07-02T20:29:02.121+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:02.122+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/MUC/DUS/2025-07-01?flightNumber=2000&airlineID=LH
+[2025-07-02T20:29:02.122+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-02T20:29:02.122+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'écriture dans la base de données : there is no unique or exclusion constraint matching the ON CONFLICT specification
+[2025-07-02T20:29:02.122+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:02.123+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2001 (DUS-MUC) pour le 2025-07-01
+[2025-07-02T20:29:02.123+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:02.123+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/DUS/MUC/2025-07-01?flightNumber=2001&airlineID=LH
+[2025-07-02T20:29:02.123+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-02T20:29:02.123+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'écriture dans la base de données : there is no unique or exclusion constraint matching the ON CONFLICT specification
+[2025-07-02T20:29:02.123+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:02.124+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2004 (MUC-DUS) pour le 2025-07-01
+[2025-07-02T20:29:02.124+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:02.124+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/MUC/DUS/2025-07-01?flightNumber=2004&airlineID=LH
+[2025-07-02T20:29:02.124+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-02T20:29:02.124+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'écriture dans la base de données : there is no unique or exclusion constraint matching the ON CONFLICT specification
+[2025-07-02T20:29:02.125+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:02.125+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2031 (DUS-MUC) pour le 2025-07-01
+[2025-07-02T20:29:02.125+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:02.125+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/DUS/MUC/2025-07-01?flightNumber=2031&airlineID=LH
+[2025-07-02T20:29:02.125+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-02T20:29:02.126+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'écriture dans la base de données : there is no unique or exclusion constraint matching the ON CONFLICT specification
+[2025-07-02T20:29:02.126+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:02.126+0000] {subprocess.py:93} INFO -   Traitement du vol : LH3447 (ZMU-ZAQ) pour le 2025-07-01
+[2025-07-02T20:29:02.126+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:02.126+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/ZMU/ZAQ/2025-07-01?flightNumber=3447&airlineID=LH
+[2025-07-02T20:29:02.127+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 404
+[2025-07-02T20:29:02.127+0000] {subprocess.py:93} INFO - ℹ️ Aucun horaire trouvé pour le vol LH3447 de ZMU à ZAQ le 2025-07-01 (Code 404).
+[2025-07-02T20:29:02.127+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération de l'horaire pour le vol LH3447 le 2025-07-01.
+[2025-07-02T20:29:02.129+0000] {subprocess.py:93} INFO -   Traitement du vol : LH400 (FRA-JFK) pour le 2025-07-01
+[2025-07-02T20:29:02.129+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:02.129+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/JFK/2025-07-01?flightNumber=400&airlineID=LH
+[2025-07-02T20:29:02.130+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-02T20:29:02.130+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'écriture dans la base de données : there is no unique or exclusion constraint matching the ON CONFLICT specification
+[2025-07-02T20:29:02.130+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:02.131+0000] {subprocess.py:93} INFO -   Traitement du vol : LH401 (JFK-FRA) pour le 2025-07-01
+[2025-07-02T20:29:02.131+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:02.131+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/JFK/FRA/2025-07-01?flightNumber=401&airlineID=LH
+[2025-07-02T20:29:02.131+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-02T20:29:02.131+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'écriture dans la base de données : there is no unique or exclusion constraint matching the ON CONFLICT specification
+[2025-07-02T20:29:02.132+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:02.132+0000] {subprocess.py:93} INFO -   Traitement du vol : LH457 (LAX-FRA) pour le 2025-07-01
+[2025-07-02T20:29:02.132+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:02.132+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/LAX/FRA/2025-07-01?flightNumber=457&airlineID=LH
+[2025-07-02T20:29:02.132+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-02T20:29:02.133+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'écriture dans la base de données : there is no unique or exclusion constraint matching the ON CONFLICT specification
+[2025-07-02T20:29:02.133+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:02.133+0000] {subprocess.py:93} INFO -   Traitement du vol : LH900 (FRA-LHR) pour le 2025-07-01
+[2025-07-02T20:29:02.133+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:02.133+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/LHR/2025-07-01?flightNumber=900&airlineID=LH
+[2025-07-02T20:29:02.134+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-02T20:29:02.134+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'écriture dans la base de données : there is no unique or exclusion constraint matching the ON CONFLICT specification
+[2025-07-02T20:29:02.134+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:02.134+0000] {subprocess.py:93} INFO -   Traitement du vol : LH901 (LHR-FRA) pour le 2025-07-01
+[2025-07-02T20:29:02.134+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:02.135+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/LHR/FRA/2025-07-01?flightNumber=901&airlineID=LH
+[2025-07-02T20:29:02.135+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-02T20:29:02.135+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'écriture dans la base de données : there is no unique or exclusion constraint matching the ON CONFLICT specification
+[2025-07-02T20:29:02.135+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:02.135+0000] {subprocess.py:93} INFO -   Traitement du vol : LH921 (LHR-FRA) pour le 2025-07-01
+[2025-07-02T20:29:02.135+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:02.136+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/LHR/FRA/2025-07-01?flightNumber=921&airlineID=LH
+[2025-07-02T20:29:02.136+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-02T20:29:02.136+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'écriture dans la base de données : there is no unique or exclusion constraint matching the ON CONFLICT specification
+[2025-07-02T20:29:02.136+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:02.136+0000] {subprocess.py:93} INFO -   Traitement du vol : LH924 (FRA-LHR) pour le 2025-07-01
+[2025-07-02T20:29:02.136+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:02.137+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/LHR/2025-07-01?flightNumber=924&airlineID=LH
+[2025-07-02T20:29:02.137+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-02T20:29:02.137+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'écriture dans la base de données : there is no unique or exclusion constraint matching the ON CONFLICT specification
+[2025-07-02T20:29:02.137+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:02.137+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:02.138+0000] {subprocess.py:93} INFO - --- Début de la récupération des horaires pour les vols du 2025-06-30 ---
+[2025-07-02T20:29:02.138+0000] {subprocess.py:93} INFO -   Traitement du vol : LH094 (FRA-MUC) pour le 2025-06-30
+[2025-07-02T20:29:02.138+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:02.138+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/MUC/2025-06-30?flightNumber=094&airlineID=LH
+[2025-07-02T20:29:02.138+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-02T20:29:02.138+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'écriture dans la base de données : there is no unique or exclusion constraint matching the ON CONFLICT specification
+[2025-07-02T20:29:02.139+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:02.139+0000] {subprocess.py:93} INFO -   Traitement du vol : LH100 (FRA-MUC) pour le 2025-06-30
+[2025-07-02T20:29:02.139+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:02.139+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/MUC/2025-06-30?flightNumber=100&airlineID=LH
+[2025-07-02T20:29:02.139+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-02T20:29:02.140+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'écriture dans la base de données : there is no unique or exclusion constraint matching the ON CONFLICT specification
+[2025-07-02T20:29:02.140+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:02.140+0000] {subprocess.py:93} INFO -   Traitement du vol : LH101 (MUC-FRA) pour le 2025-06-30
+[2025-07-02T20:29:02.140+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:02.140+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/MUC/FRA/2025-06-30?flightNumber=101&airlineID=LH
+[2025-07-02T20:29:02.140+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-02T20:29:02.141+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'écriture dans la base de données : there is no unique or exclusion constraint matching the ON CONFLICT specification
+[2025-07-02T20:29:02.141+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:02.141+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2000 (MUC-DUS) pour le 2025-06-30
+[2025-07-02T20:29:02.141+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:02.141+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/MUC/DUS/2025-06-30?flightNumber=2000&airlineID=LH
+[2025-07-02T20:29:02.142+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-02T20:29:02.142+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'écriture dans la base de données : there is no unique or exclusion constraint matching the ON CONFLICT specification
+[2025-07-02T20:29:02.142+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:02.142+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2001 (DUS-MUC) pour le 2025-06-30
+[2025-07-02T20:29:02.143+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:02.143+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/DUS/MUC/2025-06-30?flightNumber=2001&airlineID=LH
+[2025-07-02T20:29:02.143+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-02T20:29:02.143+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'écriture dans la base de données : there is no unique or exclusion constraint matching the ON CONFLICT specification
+[2025-07-02T20:29:02.143+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:02.143+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2004 (MUC-DUS) pour le 2025-06-30
+[2025-07-02T20:29:54.693+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:54.694+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/MUC/DUS/2025-06-30?flightNumber=2004&airlineID=LH
+[2025-07-02T20:29:54.694+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-02T20:29:54.694+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'écriture dans la base de données : there is no unique or exclusion constraint matching the ON CONFLICT specification
+[2025-07-02T20:29:54.694+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:54.695+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2031 (DUS-MUC) pour le 2025-06-30
+[2025-07-02T20:29:54.695+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:54.695+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/DUS/MUC/2025-06-30?flightNumber=2031&airlineID=LH
+[2025-07-02T20:29:54.695+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-02T20:29:54.696+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'écriture dans la base de données : there is no unique or exclusion constraint matching the ON CONFLICT specification
+[2025-07-02T20:29:54.696+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:54.696+0000] {subprocess.py:93} INFO -   Traitement du vol : LH3447 (ZMU-ZAQ) pour le 2025-06-30
+[2025-07-02T20:29:54.696+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:54.697+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/ZMU/ZAQ/2025-06-30?flightNumber=3447&airlineID=LH
+[2025-07-02T20:29:54.697+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 404
+[2025-07-02T20:29:54.697+0000] {subprocess.py:93} INFO - ℹ️ Aucun horaire trouvé pour le vol LH3447 de ZMU à ZAQ le 2025-06-30 (Code 404).
+[2025-07-02T20:29:54.697+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération de l'horaire pour le vol LH3447 le 2025-06-30.
+[2025-07-02T20:29:54.697+0000] {subprocess.py:93} INFO -   Traitement du vol : LH400 (FRA-JFK) pour le 2025-06-30
+[2025-07-02T20:29:54.698+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:54.698+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/JFK/2025-06-30?flightNumber=400&airlineID=LH
+[2025-07-02T20:29:54.698+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-02T20:29:54.698+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'écriture dans la base de données : there is no unique or exclusion constraint matching the ON CONFLICT specification
+[2025-07-02T20:29:54.698+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:54.699+0000] {subprocess.py:93} INFO -   Traitement du vol : LH401 (JFK-FRA) pour le 2025-06-30
+[2025-07-02T20:29:54.699+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:54.699+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/JFK/FRA/2025-06-30?flightNumber=401&airlineID=LH
+[2025-07-02T20:29:54.699+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-02T20:29:54.699+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'écriture dans la base de données : there is no unique or exclusion constraint matching the ON CONFLICT specification
+[2025-07-02T20:29:54.699+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:54.700+0000] {subprocess.py:93} INFO -   Traitement du vol : LH457 (LAX-FRA) pour le 2025-06-30
+[2025-07-02T20:29:54.700+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:54.700+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/LAX/FRA/2025-06-30?flightNumber=457&airlineID=LH
+[2025-07-02T20:29:54.700+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-02T20:29:54.700+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'écriture dans la base de données : there is no unique or exclusion constraint matching the ON CONFLICT specification
+[2025-07-02T20:29:54.701+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:54.701+0000] {subprocess.py:93} INFO -   Traitement du vol : LH900 (FRA-LHR) pour le 2025-06-30
+[2025-07-02T20:29:54.701+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:54.701+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/LHR/2025-06-30?flightNumber=900&airlineID=LH
+[2025-07-02T20:29:54.701+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-02T20:29:54.701+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'écriture dans la base de données : there is no unique or exclusion constraint matching the ON CONFLICT specification
+[2025-07-02T20:29:54.702+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:54.702+0000] {subprocess.py:93} INFO -   Traitement du vol : LH901 (LHR-FRA) pour le 2025-06-30
+[2025-07-02T20:29:54.702+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:54.702+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/LHR/FRA/2025-06-30?flightNumber=901&airlineID=LH
+[2025-07-02T20:29:54.702+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-02T20:29:54.703+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'écriture dans la base de données : there is no unique or exclusion constraint matching the ON CONFLICT specification
+[2025-07-02T20:29:54.703+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:54.703+0000] {subprocess.py:93} INFO -   Traitement du vol : LH921 (LHR-FRA) pour le 2025-06-30
+[2025-07-02T20:29:54.703+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:54.703+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/LHR/FRA/2025-06-30?flightNumber=921&airlineID=LH
+[2025-07-02T20:29:54.704+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-02T20:29:54.704+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'écriture dans la base de données : there is no unique or exclusion constraint matching the ON CONFLICT specification
+[2025-07-02T20:29:54.704+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:54.704+0000] {subprocess.py:93} INFO -   Traitement du vol : LH924 (FRA-LHR) pour le 2025-06-30
+[2025-07-02T20:29:54.704+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:54.704+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/LHR/2025-06-30?flightNumber=924&airlineID=LH
+[2025-07-02T20:29:54.705+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-02T20:29:54.705+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'écriture dans la base de données : there is no unique or exclusion constraint matching the ON CONFLICT specification
+[2025-07-02T20:29:54.705+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:54.705+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:54.705+0000] {subprocess.py:93} INFO - --- Début de la récupération des horaires pour les vols du 2025-06-29 ---
+[2025-07-02T20:29:54.706+0000] {subprocess.py:93} INFO -   Traitement du vol : LH901 (LHR-FRA) pour le 2025-06-29
+[2025-07-02T20:29:54.706+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:54.706+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/LHR/FRA/2025-06-29?flightNumber=901&airlineID=LH
+[2025-07-02T20:29:54.706+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-02T20:29:54.706+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'écriture dans la base de données : there is no unique or exclusion constraint matching the ON CONFLICT specification
+[2025-07-02T20:29:54.706+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:54.707+0000] {subprocess.py:93} INFO -   Traitement du vol : LH900 (FRA-LHR) pour le 2025-06-29
+[2025-07-02T20:29:54.707+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:54.707+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/LHR/2025-06-29?flightNumber=900&airlineID=LH
+[2025-07-02T20:29:54.707+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-02T20:29:54.707+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'écriture dans la base de données : there is no unique or exclusion constraint matching the ON CONFLICT specification
+[2025-07-02T20:29:54.708+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:54.708+0000] {subprocess.py:93} INFO -   Traitement du vol : LH400 (FRA-JFK) pour le 2025-06-29
+[2025-07-02T20:29:54.708+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:54.708+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/JFK/2025-06-29?flightNumber=400&airlineID=LH
+[2025-07-02T20:29:54.708+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-02T20:29:54.708+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'écriture dans la base de données : there is no unique or exclusion constraint matching the ON CONFLICT specification
+[2025-07-02T20:29:54.709+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:54.709+0000] {subprocess.py:93} INFO -   Traitement du vol : LH457 (LAX-FRA) pour le 2025-06-29
+[2025-07-02T20:29:54.709+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:54.709+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/LAX/FRA/2025-06-29?flightNumber=457&airlineID=LH
+[2025-07-02T20:29:54.709+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-02T20:29:54.710+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'écriture dans la base de données : there is no unique or exclusion constraint matching the ON CONFLICT specification
+[2025-07-02T20:29:54.710+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:54.710+0000] {subprocess.py:93} INFO -   Traitement du vol : LH100 (FRA-MUC) pour le 2025-06-29
+[2025-07-02T20:29:54.710+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:54.710+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/MUC/2025-06-29?flightNumber=100&airlineID=LH
+[2025-07-02T20:29:54.710+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-02T20:29:54.711+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'écriture dans la base de données : there is no unique or exclusion constraint matching the ON CONFLICT specification
+[2025-07-02T20:29:54.711+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:54.711+0000] {subprocess.py:93} INFO -   Traitement du vol : LH401 (JFK-FRA) pour le 2025-06-29
+[2025-07-02T20:29:54.711+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:54.711+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/JFK/FRA/2025-06-29?flightNumber=401&airlineID=LH
+[2025-07-02T20:29:54.712+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-02T20:29:54.712+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'écriture dans la base de données : there is no unique or exclusion constraint matching the ON CONFLICT specification
+[2025-07-02T20:29:54.712+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:54.712+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2001 (DUS-MUC) pour le 2025-06-29
+[2025-07-02T20:29:54.712+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:54.712+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/DUS/MUC/2025-06-29?flightNumber=2001&airlineID=LH
+[2025-07-02T20:29:54.713+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-02T20:29:54.713+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'écriture dans la base de données : there is no unique or exclusion constraint matching the ON CONFLICT specification
+[2025-07-02T20:29:54.713+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:54.713+0000] {subprocess.py:93} INFO -   Traitement du vol : LH101 (MUC-FRA) pour le 2025-06-29
+[2025-07-02T20:29:54.713+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:54.714+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/MUC/FRA/2025-06-29?flightNumber=101&airlineID=LH
+[2025-07-02T20:29:54.714+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-07-02T20:29:54.714+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'écriture dans la base de données : there is no unique or exclusion constraint matching the ON CONFLICT specification
+[2025-07-02T20:29:54.714+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:54.714+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:54.714+0000] {subprocess.py:93} INFO - --- Début de la récupération des horaires pour les vols du 2025-06-28 ---
+[2025-07-02T20:29:54.715+0000] {subprocess.py:93} INFO -   Traitement du vol : LH901 (LHR-FRA) pour le 2025-06-28
+[2025-07-02T20:29:54.715+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:54.715+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/LHR/FRA/2025-06-28?flightNumber=901&airlineID=LH
+[2025-07-02T20:29:54.715+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 404
+[2025-07-02T20:29:54.715+0000] {subprocess.py:93} INFO - ℹ️ Aucun horaire trouvé pour le vol LH901 de LHR à FRA le 2025-06-28 (Code 404).
+[2025-07-02T20:29:54.716+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération de l'horaire pour le vol LH901 le 2025-06-28.
+[2025-07-02T20:29:54.716+0000] {subprocess.py:93} INFO -   Traitement du vol : LH900 (FRA-LHR) pour le 2025-06-28
+[2025-07-02T20:29:54.716+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:54.716+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/LHR/2025-06-28?flightNumber=900&airlineID=LH
+[2025-07-02T20:29:54.716+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 404
+[2025-07-02T20:29:54.717+0000] {subprocess.py:93} INFO - ℹ️ Aucun horaire trouvé pour le vol LH900 de FRA à LHR le 2025-06-28 (Code 404).
+[2025-07-02T20:29:54.717+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération de l'horaire pour le vol LH900 le 2025-06-28.
+[2025-07-02T20:29:54.717+0000] {subprocess.py:93} INFO -   Traitement du vol : LH400 (FRA-JFK) pour le 2025-06-28
+[2025-07-02T20:29:54.717+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:54.718+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/JFK/2025-06-28?flightNumber=400&airlineID=LH
+[2025-07-02T20:29:54.718+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 404
+[2025-07-02T20:29:54.718+0000] {subprocess.py:93} INFO - ℹ️ Aucun horaire trouvé pour le vol LH400 de FRA à JFK le 2025-06-28 (Code 404).
+[2025-07-02T20:29:54.718+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération de l'horaire pour le vol LH400 le 2025-06-28.
+[2025-07-02T20:29:59.404+0000] {subprocess.py:93} INFO -   Traitement du vol : LH457 (LAX-FRA) pour le 2025-06-28
+[2025-07-02T20:29:59.404+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:59.404+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/LAX/FRA/2025-06-28?flightNumber=457&airlineID=LH
+[2025-07-02T20:29:59.405+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 404
+[2025-07-02T20:29:59.405+0000] {subprocess.py:93} INFO - ℹ️ Aucun horaire trouvé pour le vol LH457 de LAX à FRA le 2025-06-28 (Code 404).
+[2025-07-02T20:29:59.405+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération de l'horaire pour le vol LH457 le 2025-06-28.
+[2025-07-02T20:29:59.405+0000] {subprocess.py:93} INFO -   Traitement du vol : LH100 (FRA-MUC) pour le 2025-06-28
+[2025-07-02T20:29:59.405+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:59.406+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/MUC/2025-06-28?flightNumber=100&airlineID=LH
+[2025-07-02T20:29:59.406+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 404
+[2025-07-02T20:29:59.406+0000] {subprocess.py:93} INFO - ℹ️ Aucun horaire trouvé pour le vol LH100 de FRA à MUC le 2025-06-28 (Code 404).
+[2025-07-02T20:29:59.406+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération de l'horaire pour le vol LH100 le 2025-06-28.
+[2025-07-02T20:29:59.406+0000] {subprocess.py:93} INFO -   Traitement du vol : LH401 (JFK-FRA) pour le 2025-06-28
+[2025-07-02T20:29:59.407+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:59.407+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/JFK/FRA/2025-06-28?flightNumber=401&airlineID=LH
+[2025-07-02T20:29:59.407+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 404
+[2025-07-02T20:29:59.407+0000] {subprocess.py:93} INFO - ℹ️ Aucun horaire trouvé pour le vol LH401 de JFK à FRA le 2025-06-28 (Code 404).
+[2025-07-02T20:29:59.408+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération de l'horaire pour le vol LH401 le 2025-06-28.
+[2025-07-02T20:29:59.408+0000] {subprocess.py:93} INFO -   Traitement du vol : LH101 (MUC-FRA) pour le 2025-06-28
+[2025-07-02T20:29:59.409+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:59.409+0000] {subprocess.py:93} INFO - Requête URL pour l'horaire : https://api.lufthansa.com/v1/operations/schedules/MUC/FRA/2025-06-28?flightNumber=101&airlineID=LH
+[2025-07-02T20:29:59.409+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 404
+[2025-07-02T20:29:59.409+0000] {subprocess.py:93} INFO - ℹ️ Aucun horaire trouvé pour le vol LH101 de MUC à FRA le 2025-06-28 (Code 404).
+[2025-07-02T20:29:59.410+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération de l'horaire pour le vol LH101 le 2025-06-28.
+[2025-07-02T20:29:59.410+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:59.410+0000] {subprocess.py:93} INFO - --- Début de la récupération des horaires pour les vols du 2025-06-27 ---
+[2025-07-02T20:29:59.411+0000] {subprocess.py:93} INFO - ℹ️ Aucune donnée de vol trouvée pour le 2025-06-27 dans la table flight_status.
+[2025-07-02T20:29:59.411+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:59.411+0000] {subprocess.py:93} INFO - --- Début de la récupération des horaires pour les vols du 2025-06-26 ---
+[2025-07-02T20:29:59.411+0000] {subprocess.py:93} INFO - ℹ️ Aucune donnée de vol trouvée pour le 2025-06-26 dans la table flight_status.
+[2025-07-02T20:29:59.412+0000] {subprocess.py:93} INFO - 
+[2025-07-02T20:29:59.412+0000] {subprocess.py:93} INFO - --- Fin de la collecte des horaires pour les 7 derniers jours. ---
+[2025-07-02T20:29:59.437+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2025-07-02T20:29:59.471+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=collect_flight_data_dag_new, task_id=collect_flight_schedules, execution_date=20250702T202742, start_date=20250702T202804, end_date=20250702T202959
+[2025-07-02T20:29:59.517+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2025-07-02T20:29:59.551+0000] {taskinstance.py:3280} INFO - 1 downstream tasks scheduled from follow-on schedule check

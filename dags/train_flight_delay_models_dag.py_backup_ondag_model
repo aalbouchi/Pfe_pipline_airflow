@@ -1,0 +1,67 @@
+
+from airflow import DAG
+from airflow.operators.bash import BashOperator
+from datetime import datetime
+import pendulum
+import os
+
+# === Définition des chemins et variables d'environnement ===
+SCRIPT_DIR = "/opt/airflow/scripts"
+# Le chemin vers le script spécifique au modèle RandomForest
+TRAIN_RF_MODEL_SCRIPT_PATH = os.path.join(SCRIPT_DIR, "train_random_forest_model.py")
+
+# Configuration des variables d'environnement pour le script Python
+DB_HOST = os.getenv("DB_HOST", "db")
+DB_NAME = os.getenv("DB_NAME", "flight_data_db")
+DB_USER = os.getenv("DB_USER", "user")
+DB_PASSWORD = os.getenv("DB_PASSWORD", "password")
+
+
+with DAG(
+    dag_id="train_flight_delay_models", # Nom du DAG générique pour les modèles de retards de vol
+    start_date=pendulum.datetime(2025, 6, 28, tz="UTC"),
+    schedule_interval=None,
+    catchup=False,
+    tags=["ml", "model_training", "prediction", "flight_delay", "random_forest"],
+    description="DAG pour entraîner les modèles de prédiction des retards de vol (incluant RandomForest)",
+) as dag:
+
+    # Tâche pour entraîner le modèle RandomForest
+    train_random_forest_model_task = BashOperator(
+        task_id="train_random_forest_model_task", # Nom de la tâche spécifique au modèle RF
+        bash_command=f"python {TRAIN_RF_MODEL_SCRIPT_PATH}",
+        env={
+            "AIRFLOW_HOME": "/opt/airflow",
+            "DB_HOST": DB_HOST,
+            "DB_NAME": DB_NAME,
+            "DB_USER": DB_USER,
+            "DB_PASSWORD": DB_PASSWORD
+        },
+    )
+
+    # --- Commentaire pour l'ajout futur d'autres modèles ---
+    # Si vous souhaitez ajouter un autre modèle (ex: Régression Logistique),
+    # vous créeriez un nouveau script Python (ex: train_logistic_regression_model.py)
+    # et une nouvelle tâche dans ce même DAG :
+
+    """
+    # Exemple d'ajout d'une tâche pour un autre modèle
+    # from airflow.operators.bash import BashOperator # Déjà importé
+    # TRAIN_LR_MODEL_SCRIPT_PATH = os.path.join(SCRIPT_DIR, "train_logistic_regression_model.py")
+
+    # train_logistic_regression_model_task = BashOperator(
+    #     task_id="train_logistic_regression_model_task",
+    #     bash_command=f"python {TRAIN_LR_MODEL_SCRIPT_PATH}",
+    #     env={
+    #         "AIRFLOW_HOME": "/opt/airflow",
+    #         "DB_HOST": DB_HOST,
+    #         "DB_NAME": DB_NAME,
+    #         "DB_USER": DB_USER,
+    #         "DB_PASSWORD": DB_PASSWORD
+    #     },
+    # )
+
+    # Définir l'ordre des tâches si nécessaire
+    # train_random_forest_model_task >> train_logistic_regression_model_task
+    """
+    # ----------------------------------------------------

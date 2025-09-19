@@ -1,0 +1,225 @@
+
+import requests
+import json
+import psycopg2
+import os
+import time
+from datetime import datetime, timedelta
+
+# === Lufthansa API Credentials ===
+CLIENT_ID = "69sqsa2v76puspgjr894mp8tg"
+CLIENT_SECRET = "RG4nwjr4Ry"
+TOKEN_URL = "https://api.lufthansa.com/v1/oauth/token"
+BASE_URL = "https://api.lufthansa.com/v1"
+SCHEDULES_API_URL = f"{BASE_URL}/operations/schedules"
+
+# === Configuration de la base de données PostgreSQL ===
+DB_HOST = "db"
+DB_NAME = "flight_data_db"
+DB_USER = "user"
+DB_PASSWORD = "password"
+
+def get_db_connection():
+    conn = None
+    try:
+        conn = psycopg2.connect(host=DB_HOST, database=DB_NAME, user=DB_USER, password=DB_PASSWORD)
+        return conn
+    except psycopg2.Error as e:
+        print(f"❌ Erreur de connexion à la base de données PostgreSQL : {e}")
+        return None
+
+def init_db():
+    conn = get_db_connection()
+    if conn:
+        cursor = conn.cursor()
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS flight_schedules (
+                id SERIAL PRIMARY KEY,
+                total_journey_duration TEXT,
+                airline_id TEXT,
+                flight_number TEXT,
+                origin_airport TEXT,
+                destination_airport TEXT,
+                scheduled_departure_time_local TEXT,
+                flight_date TEXT,
+                scheduled_arrival_time_local TEXT,
+                aircraft_code TEXT,
+                departure_terminal TEXT,
+                arrival_terminal TEXT,
+                record_date TEXT,
+                UNIQUE (airline_id, flight_number, flight_date, origin_airport, destination_airport)
+            )
+        """)
+        conn.commit()
+        cursor.close()
+        conn.close()
+        print("✅ Table flight_schedules vérifiée/créée dans PostgreSQL (avec contrainte UNIQUE).")
+    else:
+        print("❌ Impossible d'initialiser la base de données : connexion échouée.")
+
+def get_access_token():
+    headers = {"Content-Type": "application/x-www-form-urlencoded"}
+    data = {
+        "client_id": CLIENT_ID,
+        "client_secret": CLIENT_SECRET,
+        "grant_type": "client_credentials"
+    }
+    try:
+        print("Tentative de récupération du token d'accès...")
+        response = requests.post(TOKEN_URL, headers=headers, data=data)
+        response.raise_for_status()
+        access_token = response.json()["access_token"]
+        print("✅ Token obtenu avec succès.")
+        return access_token
+    except requests.exceptions.RequestException as e:
+        print(f"❌ Erreur lors de la récupération du token : {e}")
+        return None
+
+def get_flight_schedule(token, airline_id, flight_number, date, origin_airport_code, destination_airport_code):
+    url = f"{SCHEDULES_API_URL}/{origin_airport_code}/{destination_airport_code}/{date}?flightNumber={flight_number}&airlineID={airline_id}"
+    headers = {"Authorization": f"Bearer {token}"}
+    print(f"\nRequête URL pour l'horaire : {url}")
+    try:
+        response = requests.get(url, headers=headers)
+        print(f"Code de statut HTTP de la réponse Schedule : {response.status_code}")
+        response.raise_for_status()
+        return response.json()
+    except requests.exceptions.HTTPError as e:
+        if response.status_code == 404:
+            print(f"ℹ️ Aucun horaire trouvé pour le vol {airline_id}{flight_number} de {origin_airport_code} à {destination_airport_code} le {date} (Code 404).")
+        else:
+            print(f"❌ Erreur HTTP {response.status_code} pour l'horaire du vol {airline_id}{flight_number} le {date}: {e}")
+        return None
+    except requests.exceptions.RequestException as e:
+        print(f"❌ Erreur de connexion ou autre requête pour l'horaire du vol {airline_id}{flight_number} le {date}: {e}")
+        return None
+
+def parse_flight_schedule(schedule_json):
+    parsed_data = {}
+    if not schedule_json:
+        return parsed_data
+    schedule_resource = schedule_json.get("ScheduleResource", {})
+    schedules = schedule_resource.get("Schedule", [])
+    if not schedules:
+        print("⚠️ Le JSON d'horaire ne contient pas de données de Schedule dans ScheduleResource.Schedule.")
+        return parsed_data
+    schedule_item = schedules[0]
+    parsed_data["total_journey_duration"] = schedule_item.get("TotalJourney", {}).get("Duration", "N/A")
+    flight_data_raw = schedule_item.get("Flight")
+    if isinstance(flight_data_raw, dict):
+        flight_segments = [flight_data_raw]
+    elif isinstance(flight_data_raw, list):
+        flight_segments = flight_data_raw
+    else:
+        print("⚠️ Structure de 'Flight' inattendue dans le JSON d'horaire.")
+        return parsed_data
+    if not flight_segments:
+        print("⚠️ Aucune donnée de segment de vol trouvée dans Schedule.Flight.")
+        return parsed_data
+    first_segment = flight_segments[0]
+    departure = first_segment.get("Departure", {})
+    arrival = first_segment.get("Arrival", {})
+    marketing_carrier = first_segment.get("MarketingCarrier", {})
+    equipment = first_segment.get("Equipment", {})
+    parsed_data["airline_id"] = marketing_carrier.get("AirlineID", "N/A")
+    parsed_data["flight_number"] = marketing_carrier.get("FlightNumber", "N/A")
+    parsed_data["origin_airport"] = departure.get("AirportCode", "N/A")
+    parsed_data["destination_airport"] = arrival.get("AirportCode", "N/A")
+    departure_datetime_str = departure.get("ScheduledTimeLocal", {}).get("DateTime", "")
+    parsed_data["scheduled_departure_time_local"] = departure_datetime_str
+    if departure_datetime_str and 'T' in departure_datetime_str:
+        parsed_data["flight_date"] = departure_datetime_str.split('T')[0]
+    else:
+        parsed_data["flight_date"] = "N/A"
+    parsed_data["scheduled_arrival_time_local"] = arrival.get("ScheduledTimeLocal", {}).get("DateTime", "N/A")
+    parsed_data["aircraft_code"] = equipment.get("AircraftCode", "N/A")
+    parsed_data["departure_terminal"] = departure.get("Terminal", {}).get("Name", "N/A")
+    parsed_data["arrival_terminal"] = arrival.get("Terminal", {}).get("Name", "N/A")
+    parsed_data["record_date"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    return parsed_data
+
+def save_to_db(data):
+    if not data:
+        print("Aucune donnée à sauvegarder dans la base de données.")
+        return
+    conn = get_db_connection()
+    if conn:
+        cursor = conn.cursor()
+        try:
+            columns = ", ".join(data.keys())
+            placeholders = ", ".join([f"%({key})s" for key in data.keys()])
+            unique_keys = ['airline_id', 'flight_number', 'flight_date', 'origin_airport', 'destination_airport']
+            update_cols = [col for col in data.keys() if col not in ['id'] + unique_keys]
+            update_clause = ", ".join([f"{col} = EXCLUDED.{col}" for col in update_cols])
+            if update_clause:
+                on_conflict = f"ON CONFLICT ({', '.join(unique_keys)}) DO UPDATE SET {update_clause}"
+            else:
+                on_conflict = f"ON CONFLICT ({', '.join(unique_keys)}) DO NOTHING"
+            query = f"""
+                INSERT INTO flight_schedules ({columns})
+                VALUES ({placeholders})
+                {on_conflict}
+            """
+            cursor.execute(query, data)
+            conn.commit()
+            print(f"✅ Données d'horaire de vol sauvegardées/actualisées dans PostgreSQL (doublons gérés).")
+        except psycopg2.Error as e:
+            print(f"❌ Erreur lors de l'écriture dans la base de données : {e}")
+            conn.rollback()
+        finally:
+            cursor.close()
+            conn.close()
+
+if __name__ == "__main__":
+    init_db()
+    access_token = get_access_token()
+
+    if access_token:
+        conn = get_db_connection()
+        if not conn:
+            print("❌ Impossible de continuer sans connexion à la base de données.")
+            exit()
+
+        # --- Collecte uniquement pour J-1 ---
+        yesterday = datetime.now().date() - timedelta(days=1)
+        date_str = yesterday.strftime("%Y-%m-%d")
+
+        print(f"\n--- Début de la récupération des horaires pour les vols du {date_str} ---")
+
+        cursor = conn.cursor()
+        cursor.execute("SELECT DISTINCT airline_id, flight_number, departure_airport_code, arrival_airport_code FROM flight_status WHERE flight_date = %s", (date_str,))
+        flights_to_process = cursor.fetchall()
+        cursor.close()
+
+        if not flights_to_process:
+            print(f"ℹ️ Aucune donnée de vol trouvée pour le {date_str} dans la table flight_status.")
+        else:
+            for flight_info in flights_to_process:
+                airline_id, flight_number, departure_airport_code, arrival_airport_code = flight_info
+                print(f"  Traitement du vol : {airline_id}{flight_number} ({departure_airport_code}-{arrival_airport_code}) pour le {date_str}")
+
+                schedule_data_raw = get_flight_schedule(
+                    access_token,
+                    airline_id,
+                    flight_number,
+                    date_str,
+                    departure_airport_code,
+                    arrival_airport_code
+                )
+
+                if schedule_data_raw:
+                    parsed_schedule = parse_flight_schedule(schedule_data_raw)
+                    if parsed_schedule:
+                        save_to_db(parsed_schedule)
+                    else:
+                        print(f"    ❌ Le parsing de l'horaire pour {airline_id}{flight_number} le {date_str} a échoué.")
+                else:
+                    print(f"    ❌ Échec de la récupération de l'horaire pour le vol {airline_id}{flight_number} le {date_str}.")
+
+                time.sleep(0.5) # Pause pour respecter les limites de l'API
+
+        conn.close()
+        print(f"\n--- Fin de la collecte des horaires pour {date_str}. ---")
+    else:
+        print("\nImpossible de continuer sans token d'accès.")
+

@@ -1,0 +1,194 @@
+[2025-07-11T10:58:11.370+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: collect_flight_data_dag_new.collect_flight_status scheduled__2025-07-10T06:00:00+00:00 [queued]>
+[2025-07-11T10:58:11.385+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: collect_flight_data_dag_new.collect_flight_status scheduled__2025-07-10T06:00:00+00:00 [queued]>
+[2025-07-11T10:58:11.386+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 2
+[2025-07-11T10:58:11.411+0000] {taskinstance.py:2191} INFO - Executing <Task(BashOperator): collect_flight_status> on 2025-07-10 06:00:00+00:00
+[2025-07-11T10:58:11.422+0000] {standard_task_runner.py:60} INFO - Started process 1301 to run task
+[2025-07-11T10:58:11.427+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'collect_flight_data_dag_new', 'collect_flight_status', 'scheduled__2025-07-10T06:00:00+00:00', '--job-id', '539', '--raw', '--subdir', 'DAGS_FOLDER/collect_flight_data_dag_new.py', '--cfg-path', '/tmp/tmpnym6_1m3']
+[2025-07-11T10:58:11.429+0000] {standard_task_runner.py:88} INFO - Job 539: Subtask collect_flight_status
+[2025-07-11T10:58:11.516+0000] {task_command.py:423} INFO - Running <TaskInstance: collect_flight_data_dag_new.collect_flight_status scheduled__2025-07-10T06:00:00+00:00 [running]> on host 4f1e62695b8e
+[2025-07-11T10:58:11.649+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='collect_flight_data_dag_new' AIRFLOW_CTX_TASK_ID='collect_flight_status' AIRFLOW_CTX_EXECUTION_DATE='2025-07-10T06:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-07-10T06:00:00+00:00'
+[2025-07-11T10:58:11.650+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-07-11T10:58:11.652+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'python /opt/airflow/scripts/get_flight_status.py']
+[2025-07-11T10:58:11.673+0000] {subprocess.py:86} INFO - Output:
+[2025-07-11T10:58:59.079+0000] {subprocess.py:93} INFO - ✅ Table flight_status vérifiée/créée et contrainte d'unicité ajoutée (si nécessaire) dans PostgreSQL.
+[2025-07-11T10:58:59.079+0000] {subprocess.py:93} INFO - Tentative de récupération du token d'accès...
+[2025-07-11T10:58:59.080+0000] {subprocess.py:93} INFO - ✅ Token obtenu avec succès.
+[2025-07-11T10:58:59.080+0000] {subprocess.py:93} INFO - 
+[2025-07-11T10:58:59.080+0000] {subprocess.py:93} INFO - --- Début de la collecte pour la date : 2025-07-10 ---
+[2025-07-11T10:58:59.080+0000] {subprocess.py:93} INFO -   Traitement du vol : LH094 pour le 2025-07-10
+[2025-07-11T10:58:59.080+0000] {subprocess.py:93} INFO - 
+[2025-07-11T10:58:59.081+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH094/2025-07-10
+[2025-07-11T10:58:59.081+0000] {subprocess.py:93} INFO - ✅ Données UPSERTED pour le vol LH094 du 2025-07-10.
+[2025-07-11T10:58:59.081+0000] {subprocess.py:93} INFO -   Traitement du vol : LH100 pour le 2025-07-10
+[2025-07-11T10:58:59.081+0000] {subprocess.py:93} INFO - 
+[2025-07-11T10:58:59.081+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH100/2025-07-10
+[2025-07-11T10:58:59.082+0000] {subprocess.py:93} INFO - ✅ Données UPSERTED pour le vol LH100 du 2025-07-10.
+[2025-07-11T10:58:59.082+0000] {subprocess.py:93} INFO -   Traitement du vol : LH101 pour le 2025-07-10
+[2025-07-11T10:58:59.082+0000] {subprocess.py:93} INFO - 
+[2025-07-11T10:58:59.082+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH101/2025-07-10
+[2025-07-11T10:58:59.082+0000] {subprocess.py:93} INFO - ✅ Données UPSERTED pour le vol LH101 du 2025-07-10.
+[2025-07-11T10:58:59.083+0000] {subprocess.py:93} INFO -   Traitement du vol : LH102 pour le 2025-07-10
+[2025-07-11T10:58:59.083+0000] {subprocess.py:93} INFO - 
+[2025-07-11T10:58:59.083+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH102/2025-07-10
+[2025-07-11T10:58:59.083+0000] {subprocess.py:93} INFO - ✅ Données UPSERTED pour le vol LH102 du 2025-07-10.
+[2025-07-11T10:58:59.083+0000] {subprocess.py:93} INFO -   Traitement du vol : LH103 pour le 2025-07-10
+[2025-07-11T10:58:59.084+0000] {subprocess.py:93} INFO - 
+[2025-07-11T10:58:59.084+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH103/2025-07-10
+[2025-07-11T10:58:59.084+0000] {subprocess.py:93} INFO - ✅ Données UPSERTED pour le vol LH103 du 2025-07-10.
+[2025-07-11T10:58:59.084+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2000 pour le 2025-07-10
+[2025-07-11T10:58:59.084+0000] {subprocess.py:93} INFO - 
+[2025-07-11T10:58:59.085+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH2000/2025-07-10
+[2025-07-11T10:58:59.085+0000] {subprocess.py:93} INFO - ✅ Données UPSERTED pour le vol LH2000 du 2025-07-10.
+[2025-07-11T10:58:59.085+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2001 pour le 2025-07-10
+[2025-07-11T10:58:59.085+0000] {subprocess.py:93} INFO - 
+[2025-07-11T10:58:59.085+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH2001/2025-07-10
+[2025-07-11T10:58:59.085+0000] {subprocess.py:93} INFO - ✅ Données UPSERTED pour le vol LH2001 du 2025-07-10.
+[2025-07-11T10:58:59.086+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2004 pour le 2025-07-10
+[2025-07-11T10:58:59.086+0000] {subprocess.py:93} INFO - 
+[2025-07-11T10:58:59.086+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH2004/2025-07-10
+[2025-07-11T10:58:59.086+0000] {subprocess.py:93} INFO - ✅ Données UPSERTED pour le vol LH2004 du 2025-07-10.
+[2025-07-11T10:58:59.086+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2031 pour le 2025-07-10
+[2025-07-11T10:58:59.087+0000] {subprocess.py:93} INFO - 
+[2025-07-11T10:58:59.087+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH2031/2025-07-10
+[2025-07-11T10:58:59.087+0000] {subprocess.py:93} INFO - ✅ Données UPSERTED pour le vol LH2031 du 2025-07-10.
+[2025-07-11T10:58:59.087+0000] {subprocess.py:93} INFO -   Traitement du vol : LH400 pour le 2025-07-10
+[2025-07-11T10:58:59.089+0000] {subprocess.py:93} INFO - 
+[2025-07-11T10:58:59.089+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH400/2025-07-10
+[2025-07-11T10:58:59.089+0000] {subprocess.py:93} INFO - ✅ Données UPSERTED pour le vol LH400 du 2025-07-10.
+[2025-07-11T10:58:59.089+0000] {subprocess.py:93} INFO -   Traitement du vol : LH401 pour le 2025-07-10
+[2025-07-11T10:58:59.089+0000] {subprocess.py:93} INFO - 
+[2025-07-11T10:58:59.090+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH401/2025-07-10
+[2025-07-11T10:58:59.090+0000] {subprocess.py:93} INFO - ✅ Données UPSERTED pour le vol LH401 du 2025-07-10.
+[2025-07-11T10:58:59.090+0000] {subprocess.py:93} INFO -   Traitement du vol : LH454 pour le 2025-07-10
+[2025-07-11T10:58:59.090+0000] {subprocess.py:93} INFO - 
+[2025-07-11T10:58:59.090+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH454/2025-07-10
+[2025-07-11T10:58:59.090+0000] {subprocess.py:93} INFO - ✅ Données UPSERTED pour le vol LH454 du 2025-07-10.
+[2025-07-11T10:58:59.091+0000] {subprocess.py:93} INFO -   Traitement du vol : LH455 pour le 2025-07-10
+[2025-07-11T10:58:59.091+0000] {subprocess.py:93} INFO - 
+[2025-07-11T10:58:59.091+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH455/2025-07-10
+[2025-07-11T10:58:59.091+0000] {subprocess.py:93} INFO - ✅ Données UPSERTED pour le vol LH455 du 2025-07-10.
+[2025-07-11T10:58:59.092+0000] {subprocess.py:93} INFO -   Traitement du vol : LH457 pour le 2025-07-10
+[2025-07-11T10:58:59.092+0000] {subprocess.py:93} INFO - 
+[2025-07-11T10:58:59.092+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH457/2025-07-10
+[2025-07-11T10:58:59.092+0000] {subprocess.py:93} INFO - ✅ Données UPSERTED pour le vol LH457 du 2025-07-10.
+[2025-07-11T10:58:59.092+0000] {subprocess.py:93} INFO -   Traitement du vol : LH900 pour le 2025-07-10
+[2025-07-11T10:58:59.093+0000] {subprocess.py:93} INFO - 
+[2025-07-11T10:58:59.093+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH900/2025-07-10
+[2025-07-11T10:58:59.093+0000] {subprocess.py:93} INFO - ✅ Données UPSERTED pour le vol LH900 du 2025-07-10.
+[2025-07-11T10:58:59.093+0000] {subprocess.py:93} INFO -   Traitement du vol : LH901 pour le 2025-07-10
+[2025-07-11T10:58:59.093+0000] {subprocess.py:93} INFO - 
+[2025-07-11T10:58:59.094+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH901/2025-07-10
+[2025-07-11T10:58:59.094+0000] {subprocess.py:93} INFO - ✅ Données UPSERTED pour le vol LH901 du 2025-07-10.
+[2025-07-11T10:58:59.094+0000] {subprocess.py:93} INFO -   Traitement du vol : LH904 pour le 2025-07-10
+[2025-07-11T10:58:59.094+0000] {subprocess.py:93} INFO - 
+[2025-07-11T10:58:59.094+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH904/2025-07-10
+[2025-07-11T10:58:59.094+0000] {subprocess.py:93} INFO - ✅ Données UPSERTED pour le vol LH904 du 2025-07-10.
+[2025-07-11T10:58:59.095+0000] {subprocess.py:93} INFO -   Traitement du vol : LH905 pour le 2025-07-10
+[2025-07-11T10:58:59.095+0000] {subprocess.py:93} INFO - 
+[2025-07-11T10:58:59.095+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH905/2025-07-10
+[2025-07-11T10:58:59.096+0000] {subprocess.py:93} INFO - ✅ Données UPSERTED pour le vol LH905 du 2025-07-10.
+[2025-07-11T10:58:59.096+0000] {subprocess.py:93} INFO -   Traitement du vol : LH921 pour le 2025-07-10
+[2025-07-11T10:58:59.096+0000] {subprocess.py:93} INFO - 
+[2025-07-11T10:58:59.096+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH921/2025-07-10
+[2025-07-11T10:58:59.097+0000] {subprocess.py:93} INFO - ✅ Données UPSERTED pour le vol LH921 du 2025-07-10.
+[2025-07-11T10:58:59.098+0000] {subprocess.py:93} INFO -   Traitement du vol : LH924 pour le 2025-07-10
+[2025-07-11T10:58:59.098+0000] {subprocess.py:93} INFO - 
+[2025-07-11T10:58:59.098+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH924/2025-07-10
+[2025-07-11T10:58:59.098+0000] {subprocess.py:93} INFO - ✅ Données UPSERTED pour le vol LH924 du 2025-07-10.
+[2025-07-11T10:58:59.099+0000] {subprocess.py:93} INFO -   Traitement du vol : LH414 pour le 2025-07-10
+[2025-07-11T10:58:59.099+0000] {subprocess.py:93} INFO - 
+[2025-07-11T10:58:59.099+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH414/2025-07-10
+[2025-07-11T10:58:59.099+0000] {subprocess.py:93} INFO - ✅ Données UPSERTED pour le vol LH414 du 2025-07-10.
+[2025-07-11T10:58:59.099+0000] {subprocess.py:93} INFO -   Traitement du vol : LH415 pour le 2025-07-10
+[2025-07-11T10:58:59.100+0000] {subprocess.py:93} INFO - 
+[2025-07-11T10:58:59.100+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH415/2025-07-10
+[2025-07-11T10:58:59.100+0000] {subprocess.py:93} INFO - ✅ Données UPSERTED pour le vol LH415 du 2025-07-10.
+[2025-07-11T10:58:59.100+0000] {subprocess.py:93} INFO -   Traitement du vol : LH430 pour le 2025-07-10
+[2025-07-11T10:58:59.100+0000] {subprocess.py:93} INFO - 
+[2025-07-11T10:58:59.100+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH430/2025-07-10
+[2025-07-11T10:58:59.101+0000] {subprocess.py:93} INFO - ✅ Données UPSERTED pour le vol LH430 du 2025-07-10.
+[2025-07-11T10:58:59.101+0000] {subprocess.py:93} INFO -   Traitement du vol : LH431 pour le 2025-07-10
+[2025-07-11T10:58:59.101+0000] {subprocess.py:93} INFO - 
+[2025-07-11T10:58:59.101+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH431/2025-07-10
+[2025-07-11T10:58:59.101+0000] {subprocess.py:93} INFO - ✅ Données UPSERTED pour le vol LH431 du 2025-07-10.
+[2025-07-11T10:58:59.102+0000] {subprocess.py:93} INFO -   Traitement du vol : LH440 pour le 2025-07-10
+[2025-07-11T10:58:59.102+0000] {subprocess.py:93} INFO - 
+[2025-07-11T10:58:59.102+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH440/2025-07-10
+[2025-07-11T10:58:59.102+0000] {subprocess.py:93} INFO - ✅ Données UPSERTED pour le vol LH440 du 2025-07-10.
+[2025-07-11T10:58:59.102+0000] {subprocess.py:93} INFO -   Traitement du vol : LH441 pour le 2025-07-10
+[2025-07-11T10:58:59.103+0000] {subprocess.py:93} INFO - 
+[2025-07-11T10:58:59.103+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH441/2025-07-10
+[2025-07-11T10:58:59.103+0000] {subprocess.py:93} INFO - ✅ Données UPSERTED pour le vol LH441 du 2025-07-10.
+[2025-07-11T10:58:59.103+0000] {subprocess.py:93} INFO -   Traitement du vol : LH446 pour le 2025-07-10
+[2025-07-11T10:58:59.103+0000] {subprocess.py:93} INFO - 
+[2025-07-11T10:58:59.103+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH446/2025-07-10
+[2025-07-11T10:58:59.104+0000] {subprocess.py:93} INFO - ✅ Données UPSERTED pour le vol LH446 du 2025-07-10.
+[2025-07-11T10:58:59.104+0000] {subprocess.py:93} INFO -   Traitement du vol : LH447 pour le 2025-07-10
+[2025-07-11T10:58:59.104+0000] {subprocess.py:93} INFO - 
+[2025-07-11T10:58:59.104+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH447/2025-07-10
+[2025-07-11T10:58:59.104+0000] {subprocess.py:93} INFO - ✅ Données UPSERTED pour le vol LH447 du 2025-07-10.
+[2025-07-11T10:58:59.105+0000] {subprocess.py:93} INFO -   Traitement du vol : LH470 pour le 2025-07-10
+[2025-07-11T10:58:59.105+0000] {subprocess.py:93} INFO - 
+[2025-07-11T10:58:59.105+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH470/2025-07-10
+[2025-07-11T10:58:59.105+0000] {subprocess.py:93} INFO - ✅ Données UPSERTED pour le vol LH470 du 2025-07-10.
+[2025-07-11T10:58:59.105+0000] {subprocess.py:93} INFO -   Traitement du vol : LH471 pour le 2025-07-10
+[2025-07-11T10:58:59.105+0000] {subprocess.py:93} INFO - 
+[2025-07-11T10:58:59.106+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH471/2025-07-10
+[2025-07-11T10:58:59.106+0000] {subprocess.py:93} INFO - ✅ Données UPSERTED pour le vol LH471 du 2025-07-10.
+[2025-07-11T10:58:59.106+0000] {subprocess.py:93} INFO -   Traitement du vol : LH480 pour le 2025-07-10
+[2025-07-11T10:58:59.106+0000] {subprocess.py:93} INFO - 
+[2025-07-11T10:58:59.106+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH480/2025-07-10
+[2025-07-11T10:58:59.107+0000] {subprocess.py:93} INFO - ✅ Données UPSERTED pour le vol LH480 du 2025-07-10.
+[2025-07-11T10:58:59.107+0000] {subprocess.py:93} INFO -   Traitement du vol : LH481 pour le 2025-07-10
+[2025-07-11T10:58:59.107+0000] {subprocess.py:93} INFO - 
+[2025-07-11T10:58:59.107+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH481/2025-07-10
+[2025-07-11T10:58:59.107+0000] {subprocess.py:93} INFO - ✅ Données UPSERTED pour le vol LH481 du 2025-07-10.
+[2025-07-11T10:58:59.107+0000] {subprocess.py:93} INFO -   Traitement du vol : LH572 pour le 2025-07-10
+[2025-07-11T10:58:59.108+0000] {subprocess.py:93} INFO - 
+[2025-07-11T10:58:59.108+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH572/2025-07-10
+[2025-07-11T10:58:59.109+0000] {subprocess.py:93} INFO - ✅ Données UPSERTED pour le vol LH572 du 2025-07-10.
+[2025-07-11T10:58:59.109+0000] {subprocess.py:93} INFO -   Traitement du vol : LH573 pour le 2025-07-10
+[2025-07-11T10:58:59.110+0000] {subprocess.py:93} INFO - 
+[2025-07-11T10:58:59.110+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH573/2025-07-10
+[2025-07-11T10:58:59.110+0000] {subprocess.py:93} INFO - ✅ Données UPSERTED pour le vol LH573 du 2025-07-10.
+[2025-07-11T10:58:59.110+0000] {subprocess.py:93} INFO -   Traitement du vol : LH630 pour le 2025-07-10
+[2025-07-11T10:58:59.111+0000] {subprocess.py:93} INFO - 
+[2025-07-11T10:58:59.111+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH630/2025-07-10
+[2025-07-11T10:58:59.111+0000] {subprocess.py:93} INFO - ✅ Données UPSERTED pour le vol LH630 du 2025-07-10.
+[2025-07-11T10:58:59.111+0000] {subprocess.py:93} INFO -   Traitement du vol : LH631 pour le 2025-07-10
+[2025-07-11T10:58:59.111+0000] {subprocess.py:93} INFO - 
+[2025-07-11T10:58:59.111+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH631/2025-07-10
+[2025-07-11T10:58:59.112+0000] {subprocess.py:93} INFO - ✅ Données UPSERTED pour le vol LH631 du 2025-07-10.
+[2025-07-11T10:58:59.112+0000] {subprocess.py:93} INFO -   Traitement du vol : LH690 pour le 2025-07-10
+[2025-07-11T10:58:59.112+0000] {subprocess.py:93} INFO - 
+[2025-07-11T10:58:59.112+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH690/2025-07-10
+[2025-07-11T10:58:59.113+0000] {subprocess.py:93} INFO - ℹ️ Aucun statut trouvé pour le vol LH690 à la date 2025-07-10 (Vol non trouvé).
+[2025-07-11T10:58:59.113+0000] {subprocess.py:93} INFO -     ℹ️ Pas de données récupérées pour LH690 (peut-être non opéré ce jour-là).
+[2025-07-11T10:58:59.113+0000] {subprocess.py:93} INFO -   Traitement du vol : LH691 pour le 2025-07-10
+[2025-07-11T10:58:59.113+0000] {subprocess.py:93} INFO - 
+[2025-07-11T10:58:59.114+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH691/2025-07-10
+[2025-07-11T10:58:59.114+0000] {subprocess.py:93} INFO - ℹ️ Aucun statut trouvé pour le vol LH691 à la date 2025-07-10 (Vol non trouvé).
+[2025-07-11T10:59:34.824+0000] {local_task_job_runner.py:121} ERROR - Received SIGTERM. Terminating subprocesses
+[2025-07-11T10:59:34.827+0000] {process_utils.py:131} INFO - Sending 15 to group 1301. PIDs of all processes in the group: [1302, 1301]
+[2025-07-11T10:59:34.878+0000] {process_utils.py:86} INFO - Sending the signal 15 to group 1301
+[2025-07-11T10:59:34.880+0000] {taskinstance.py:2450} ERROR - Received SIGTERM. Terminating subprocesses.
+[2025-07-11T10:59:34.880+0000] {subprocess.py:104} INFO - Sending SIGTERM signal to process group
+[2025-07-11T10:59:34.954+0000] {taskinstance.py:2698} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 433, in _execute_task
+    result = execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/bash.py", line 203, in execute
+    result = self.subprocess_hook.run_command(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/hooks/subprocess.py", line 91, in run_command
+    for raw_line in iter(self.sub_process.stdout.readline, b""):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 2452, in signal_handler
+    raise AirflowException("Task received SIGTERM signal")
+airflow.exceptions.AirflowException: Task received SIGTERM signal
+[2025-07-11T10:59:34.963+0000] {taskinstance.py:1138} INFO - Marking task as UP_FOR_RETRY. dag_id=collect_flight_data_dag_new, task_id=collect_flight_status, execution_date=20250710T060000, start_date=20250711T105811, end_date=20250711T105934
+[2025-07-11T10:59:35.002+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 539 for task collect_flight_status (Task received SIGTERM signal; 1301)
+[2025-07-11T10:59:35.052+0000] {process_utils.py:79} INFO - Process psutil.Process(pid=1301, status='terminated', exitcode=1, started='10:58:10') (1301) terminated with exit code 1
+[2025-07-11T10:59:35.053+0000] {process_utils.py:79} INFO - Process psutil.Process(pid=1302, status='terminated', started='10:58:10') (1302) terminated with exit code None
+[2025-07-11T10:59:35.054+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 143
+[2025-07-11T10:59:35.107+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check

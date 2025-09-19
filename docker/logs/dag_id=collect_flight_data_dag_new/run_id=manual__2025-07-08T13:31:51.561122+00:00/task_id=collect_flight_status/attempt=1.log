@@ -1,0 +1,434 @@
+[2025-07-08T13:31:53.038+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: collect_flight_data_dag_new.collect_flight_status manual__2025-07-08T13:31:51.561122+00:00 [queued]>
+[2025-07-08T13:31:53.049+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: collect_flight_data_dag_new.collect_flight_status manual__2025-07-08T13:31:51.561122+00:00 [queued]>
+[2025-07-08T13:31:53.050+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 2
+[2025-07-08T13:31:53.074+0000] {taskinstance.py:2191} INFO - Executing <Task(BashOperator): collect_flight_status> on 2025-07-08 13:31:51.561122+00:00
+[2025-07-08T13:31:53.082+0000] {standard_task_runner.py:60} INFO - Started process 324 to run task
+[2025-07-08T13:31:53.087+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'collect_flight_data_dag_new', 'collect_flight_status', 'manual__2025-07-08T13:31:51.561122+00:00', '--job-id', '427', '--raw', '--subdir', 'DAGS_FOLDER/collect_flight_data_dag_new.py', '--cfg-path', '/tmp/tmpzi961c0m']
+[2025-07-08T13:31:53.090+0000] {standard_task_runner.py:88} INFO - Job 427: Subtask collect_flight_status
+[2025-07-08T13:31:53.170+0000] {task_command.py:423} INFO - Running <TaskInstance: collect_flight_data_dag_new.collect_flight_status manual__2025-07-08T13:31:51.561122+00:00 [running]> on host 3c355609691f
+[2025-07-08T13:31:53.307+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='collect_flight_data_dag_new' AIRFLOW_CTX_TASK_ID='collect_flight_status' AIRFLOW_CTX_EXECUTION_DATE='2025-07-08T13:31:51.561122+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-07-08T13:31:51.561122+00:00'
+[2025-07-08T13:31:53.308+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-07-08T13:31:53.309+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'python /opt/airflow/scripts/get_flight_status.py']
+[2025-07-08T13:31:53.336+0000] {subprocess.py:86} INFO - Output:
+[2025-07-08T13:32:27.220+0000] {subprocess.py:93} INFO - ✅ Table flight_status vérifiée/créée et contrainte d'unicité ajoutée (si nécessaire) dans PostgreSQL.
+[2025-07-08T13:32:27.221+0000] {subprocess.py:93} INFO - Tentative de récupération du token d'accès...
+[2025-07-08T13:32:27.221+0000] {subprocess.py:93} INFO - ✅ Token obtenu avec succès.
+[2025-07-08T13:32:27.221+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:32:27.222+0000] {subprocess.py:93} INFO - --- Début de la récupération des statuts pour la date : 2025-07-07 ---
+[2025-07-08T13:32:27.222+0000] {subprocess.py:93} INFO -   Traitement du vol : LH094 pour le 2025-07-07
+[2025-07-08T13:32:27.222+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:32:27.222+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH094/2025-07-07
+[2025-07-08T13:32:27.223+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:32:27.223+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH094 du 2025-07-07.
+[2025-07-08T13:32:27.223+0000] {subprocess.py:93} INFO -   Traitement du vol : LH100 pour le 2025-07-07
+[2025-07-08T13:32:27.223+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:32:27.224+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH100/2025-07-07
+[2025-07-08T13:32:27.224+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:32:27.224+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH100 du 2025-07-07.
+[2025-07-08T13:32:27.225+0000] {subprocess.py:93} INFO -   Traitement du vol : LH101 pour le 2025-07-07
+[2025-07-08T13:32:27.225+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:32:27.225+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH101/2025-07-07
+[2025-07-08T13:32:27.226+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:32:27.226+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH101 du 2025-07-07.
+[2025-07-08T13:32:27.226+0000] {subprocess.py:93} INFO -   Traitement du vol : LH102 pour le 2025-07-07
+[2025-07-08T13:32:27.226+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:32:27.226+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH102/2025-07-07
+[2025-07-08T13:32:27.227+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:32:27.227+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH102 du 2025-07-07.
+[2025-07-08T13:32:27.227+0000] {subprocess.py:93} INFO -   Traitement du vol : LH103 pour le 2025-07-07
+[2025-07-08T13:32:27.228+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:32:27.228+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH103/2025-07-07
+[2025-07-08T13:32:27.228+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:32:27.228+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH103 du 2025-07-07.
+[2025-07-08T13:32:27.228+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2000 pour le 2025-07-07
+[2025-07-08T13:32:27.229+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:32:27.229+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH2000/2025-07-07
+[2025-07-08T13:32:27.229+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:32:27.229+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH2000 du 2025-07-07.
+[2025-07-08T13:32:27.229+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2001 pour le 2025-07-07
+[2025-07-08T13:32:27.230+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:32:27.230+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH2001/2025-07-07
+[2025-07-08T13:32:27.230+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:32:27.230+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH2001 du 2025-07-07.
+[2025-07-08T13:32:27.230+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2004 pour le 2025-07-07
+[2025-07-08T13:32:27.230+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:32:27.231+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH2004/2025-07-07
+[2025-07-08T13:32:27.231+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:32:27.231+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH2004 du 2025-07-07.
+[2025-07-08T13:32:27.231+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2031 pour le 2025-07-07
+[2025-07-08T13:32:27.231+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:32:27.232+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH2031/2025-07-07
+[2025-07-08T13:32:27.232+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:32:27.232+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH2031 du 2025-07-07.
+[2025-07-08T13:32:27.232+0000] {subprocess.py:93} INFO -   Traitement du vol : LH400 pour le 2025-07-07
+[2025-07-08T13:32:27.232+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:32:27.232+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH400/2025-07-07
+[2025-07-08T13:32:27.233+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:32:27.233+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH400 du 2025-07-07.
+[2025-07-08T13:32:27.233+0000] {subprocess.py:93} INFO -   Traitement du vol : LH401 pour le 2025-07-07
+[2025-07-08T13:32:27.233+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:32:27.233+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH401/2025-07-07
+[2025-07-08T13:32:27.233+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:32:27.234+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH401 du 2025-07-07.
+[2025-07-08T13:32:27.234+0000] {subprocess.py:93} INFO -   Traitement du vol : LH454 pour le 2025-07-07
+[2025-07-08T13:32:27.234+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:32:27.234+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH454/2025-07-07
+[2025-07-08T13:32:27.234+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:32:27.235+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH454 du 2025-07-07.
+[2025-07-08T13:32:27.235+0000] {subprocess.py:93} INFO -   Traitement du vol : LH455 pour le 2025-07-07
+[2025-07-08T13:32:27.235+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:32:27.235+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH455/2025-07-07
+[2025-07-08T13:32:27.235+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:32:27.235+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH455 du 2025-07-07.
+[2025-07-08T13:32:27.236+0000] {subprocess.py:93} INFO -   Traitement du vol : LH457 pour le 2025-07-07
+[2025-07-08T13:32:27.236+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:32:27.236+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH457/2025-07-07
+[2025-07-08T13:32:27.236+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:32:27.237+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH457 du 2025-07-07.
+[2025-07-08T13:32:27.237+0000] {subprocess.py:93} INFO -   Traitement du vol : LH900 pour le 2025-07-07
+[2025-07-08T13:32:27.237+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:32:27.237+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH900/2025-07-07
+[2025-07-08T13:32:27.237+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:32:27.238+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH900 du 2025-07-07.
+[2025-07-08T13:32:27.238+0000] {subprocess.py:93} INFO -   Traitement du vol : LH901 pour le 2025-07-07
+[2025-07-08T13:32:27.238+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:32:27.238+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH901/2025-07-07
+[2025-07-08T13:32:27.239+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:32:27.239+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH901 du 2025-07-07.
+[2025-07-08T13:32:27.239+0000] {subprocess.py:93} INFO -   Traitement du vol : LH904 pour le 2025-07-07
+[2025-07-08T13:32:27.239+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:32:27.239+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH904/2025-07-07
+[2025-07-08T13:32:27.239+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:32:27.240+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH904 du 2025-07-07.
+[2025-07-08T13:32:27.240+0000] {subprocess.py:93} INFO -   Traitement du vol : LH905 pour le 2025-07-07
+[2025-07-08T13:32:27.240+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:32:27.240+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH905/2025-07-07
+[2025-07-08T13:32:27.240+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:32:27.241+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH905 du 2025-07-07.
+[2025-07-08T13:32:27.241+0000] {subprocess.py:93} INFO -   Traitement du vol : LH921 pour le 2025-07-07
+[2025-07-08T13:32:27.241+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:32:27.241+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH921/2025-07-07
+[2025-07-08T13:32:27.241+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:32:27.241+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH921 du 2025-07-07.
+[2025-07-08T13:32:27.242+0000] {subprocess.py:93} INFO -   Traitement du vol : LH924 pour le 2025-07-07
+[2025-07-08T13:32:27.242+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:32:27.242+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH924/2025-07-07
+[2025-07-08T13:32:27.242+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:32:27.242+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH924 du 2025-07-07.
+[2025-07-08T13:32:27.243+0000] {subprocess.py:93} INFO -   Traitement du vol : LH414 pour le 2025-07-07
+[2025-07-08T13:32:27.243+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:32:27.243+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH414/2025-07-07
+[2025-07-08T13:32:27.243+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:32:27.243+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH414 du 2025-07-07.
+[2025-07-08T13:32:27.243+0000] {subprocess.py:93} INFO -   Traitement du vol : LH415 pour le 2025-07-07
+[2025-07-08T13:32:27.244+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:32:27.244+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH415/2025-07-07
+[2025-07-08T13:32:27.244+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:32:27.244+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH415 du 2025-07-07.
+[2025-07-08T13:32:27.244+0000] {subprocess.py:93} INFO -   Traitement du vol : LH430 pour le 2025-07-07
+[2025-07-08T13:32:27.245+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:32:27.245+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH430/2025-07-07
+[2025-07-08T13:32:27.245+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:32:27.245+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH430 du 2025-07-07.
+[2025-07-08T13:32:27.245+0000] {subprocess.py:93} INFO -   Traitement du vol : LH431 pour le 2025-07-07
+[2025-07-08T13:32:27.245+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:32:27.246+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH431/2025-07-07
+[2025-07-08T13:32:27.246+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:32:27.246+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH431 du 2025-07-07.
+[2025-07-08T13:32:27.246+0000] {subprocess.py:93} INFO -   Traitement du vol : LH440 pour le 2025-07-07
+[2025-07-08T13:32:27.246+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:32:27.247+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH440/2025-07-07
+[2025-07-08T13:32:27.247+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:32:27.247+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH440 du 2025-07-07.
+[2025-07-08T13:32:27.247+0000] {subprocess.py:93} INFO -   Traitement du vol : LH441 pour le 2025-07-07
+[2025-07-08T13:32:27.247+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:32:27.248+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH441/2025-07-07
+[2025-07-08T13:32:27.248+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:32:27.248+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH441 du 2025-07-07.
+[2025-07-08T13:33:01.155+0000] {subprocess.py:93} INFO -   Traitement du vol : LH446 pour le 2025-07-07
+[2025-07-08T13:33:01.156+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:01.156+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH446/2025-07-07
+[2025-07-08T13:33:01.157+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:33:01.157+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH446 du 2025-07-07.
+[2025-07-08T13:33:01.158+0000] {subprocess.py:93} INFO -   Traitement du vol : LH447 pour le 2025-07-07
+[2025-07-08T13:33:01.158+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:01.158+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH447/2025-07-07
+[2025-07-08T13:33:01.158+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:33:01.158+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH447 du 2025-07-07.
+[2025-07-08T13:33:01.159+0000] {subprocess.py:93} INFO -   Traitement du vol : LH470 pour le 2025-07-07
+[2025-07-08T13:33:01.159+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:01.159+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH470/2025-07-07
+[2025-07-08T13:33:01.159+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:33:01.159+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH470 du 2025-07-07.
+[2025-07-08T13:33:01.160+0000] {subprocess.py:93} INFO -   Traitement du vol : LH471 pour le 2025-07-07
+[2025-07-08T13:33:01.160+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:01.160+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH471/2025-07-07
+[2025-07-08T13:33:01.160+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:33:01.160+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH471 du 2025-07-07.
+[2025-07-08T13:33:01.161+0000] {subprocess.py:93} INFO -   Traitement du vol : LH480 pour le 2025-07-07
+[2025-07-08T13:33:01.161+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:01.161+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH480/2025-07-07
+[2025-07-08T13:33:01.161+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:33:01.161+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH480 du 2025-07-07.
+[2025-07-08T13:33:01.162+0000] {subprocess.py:93} INFO -   Traitement du vol : LH481 pour le 2025-07-07
+[2025-07-08T13:33:01.162+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:01.162+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH481/2025-07-07
+[2025-07-08T13:33:01.162+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:33:01.162+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH481 du 2025-07-07.
+[2025-07-08T13:33:01.163+0000] {subprocess.py:93} INFO -   Traitement du vol : LH572 pour le 2025-07-07
+[2025-07-08T13:33:01.163+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:01.163+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH572/2025-07-07
+[2025-07-08T13:33:01.163+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:33:01.163+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH572 du 2025-07-07.
+[2025-07-08T13:33:01.164+0000] {subprocess.py:93} INFO -   Traitement du vol : LH573 pour le 2025-07-07
+[2025-07-08T13:33:01.164+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:01.164+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH573/2025-07-07
+[2025-07-08T13:33:01.164+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:33:01.164+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH573 du 2025-07-07.
+[2025-07-08T13:33:01.164+0000] {subprocess.py:93} INFO -   Traitement du vol : LH630 pour le 2025-07-07
+[2025-07-08T13:33:01.165+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:01.165+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH630/2025-07-07
+[2025-07-08T13:33:01.165+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:33:01.165+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH630 du 2025-07-07.
+[2025-07-08T13:33:01.165+0000] {subprocess.py:93} INFO -   Traitement du vol : LH631 pour le 2025-07-07
+[2025-07-08T13:33:01.166+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:01.166+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH631/2025-07-07
+[2025-07-08T13:33:01.166+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:33:01.166+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH631 du 2025-07-07.
+[2025-07-08T13:33:01.167+0000] {subprocess.py:93} INFO -   Traitement du vol : LH690 pour le 2025-07-07
+[2025-07-08T13:33:01.167+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:01.167+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH690/2025-07-07
+[2025-07-08T13:33:01.167+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 404
+[2025-07-08T13:33:01.167+0000] {subprocess.py:93} INFO - ℹ️ Aucun statut trouvé pour le vol LH690 à la date 2025-07-07 (Code 404 - Vol non trouvé ou pas de statut disponible).
+[2025-07-08T13:33:01.168+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération du statut pour le vol LH690 le 2025-07-07.
+[2025-07-08T13:33:01.168+0000] {subprocess.py:93} INFO -   Traitement du vol : LH691 pour le 2025-07-07
+[2025-07-08T13:33:01.168+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:01.169+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH691/2025-07-07
+[2025-07-08T13:33:01.169+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 404
+[2025-07-08T13:33:01.169+0000] {subprocess.py:93} INFO - ℹ️ Aucun statut trouvé pour le vol LH691 à la date 2025-07-07 (Code 404 - Vol non trouvé ou pas de statut disponible).
+[2025-07-08T13:33:01.169+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération du statut pour le vol LH691 le 2025-07-07.
+[2025-07-08T13:33:01.169+0000] {subprocess.py:93} INFO -   Traitement du vol : LH720 pour le 2025-07-07
+[2025-07-08T13:33:01.170+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:01.170+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH720/2025-07-07
+[2025-07-08T13:33:01.170+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 404
+[2025-07-08T13:33:01.170+0000] {subprocess.py:93} INFO - ℹ️ Aucun statut trouvé pour le vol LH720 à la date 2025-07-07 (Code 404 - Vol non trouvé ou pas de statut disponible).
+[2025-07-08T13:33:01.171+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération du statut pour le vol LH720 le 2025-07-07.
+[2025-07-08T13:33:01.171+0000] {subprocess.py:93} INFO -   Traitement du vol : LH721 pour le 2025-07-07
+[2025-07-08T13:33:01.171+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:01.172+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH721/2025-07-07
+[2025-07-08T13:33:01.172+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 404
+[2025-07-08T13:33:01.172+0000] {subprocess.py:93} INFO - ℹ️ Aucun statut trouvé pour le vol LH721 à la date 2025-07-07 (Code 404 - Vol non trouvé ou pas de statut disponible).
+[2025-07-08T13:33:01.172+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération du statut pour le vol LH721 le 2025-07-07.
+[2025-07-08T13:33:01.172+0000] {subprocess.py:93} INFO -   Traitement du vol : LH726 pour le 2025-07-07
+[2025-07-08T13:33:01.172+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:01.173+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH726/2025-07-07
+[2025-07-08T13:33:01.173+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:33:01.173+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH726 du 2025-07-07.
+[2025-07-08T13:33:01.173+0000] {subprocess.py:93} INFO -   Traitement du vol : LH727 pour le 2025-07-07
+[2025-07-08T13:33:01.173+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:01.173+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH727/2025-07-07
+[2025-07-08T13:33:01.174+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:33:01.174+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH727 du 2025-07-07.
+[2025-07-08T13:33:01.174+0000] {subprocess.py:93} INFO -   Traitement du vol : LH730 pour le 2025-07-07
+[2025-07-08T13:33:01.174+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:01.174+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH730/2025-07-07
+[2025-07-08T13:33:01.175+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 404
+[2025-07-08T13:33:01.175+0000] {subprocess.py:93} INFO - ℹ️ Aucun statut trouvé pour le vol LH730 à la date 2025-07-07 (Code 404 - Vol non trouvé ou pas de statut disponible).
+[2025-07-08T13:33:01.175+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération du statut pour le vol LH730 le 2025-07-07.
+[2025-07-08T13:33:01.175+0000] {subprocess.py:93} INFO -   Traitement du vol : LH731 pour le 2025-07-07
+[2025-07-08T13:33:01.175+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:01.176+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH731/2025-07-07
+[2025-07-08T13:33:01.176+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 404
+[2025-07-08T13:33:01.176+0000] {subprocess.py:93} INFO - ℹ️ Aucun statut trouvé pour le vol LH731 à la date 2025-07-07 (Code 404 - Vol non trouvé ou pas de statut disponible).
+[2025-07-08T13:33:01.176+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération du statut pour le vol LH731 le 2025-07-07.
+[2025-07-08T13:33:01.177+0000] {subprocess.py:93} INFO -   Traitement du vol : LH772 pour le 2025-07-07
+[2025-07-08T13:33:01.177+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:01.177+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH772/2025-07-07
+[2025-07-08T13:33:01.177+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:33:01.177+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH772 du 2025-07-07.
+[2025-07-08T13:33:01.177+0000] {subprocess.py:93} INFO -   Traitement du vol : LH773 pour le 2025-07-07
+[2025-07-08T13:33:01.178+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:01.178+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH773/2025-07-07
+[2025-07-08T13:33:01.178+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:33:01.179+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH773 du 2025-07-07.
+[2025-07-08T13:33:01.179+0000] {subprocess.py:93} INFO -   Traitement du vol : LH458 pour le 2025-07-07
+[2025-07-08T13:33:01.179+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:01.179+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH458/2025-07-07
+[2025-07-08T13:33:01.180+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:33:01.180+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH458 du 2025-07-07.
+[2025-07-08T13:33:01.180+0000] {subprocess.py:93} INFO -   Traitement du vol : LH459 pour le 2025-07-07
+[2025-07-08T13:33:01.180+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:01.180+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH459/2025-07-07
+[2025-07-08T13:33:01.180+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:33:01.181+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH459 du 2025-07-07.
+[2025-07-08T13:33:01.181+0000] {subprocess.py:93} INFO -   Traitement du vol : LH488 pour le 2025-07-07
+[2025-07-08T13:33:01.181+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:01.181+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH488/2025-07-07
+[2025-07-08T13:33:01.182+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 404
+[2025-07-08T13:33:01.182+0000] {subprocess.py:93} INFO - ℹ️ Aucun statut trouvé pour le vol LH488 à la date 2025-07-07 (Code 404 - Vol non trouvé ou pas de statut disponible).
+[2025-07-08T13:33:01.182+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération du statut pour le vol LH488 le 2025-07-07.
+[2025-07-08T13:33:01.182+0000] {subprocess.py:93} INFO -   Traitement du vol : LH489 pour le 2025-07-07
+[2025-07-08T13:33:01.183+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:01.183+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH489/2025-07-07
+[2025-07-08T13:33:01.183+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 404
+[2025-07-08T13:33:01.183+0000] {subprocess.py:93} INFO - ℹ️ Aucun statut trouvé pour le vol LH489 à la date 2025-07-07 (Code 404 - Vol non trouvé ou pas de statut disponible).
+[2025-07-08T13:33:01.183+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération du statut pour le vol LH489 le 2025-07-07.
+[2025-07-08T13:33:01.184+0000] {subprocess.py:93} INFO -   Traitement du vol : LH764 pour le 2025-07-07
+[2025-07-08T13:33:01.184+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:01.184+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH764/2025-07-07
+[2025-07-08T13:33:32.684+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 404
+[2025-07-08T13:33:32.685+0000] {subprocess.py:93} INFO - ℹ️ Aucun statut trouvé pour le vol LH764 à la date 2025-07-07 (Code 404 - Vol non trouvé ou pas de statut disponible).
+[2025-07-08T13:33:32.685+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération du statut pour le vol LH764 le 2025-07-07.
+[2025-07-08T13:33:32.685+0000] {subprocess.py:93} INFO -   Traitement du vol : LH765 pour le 2025-07-07
+[2025-07-08T13:33:32.686+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:32.686+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH765/2025-07-07
+[2025-07-08T13:33:32.686+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:33:32.686+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH765 du 2025-07-07.
+[2025-07-08T13:33:32.686+0000] {subprocess.py:93} INFO -   Traitement du vol : LH792 pour le 2025-07-07
+[2025-07-08T13:33:32.687+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:32.687+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH792/2025-07-07
+[2025-07-08T13:33:32.688+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 404
+[2025-07-08T13:33:32.688+0000] {subprocess.py:93} INFO - ℹ️ Aucun statut trouvé pour le vol LH792 à la date 2025-07-07 (Code 404 - Vol non trouvé ou pas de statut disponible).
+[2025-07-08T13:33:32.688+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération du statut pour le vol LH792 le 2025-07-07.
+[2025-07-08T13:33:32.688+0000] {subprocess.py:93} INFO -   Traitement du vol : LH793 pour le 2025-07-07
+[2025-07-08T13:33:32.689+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:32.689+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH793/2025-07-07
+[2025-07-08T13:33:32.689+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 404
+[2025-07-08T13:33:32.690+0000] {subprocess.py:93} INFO - ℹ️ Aucun statut trouvé pour le vol LH793 à la date 2025-07-07 (Code 404 - Vol non trouvé ou pas de statut disponible).
+[2025-07-08T13:33:32.690+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération du statut pour le vol LH793 le 2025-07-07.
+[2025-07-08T13:33:32.690+0000] {subprocess.py:93} INFO -   Traitement du vol : LH1950 pour le 2025-07-07
+[2025-07-08T13:33:32.691+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:32.691+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH1950/2025-07-07
+[2025-07-08T13:33:32.692+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 404
+[2025-07-08T13:33:32.692+0000] {subprocess.py:93} INFO - ℹ️ Aucun statut trouvé pour le vol LH1950 à la date 2025-07-07 (Code 404 - Vol non trouvé ou pas de statut disponible).
+[2025-07-08T13:33:32.692+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération du statut pour le vol LH1950 le 2025-07-07.
+[2025-07-08T13:33:32.693+0000] {subprocess.py:93} INFO -   Traitement du vol : LH1951 pour le 2025-07-07
+[2025-07-08T13:33:32.693+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:32.693+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH1951/2025-07-07
+[2025-07-08T13:33:32.693+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 404
+[2025-07-08T13:33:32.693+0000] {subprocess.py:93} INFO - ℹ️ Aucun statut trouvé pour le vol LH1951 à la date 2025-07-07 (Code 404 - Vol non trouvé ou pas de statut disponible).
+[2025-07-08T13:33:32.694+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération du statut pour le vol LH1951 le 2025-07-07.
+[2025-07-08T13:33:32.694+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:32.694+0000] {subprocess.py:93} INFO - --- Fin de la collecte pour le 2025-07-07. Données sauvegardées dans PostgreSQL ---
+[2025-07-08T13:33:32.694+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:32.694+0000] {subprocess.py:93} INFO - --- Début de la récupération des statuts pour la date : 2025-07-08 ---
+[2025-07-08T13:33:32.694+0000] {subprocess.py:93} INFO -   Traitement du vol : LH094 pour le 2025-07-08
+[2025-07-08T13:33:32.695+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:32.695+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH094/2025-07-08
+[2025-07-08T13:33:32.695+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:33:32.695+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH094 du 2025-07-08.
+[2025-07-08T13:33:32.695+0000] {subprocess.py:93} INFO -   Traitement du vol : LH100 pour le 2025-07-08
+[2025-07-08T13:33:32.696+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:32.696+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH100/2025-07-08
+[2025-07-08T13:33:32.696+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:33:32.696+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH100 du 2025-07-08.
+[2025-07-08T13:33:32.696+0000] {subprocess.py:93} INFO -   Traitement du vol : LH101 pour le 2025-07-08
+[2025-07-08T13:33:32.696+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:32.697+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH101/2025-07-08
+[2025-07-08T13:33:32.697+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:33:32.697+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH101 du 2025-07-08.
+[2025-07-08T13:33:32.697+0000] {subprocess.py:93} INFO -   Traitement du vol : LH102 pour le 2025-07-08
+[2025-07-08T13:33:32.697+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:32.698+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH102/2025-07-08
+[2025-07-08T13:33:32.698+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:33:32.698+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH102 du 2025-07-08.
+[2025-07-08T13:33:32.698+0000] {subprocess.py:93} INFO -   Traitement du vol : LH103 pour le 2025-07-08
+[2025-07-08T13:33:32.699+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:32.699+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH103/2025-07-08
+[2025-07-08T13:33:32.699+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:33:32.699+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH103 du 2025-07-08.
+[2025-07-08T13:33:32.699+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2000 pour le 2025-07-08
+[2025-07-08T13:33:32.700+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:32.700+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH2000/2025-07-08
+[2025-07-08T13:33:32.700+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 404
+[2025-07-08T13:33:32.700+0000] {subprocess.py:93} INFO - ℹ️ Aucun statut trouvé pour le vol LH2000 à la date 2025-07-08 (Code 404 - Vol non trouvé ou pas de statut disponible).
+[2025-07-08T13:33:32.700+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération du statut pour le vol LH2000 le 2025-07-08.
+[2025-07-08T13:33:32.701+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2001 pour le 2025-07-08
+[2025-07-08T13:33:32.701+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:32.701+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH2001/2025-07-08
+[2025-07-08T13:33:32.701+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 404
+[2025-07-08T13:33:32.701+0000] {subprocess.py:93} INFO - ℹ️ Aucun statut trouvé pour le vol LH2001 à la date 2025-07-08 (Code 404 - Vol non trouvé ou pas de statut disponible).
+[2025-07-08T13:33:32.701+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération du statut pour le vol LH2001 le 2025-07-08.
+[2025-07-08T13:33:32.702+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2004 pour le 2025-07-08
+[2025-07-08T13:33:32.702+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:32.702+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH2004/2025-07-08
+[2025-07-08T13:33:32.702+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:33:32.703+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH2004 du 2025-07-08.
+[2025-07-08T13:33:32.703+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2031 pour le 2025-07-08
+[2025-07-08T13:33:32.703+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:32.704+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH2031/2025-07-08
+[2025-07-08T13:33:32.704+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:33:32.704+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH2031 du 2025-07-08.
+[2025-07-08T13:33:32.704+0000] {subprocess.py:93} INFO -   Traitement du vol : LH400 pour le 2025-07-08
+[2025-07-08T13:33:32.705+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:32.705+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH400/2025-07-08
+[2025-07-08T13:33:32.705+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:33:32.705+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH400 du 2025-07-08.
+[2025-07-08T13:33:32.705+0000] {subprocess.py:93} INFO -   Traitement du vol : LH401 pour le 2025-07-08
+[2025-07-08T13:33:32.705+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:32.706+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH401/2025-07-08
+[2025-07-08T13:33:32.706+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:33:32.706+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH401 du 2025-07-08.
+[2025-07-08T13:33:32.706+0000] {subprocess.py:93} INFO -   Traitement du vol : LH454 pour le 2025-07-08
+[2025-07-08T13:33:32.706+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:32.707+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH454/2025-07-08
+[2025-07-08T13:33:32.707+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:33:32.707+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH454 du 2025-07-08.
+[2025-07-08T13:33:32.707+0000] {subprocess.py:93} INFO -   Traitement du vol : LH455 pour le 2025-07-08
+[2025-07-08T13:33:32.708+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:32.708+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH455/2025-07-08
+[2025-07-08T13:33:32.708+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:33:32.708+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH455 du 2025-07-08.
+[2025-07-08T13:33:32.708+0000] {subprocess.py:93} INFO -   Traitement du vol : LH457 pour le 2025-07-08
+[2025-07-08T13:33:32.708+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:32.709+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH457/2025-07-08
+[2025-07-08T13:33:32.709+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:33:32.709+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH457 du 2025-07-08.
+[2025-07-08T13:33:32.709+0000] {subprocess.py:93} INFO -   Traitement du vol : LH900 pour le 2025-07-08
+[2025-07-08T13:33:32.709+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:32.710+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH900/2025-07-08
+[2025-07-08T13:33:32.710+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:33:32.710+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH900 du 2025-07-08.
+[2025-07-08T13:33:32.710+0000] {subprocess.py:93} INFO -   Traitement du vol : LH901 pour le 2025-07-08
+[2025-07-08T13:33:32.710+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:32.710+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH901/2025-07-08
+[2025-07-08T13:33:32.711+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:33:32.711+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH901 du 2025-07-08.
+[2025-07-08T13:33:32.711+0000] {subprocess.py:93} INFO -   Traitement du vol : LH904 pour le 2025-07-08
+[2025-07-08T13:33:32.711+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:32.712+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH904/2025-07-08
+[2025-07-08T13:33:32.712+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:33:32.712+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH904 du 2025-07-08.
+[2025-07-08T13:33:32.712+0000] {subprocess.py:93} INFO -   Traitement du vol : LH905 pour le 2025-07-08
+[2025-07-08T13:33:32.712+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:32.713+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH905/2025-07-08
+[2025-07-08T13:33:32.713+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:33:32.713+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol UPSERTED (insérées/mises à jour) dans PostgreSQL pour le vol LH905 du 2025-07-08.
+[2025-07-08T13:33:32.713+0000] {subprocess.py:93} INFO -   Traitement du vol : LH921 pour le 2025-07-08
+[2025-07-08T13:33:32.713+0000] {subprocess.py:93} INFO - 
+[2025-07-08T13:33:32.713+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH921/2025-07-08
+[2025-07-08T13:33:32.714+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-08T13:33:52.785+0000] {local_task_job_runner.py:121} ERROR - Received SIGTERM. Terminating subprocesses
+[2025-07-08T13:33:52.798+0000] {process_utils.py:131} INFO - Sending 15 to group 324. PIDs of all processes in the group: [325, 324]
+[2025-07-08T13:33:52.798+0000] {process_utils.py:86} INFO - Sending the signal 15 to group 324
+[2025-07-08T13:33:52.799+0000] {taskinstance.py:2450} ERROR - Received SIGTERM. Terminating subprocesses.
+[2025-07-08T13:33:52.799+0000] {subprocess.py:104} INFO - Sending SIGTERM signal to process group
+[2025-07-08T13:33:52.851+0000] {taskinstance.py:2698} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 433, in _execute_task
+    result = execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/bash.py", line 203, in execute
+    result = self.subprocess_hook.run_command(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/hooks/subprocess.py", line 91, in run_command
+    for raw_line in iter(self.sub_process.stdout.readline, b""):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 2452, in signal_handler
+    raise AirflowException("Task received SIGTERM signal")
+airflow.exceptions.AirflowException: Task received SIGTERM signal
+[2025-07-08T13:33:52.861+0000] {taskinstance.py:1138} INFO - Marking task as UP_FOR_RETRY. dag_id=collect_flight_data_dag_new, task_id=collect_flight_status, execution_date=20250708T133151, start_date=20250708T133153, end_date=20250708T133352
+[2025-07-08T13:33:52.948+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 427 for task collect_flight_status (Task received SIGTERM signal; 324)
+[2025-07-08T13:33:53.027+0000] {process_utils.py:79} INFO - Process psutil.Process(pid=324, status='terminated', exitcode=1, started='13:31:52') (324) terminated with exit code 1
+[2025-07-08T13:33:53.028+0000] {process_utils.py:79} INFO - Process psutil.Process(pid=325, status='terminated', started='13:31:52') (325) terminated with exit code None
+[2025-07-08T13:33:53.029+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 143
+[2025-07-08T13:33:53.085+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check

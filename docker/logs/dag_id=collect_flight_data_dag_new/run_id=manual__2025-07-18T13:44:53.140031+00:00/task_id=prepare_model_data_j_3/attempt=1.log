@@ -1,0 +1,84 @@
+[2025-07-18T13:49:24.102+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: collect_flight_data_dag_new.prepare_model_data_j_3 manual__2025-07-18T13:44:53.140031+00:00 [queued]>
+[2025-07-18T13:49:24.114+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: collect_flight_data_dag_new.prepare_model_data_j_3 manual__2025-07-18T13:44:53.140031+00:00 [queued]>
+[2025-07-18T13:49:24.114+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 2
+[2025-07-18T13:49:24.132+0000] {taskinstance.py:2191} INFO - Executing <Task(BashOperator): prepare_model_data_j_3> on 2025-07-18 13:44:53.140031+00:00
+[2025-07-18T13:49:24.140+0000] {standard_task_runner.py:60} INFO - Started process 531 to run task
+[2025-07-18T13:49:24.144+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'collect_flight_data_dag_new', 'prepare_model_data_j_3', 'manual__2025-07-18T13:44:53.140031+00:00', '--job-id', '702', '--raw', '--subdir', 'DAGS_FOLDER/collect_flight_data_dag_new.py', '--cfg-path', '/tmp/tmp73aktrk_']
+[2025-07-18T13:49:24.146+0000] {standard_task_runner.py:88} INFO - Job 702: Subtask prepare_model_data_j_3
+[2025-07-18T13:49:24.209+0000] {task_command.py:423} INFO - Running <TaskInstance: collect_flight_data_dag_new.prepare_model_data_j_3 manual__2025-07-18T13:44:53.140031+00:00 [running]> on host 508c1db0dfc0
+[2025-07-18T13:49:24.322+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='collect_flight_data_dag_new' AIRFLOW_CTX_TASK_ID='prepare_model_data_j_3' AIRFLOW_CTX_EXECUTION_DATE='2025-07-18T13:44:53.140031+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-07-18T13:44:53.140031+00:00'
+[2025-07-18T13:49:24.323+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-07-18T13:49:24.324+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'python /opt/airflow/scripts/prepare_model_data_j_3.py']
+[2025-07-18T13:49:24.343+0000] {subprocess.py:86} INFO - Output:
+[2025-07-18T13:49:25.398+0000] {subprocess.py:93} INFO - /opt/airflow/scripts/prepare_model_data_j_3.py:117: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+[2025-07-18T13:49:25.399+0000] {subprocess.py:93} INFO -   flights_df = pd.read_sql_query(f"""
+[2025-07-18T13:49:25.418+0000] {subprocess.py:93} INFO - /opt/airflow/scripts/prepare_model_data_j_3.py:168: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+[2025-07-18T13:49:25.418+0000] {subprocess.py:93} INFO -   weather_df_raw = pd.read_sql_query(f"""
+[2025-07-18T13:49:25.441+0000] {subprocess.py:93} INFO - /opt/airflow/scripts/prepare_model_data_j_3.py:234: FutureWarning: The default of observed=False is deprecated and will be changed to True in a future version of pandas. Pass observed=False to retain current behavior or observed=True to adopt the future default and silence this warning.
+[2025-07-18T13:49:25.442+0000] {subprocess.py:93} INFO -   is_sorted_by_dep_airport = flights_df_dep_sorted.groupby('departure_airport_code')['dep_timestamp_local'].is_monotonic_increasing.all()
+[2025-07-18T13:49:25.445+0000] {subprocess.py:93} INFO - /opt/airflow/scripts/prepare_model_data_j_3.py:242: FutureWarning: The default of observed=False is deprecated and will be changed to True in a future version of pandas. Pass observed=False to retain current behavior or observed=True to adopt the future default and silence this warning.
+[2025-07-18T13:49:25.445+0000] {subprocess.py:93} INFO -   is_sorted_weather_dep = weather_df_dep_for_merge.groupby('departure_airport_code')['dep_associated_weather_timestamp'].is_monotonic_increasing.all()
+[2025-07-18T13:49:25.450+0000] {subprocess.py:93} INFO - ✅ Connexion à la base de données PostgreSQL établie.
+[2025-07-18T13:49:25.450+0000] {subprocess.py:93} INFO - ✅ Table PostgreSQL `model_training_data_j_3` vérifiée/créée.
+[2025-07-18T13:49:25.451+0000] {subprocess.py:93} INFO - ℹ️ Variable d'environnement AIRFLOW_EXECUTION_DATE non trouvée. Utilisation de la date d'aujourd'hui UTC.
+[2025-07-18T13:49:25.451+0000] {subprocess.py:93} INFO - 
+[2025-07-18T13:49:25.451+0000] {subprocess.py:93} INFO - Date du DAG (exécution) : 2025-07-18
+[2025-07-18T13:49:25.451+0000] {subprocess.py:93} INFO - Date des données à charger (vols et météo - J-3 du DAG) : 2025-07-15
+[2025-07-18T13:49:25.451+0000] {subprocess.py:93} INFO - ✅ Connexion à la base de données PostgreSQL établie.
+[2025-07-18T13:49:25.452+0000] {subprocess.py:93} INFO - Chargement des données de vol pour la date : 2025-07-15
+[2025-07-18T13:49:25.452+0000] {subprocess.py:93} INFO - Chargement des données météo pour la date : 2025-07-15
+[2025-07-18T13:49:25.452+0000] {subprocess.py:93} INFO - Début de la jointure des données de vol et météo avec pd.merge_asof (Nearest Neighbor)...
+[2025-07-18T13:49:25.452+0000] {subprocess.py:93} INFO - DEBUG: Type de 'departure_airport_code' dans flights_df_dep_sorted (left): category
+[2025-07-18T13:49:25.453+0000] {subprocess.py:93} INFO - DEBUG: Type de 'dep_timestamp_local' dans flights_df_dep_sorted (left): datetime64[ns]
+[2025-07-18T13:49:25.453+0000] {subprocess.py:93} INFO - DEBUG: Vérification manuelle du tri de flights_df_dep_sorted (left DF):
+[2025-07-18T13:49:25.453+0000] {subprocess.py:93} INFO - DEBUG: flights_df_dep_sorted est trié par 'departure_airport_code' et 'dep_timestamp_local' : True
+[2025-07-18T13:49:25.453+0000] {subprocess.py:93} INFO - DEBUG: Type de 'departure_airport_code' dans weather_df_dep_for_merge (right): category
+[2025-07-18T13:49:25.453+0000] {subprocess.py:93} INFO - DEBUG: Type de 'dep_associated_weather_timestamp' dans weather_df_dep_for_merge (right): datetime64[ns]
+[2025-07-18T13:49:25.454+0000] {subprocess.py:93} INFO - DEBUG: Vérification manuelle du tri de weather_df_dep_for_merge (right DF):
+[2025-07-18T13:49:25.454+0000] {subprocess.py:93} INFO - DEBUG: weather_df_dep_for_merge est trié par 'departure_airport_code' et 'dep_associated_weather_timestamp' : True
+[2025-07-18T13:49:25.454+0000] {subprocess.py:93} INFO - ❌ Erreur lors du processus de préparation des données du modèle : incompatible merge keys [0] CategoricalDtype(categories=['BKK', 'DEL', 'DEN', 'DUS', 'DXB', 'FRA', 'IAH', 'ICN',
+[2025-07-18T13:49:25.454+0000] {subprocess.py:93} INFO -                   'JFK', 'JNB', 'LAX', 'LHR', 'MUC', 'PVG', 'SEA'],
+[2025-07-18T13:49:25.455+0000] {subprocess.py:93} INFO - , ordered=False, categories_dtype=object) and CategoricalDtype(categories=['BER', 'BKK', 'BLR', 'CDG', 'DEN', 'DUS', 'DXB', 'EWR',
+[2025-07-18T13:49:25.455+0000] {subprocess.py:93} INFO -                   'FCO', 'FRA', 'HND', 'IAD', 'IAH', 'ICN', 'JFK', 'JNB',
+[2025-07-18T13:49:25.455+0000] {subprocess.py:93} INFO -                   'LAX', 'LHR', 'MUC', 'ORD', 'PVG', 'SEA', 'SFO', 'YYZ',
+[2025-07-18T13:49:25.455+0000] {subprocess.py:93} INFO -                   'ZMU', 'ZRH'],
+[2025-07-18T13:49:25.455+0000] {subprocess.py:93} INFO - , ordered=False, categories_dtype=object), both sides category, but not equal ones
+[2025-07-18T13:49:25.455+0000] {subprocess.py:93} INFO - Traceback (most recent call last):
+[2025-07-18T13:49:25.456+0000] {subprocess.py:93} INFO -   File "/opt/airflow/scripts/prepare_model_data_j_3.py", line 461, in <module>
+[2025-07-18T13:49:25.456+0000] {subprocess.py:93} INFO -     prepare_and_save_model_data(target_date_j_minus_3.strftime("%Y-%m-%d"),
+[2025-07-18T13:49:25.456+0000] {subprocess.py:93} INFO -   File "/opt/airflow/scripts/prepare_model_data_j_3.py", line 249, in prepare_and_save_model_data
+[2025-07-18T13:49:25.456+0000] {subprocess.py:93} INFO -     combined_df = pd.merge_asof(
+[2025-07-18T13:49:25.456+0000] {subprocess.py:93} INFO -                   ^^^^^^^^^^^^^^
+[2025-07-18T13:49:25.456+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.11/site-packages/pandas/core/reshape/merge.py", line 688, in merge_asof
+[2025-07-18T13:49:25.457+0000] {subprocess.py:93} INFO -     op = _AsOfMerge(
+[2025-07-18T13:49:25.457+0000] {subprocess.py:93} INFO -          ^^^^^^^^^^^
+[2025-07-18T13:49:25.457+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.11/site-packages/pandas/core/reshape/merge.py", line 1921, in __init__
+[2025-07-18T13:49:25.457+0000] {subprocess.py:93} INFO -     _OrderedMerge.__init__(
+[2025-07-18T13:49:25.457+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.11/site-packages/pandas/core/reshape/merge.py", line 1837, in __init__
+[2025-07-18T13:49:25.458+0000] {subprocess.py:93} INFO -     _MergeOperation.__init__(
+[2025-07-18T13:49:25.458+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.11/site-packages/pandas/core/reshape/merge.py", line 799, in __init__
+[2025-07-18T13:49:25.458+0000] {subprocess.py:93} INFO -     self._maybe_require_matching_dtypes(self.left_join_keys, self.right_join_keys)
+[2025-07-18T13:49:25.458+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.11/site-packages/pandas/core/reshape/merge.py", line 2041, in _maybe_require_matching_dtypes
+[2025-07-18T13:49:25.458+0000] {subprocess.py:93} INFO -     _check_dtype_match(lk, rk, i)
+[2025-07-18T13:49:25.459+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.11/site-packages/pandas/core/reshape/merge.py", line 2037, in _check_dtype_match
+[2025-07-18T13:49:25.459+0000] {subprocess.py:93} INFO -     raise MergeError(msg)
+[2025-07-18T13:49:25.459+0000] {subprocess.py:93} INFO - pandas.errors.MergeError: incompatible merge keys [0] CategoricalDtype(categories=['BKK', 'DEL', 'DEN', 'DUS', 'DXB', 'FRA', 'IAH', 'ICN',
+[2025-07-18T13:49:25.459+0000] {subprocess.py:93} INFO -                   'JFK', 'JNB', 'LAX', 'LHR', 'MUC', 'PVG', 'SEA'],
+[2025-07-18T13:49:25.459+0000] {subprocess.py:93} INFO - , ordered=False, categories_dtype=object) and CategoricalDtype(categories=['BER', 'BKK', 'BLR', 'CDG', 'DEN', 'DUS', 'DXB', 'EWR',
+[2025-07-18T13:49:25.459+0000] {subprocess.py:93} INFO -                   'FCO', 'FRA', 'HND', 'IAD', 'IAH', 'ICN', 'JFK', 'JNB',
+[2025-07-18T13:49:25.460+0000] {subprocess.py:93} INFO -                   'LAX', 'LHR', 'MUC', 'ORD', 'PVG', 'SEA', 'SFO', 'YYZ',
+[2025-07-18T13:49:25.460+0000] {subprocess.py:93} INFO -                   'ZMU', 'ZRH'],
+[2025-07-18T13:49:25.460+0000] {subprocess.py:93} INFO - , ordered=False, categories_dtype=object), both sides category, but not equal ones
+[2025-07-18T13:49:25.605+0000] {subprocess.py:97} INFO - Command exited with return code 1
+[2025-07-18T13:49:25.625+0000] {taskinstance.py:2698} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 433, in _execute_task
+    result = execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/bash.py", line 212, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2025-07-18T13:49:25.632+0000] {taskinstance.py:1138} INFO - Marking task as UP_FOR_RETRY. dag_id=collect_flight_data_dag_new, task_id=prepare_model_data_j_3, execution_date=20250718T134453, start_date=20250718T134924, end_date=20250718T134925
+[2025-07-18T13:49:25.652+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 702 for task prepare_model_data_j_3 (Bash command failed. The command returned a non-zero exit code 1.; 531)
+[2025-07-18T13:49:25.687+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 1
+[2025-07-18T13:49:25.717+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check

@@ -1,0 +1,32 @@
+[2025-07-08T13:18:30.893+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: collect_flight_data_dag_new.prepare_model_data manual__2025-07-08T13:08:19.099877+00:00 [queued]>
+[2025-07-08T13:18:30.923+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: collect_flight_data_dag_new.prepare_model_data manual__2025-07-08T13:08:19.099877+00:00 [queued]>
+[2025-07-08T13:18:30.923+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 2
+[2025-07-08T13:18:30.954+0000] {taskinstance.py:2191} INFO - Executing <Task(BashOperator): prepare_model_data> on 2025-07-08 13:08:19.099877+00:00
+[2025-07-08T13:18:30.965+0000] {standard_task_runner.py:60} INFO - Started process 653 to run task
+[2025-07-08T13:18:30.970+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'collect_flight_data_dag_new', 'prepare_model_data', 'manual__2025-07-08T13:08:19.099877+00:00', '--job-id', '423', '--raw', '--subdir', 'DAGS_FOLDER/collect_flight_data_dag_new.py', '--cfg-path', '/tmp/tmphjj7p0hh']
+[2025-07-08T13:18:30.975+0000] {standard_task_runner.py:88} INFO - Job 423: Subtask prepare_model_data
+[2025-07-08T13:18:31.052+0000] {task_command.py:423} INFO - Running <TaskInstance: collect_flight_data_dag_new.prepare_model_data manual__2025-07-08T13:08:19.099877+00:00 [running]> on host 508adde3b095
+[2025-07-08T13:18:31.185+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='collect_flight_data_dag_new' AIRFLOW_CTX_TASK_ID='prepare_model_data' AIRFLOW_CTX_EXECUTION_DATE='2025-07-08T13:08:19.099877+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-07-08T13:08:19.099877+00:00'
+[2025-07-08T13:18:31.186+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-07-08T13:18:31.187+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'python /opt/airflow/scripts/prepare_model_data.py']
+[2025-07-08T13:18:31.209+0000] {subprocess.py:86} INFO - Output:
+[2025-07-08T13:18:33.389+0000] {subprocess.py:93} INFO - ✅ Connexion à la base de données PostgreSQL établie.
+[2025-07-08T13:18:33.390+0000] {subprocess.py:93} INFO - ✅ Table PostgreSQL `model_training_data` vérifiée/créée.
+[2025-07-08T13:18:33.390+0000] {subprocess.py:93} INFO - Traceback (most recent call last):
+[2025-07-08T13:18:33.391+0000] {subprocess.py:93} INFO -   File "/opt/airflow/scripts/prepare_model_data.py", line 316, in <module>
+[2025-07-08T13:18:33.391+0000] {subprocess.py:93} INFO -     airflow_execution_date_str = os.getenv('AIRFLOW_EXECUTION_DATE')
+[2025-07-08T13:18:33.392+0000] {subprocess.py:93} INFO -                                  ^^
+[2025-07-08T13:18:33.392+0000] {subprocess.py:93} INFO - NameError: name 'os' is not defined
+[2025-07-08T13:18:33.547+0000] {subprocess.py:97} INFO - Command exited with return code 1
+[2025-07-08T13:18:33.562+0000] {taskinstance.py:2698} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 433, in _execute_task
+    result = execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/bash.py", line 212, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2025-07-08T13:18:33.567+0000] {taskinstance.py:1138} INFO - Marking task as UP_FOR_RETRY. dag_id=collect_flight_data_dag_new, task_id=prepare_model_data, execution_date=20250708T130819, start_date=20250708T131830, end_date=20250708T131833
+[2025-07-08T13:18:33.596+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 423 for task prepare_model_data (Bash command failed. The command returned a non-zero exit code 1.; 653)
+[2025-07-08T13:18:33.635+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 1
+[2025-07-08T13:18:33.664+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check

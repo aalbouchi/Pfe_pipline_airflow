@@ -1,0 +1,113 @@
+[2025-07-03T07:43:52.258+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: collect_flight_data_dag_new.collect_flight_status scheduled__2025-07-02T00:00:00+00:00 [queued]>
+[2025-07-03T07:43:52.271+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: collect_flight_data_dag_new.collect_flight_status scheduled__2025-07-02T00:00:00+00:00 [queued]>
+[2025-07-03T07:43:52.272+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 2
+[2025-07-03T07:43:52.292+0000] {taskinstance.py:2191} INFO - Executing <Task(BashOperator): collect_flight_status> on 2025-07-02 00:00:00+00:00
+[2025-07-03T07:43:52.299+0000] {standard_task_runner.py:60} INFO - Started process 181 to run task
+[2025-07-03T07:43:52.304+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'collect_flight_data_dag_new', 'collect_flight_status', 'scheduled__2025-07-02T00:00:00+00:00', '--job-id', '306', '--raw', '--subdir', 'DAGS_FOLDER/collect_flight_data_dag_new.py', '--cfg-path', '/tmp/tmpzhsmg7f6']
+[2025-07-03T07:43:52.307+0000] {standard_task_runner.py:88} INFO - Job 306: Subtask collect_flight_status
+[2025-07-03T07:43:52.377+0000] {task_command.py:423} INFO - Running <TaskInstance: collect_flight_data_dag_new.collect_flight_status scheduled__2025-07-02T00:00:00+00:00 [running]> on host 0710e73782f6
+[2025-07-03T07:43:52.519+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='collect_flight_data_dag_new' AIRFLOW_CTX_TASK_ID='collect_flight_status' AIRFLOW_CTX_EXECUTION_DATE='2025-07-02T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-07-02T00:00:00+00:00'
+[2025-07-03T07:43:52.520+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-07-03T07:43:52.521+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'python /opt/airflow/scripts/get_flight_status.py']
+[2025-07-03T07:43:52.540+0000] {subprocess.py:86} INFO - Output:
+[2025-07-03T07:44:14.336+0000] {subprocess.py:93} INFO - ✅ Table flight_status vérifiée/créée dans PostgreSQL (avec contrainte UNIQUE).
+[2025-07-03T07:44:14.337+0000] {subprocess.py:93} INFO - Tentative de récupération du token d'accès...
+[2025-07-03T07:44:14.337+0000] {subprocess.py:93} INFO - ✅ Token obtenu avec succès.
+[2025-07-03T07:44:14.337+0000] {subprocess.py:93} INFO - 
+[2025-07-03T07:44:14.338+0000] {subprocess.py:93} INFO - --- Début de la récupération des statuts pour la date : 2025-07-02 (J-1) ---
+[2025-07-03T07:44:14.338+0000] {subprocess.py:93} INFO -   Traitement du vol : LH400 pour le 2025-07-02
+[2025-07-03T07:44:14.338+0000] {subprocess.py:93} INFO - 
+[2025-07-03T07:44:14.338+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH400/2025-07-02
+[2025-07-03T07:44:14.339+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-03T07:44:14.339+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'écriture dans la base de données : there is no unique or exclusion constraint matching the ON CONFLICT specification
+[2025-07-03T07:44:14.339+0000] {subprocess.py:93} INFO - 
+[2025-07-03T07:44:14.339+0000] {subprocess.py:93} INFO -   Traitement du vol : LH401 pour le 2025-07-02
+[2025-07-03T07:44:14.340+0000] {subprocess.py:93} INFO - 
+[2025-07-03T07:44:14.340+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH401/2025-07-02
+[2025-07-03T07:44:14.340+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-03T07:44:14.341+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'écriture dans la base de données : there is no unique or exclusion constraint matching the ON CONFLICT specification
+[2025-07-03T07:44:14.341+0000] {subprocess.py:93} INFO - 
+[2025-07-03T07:44:14.341+0000] {subprocess.py:93} INFO -   Traitement du vol : LH457 pour le 2025-07-02
+[2025-07-03T07:44:14.341+0000] {subprocess.py:93} INFO - 
+[2025-07-03T07:44:14.342+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH457/2025-07-02
+[2025-07-03T07:44:14.342+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-03T07:44:14.343+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'écriture dans la base de données : there is no unique or exclusion constraint matching the ON CONFLICT specification
+[2025-07-03T07:44:14.343+0000] {subprocess.py:93} INFO - 
+[2025-07-03T07:44:14.343+0000] {subprocess.py:93} INFO -   Traitement du vol : LH900 pour le 2025-07-02
+[2025-07-03T07:44:14.344+0000] {subprocess.py:93} INFO - 
+[2025-07-03T07:44:14.344+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH900/2025-07-02
+[2025-07-03T07:44:14.344+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-03T07:44:14.345+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'écriture dans la base de données : there is no unique or exclusion constraint matching the ON CONFLICT specification
+[2025-07-03T07:44:14.345+0000] {subprocess.py:93} INFO - 
+[2025-07-03T07:44:14.345+0000] {subprocess.py:93} INFO -   Traitement du vol : LH901 pour le 2025-07-02
+[2025-07-03T07:44:14.345+0000] {subprocess.py:93} INFO - 
+[2025-07-03T07:44:14.346+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH901/2025-07-02
+[2025-07-03T07:44:14.346+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-03T07:44:14.346+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'écriture dans la base de données : there is no unique or exclusion constraint matching the ON CONFLICT specification
+[2025-07-03T07:44:14.347+0000] {subprocess.py:93} INFO - 
+[2025-07-03T07:44:14.347+0000] {subprocess.py:93} INFO -   Traitement du vol : LH100 pour le 2025-07-02
+[2025-07-03T07:44:14.347+0000] {subprocess.py:93} INFO - 
+[2025-07-03T07:44:14.348+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH100/2025-07-02
+[2025-07-03T07:44:14.348+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-03T07:44:14.348+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'écriture dans la base de données : there is no unique or exclusion constraint matching the ON CONFLICT specification
+[2025-07-03T07:44:14.348+0000] {subprocess.py:93} INFO - 
+[2025-07-03T07:44:14.349+0000] {subprocess.py:93} INFO -   Traitement du vol : LH101 pour le 2025-07-02
+[2025-07-03T07:44:14.349+0000] {subprocess.py:93} INFO - 
+[2025-07-03T07:44:14.349+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH101/2025-07-02
+[2025-07-03T07:44:14.350+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-03T07:44:14.350+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'écriture dans la base de données : there is no unique or exclusion constraint matching the ON CONFLICT specification
+[2025-07-03T07:44:14.350+0000] {subprocess.py:93} INFO - 
+[2025-07-03T07:44:14.351+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2000 pour le 2025-07-02
+[2025-07-03T07:44:14.351+0000] {subprocess.py:93} INFO - 
+[2025-07-03T07:44:14.351+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH2000/2025-07-02
+[2025-07-03T07:44:14.351+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 404
+[2025-07-03T07:44:14.351+0000] {subprocess.py:93} INFO - ℹ️ Aucun statut trouvé pour le vol LH2000 à la date 2025-07-02 (Code 404 - Vol non trouvé ou pas de statut disponible).
+[2025-07-03T07:44:14.351+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération du statut pour le vol LH2000 le 2025-07-02.
+[2025-07-03T07:44:14.352+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2001 pour le 2025-07-02
+[2025-07-03T07:44:14.352+0000] {subprocess.py:93} INFO - 
+[2025-07-03T07:44:14.352+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH2001/2025-07-02
+[2025-07-03T07:44:14.352+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 404
+[2025-07-03T07:44:14.352+0000] {subprocess.py:93} INFO - ℹ️ Aucun statut trouvé pour le vol LH2001 à la date 2025-07-02 (Code 404 - Vol non trouvé ou pas de statut disponible).
+[2025-07-03T07:44:14.353+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération du statut pour le vol LH2001 le 2025-07-02.
+[2025-07-03T07:44:14.353+0000] {subprocess.py:93} INFO -   Traitement du vol : LH924 pour le 2025-07-02
+[2025-07-03T07:44:14.353+0000] {subprocess.py:93} INFO - 
+[2025-07-03T07:44:14.353+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH924/2025-07-02
+[2025-07-03T07:44:14.353+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-03T07:44:14.354+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'écriture dans la base de données : there is no unique or exclusion constraint matching the ON CONFLICT specification
+[2025-07-03T07:44:14.354+0000] {subprocess.py:93} INFO - 
+[2025-07-03T07:44:14.354+0000] {subprocess.py:93} INFO -   Traitement du vol : LH94 pour le 2025-07-02
+[2025-07-03T07:44:14.354+0000] {subprocess.py:93} INFO - 
+[2025-07-03T07:44:14.355+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH94/2025-07-02
+[2025-07-03T07:44:14.355+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-03T07:44:14.355+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'écriture dans la base de données : there is no unique or exclusion constraint matching the ON CONFLICT specification
+[2025-07-03T07:44:14.355+0000] {subprocess.py:93} INFO - 
+[2025-07-03T07:44:14.355+0000] {subprocess.py:93} INFO -   Traitement du vol : LH3447 pour le 2025-07-02
+[2025-07-03T07:44:14.355+0000] {subprocess.py:93} INFO - 
+[2025-07-03T07:44:14.356+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH3447/2025-07-02
+[2025-07-03T07:44:14.356+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-03T07:44:14.356+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'écriture dans la base de données : there is no unique or exclusion constraint matching the ON CONFLICT specification
+[2025-07-03T07:44:14.356+0000] {subprocess.py:93} INFO - 
+[2025-07-03T07:44:14.356+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2004 pour le 2025-07-02
+[2025-07-03T07:44:14.357+0000] {subprocess.py:93} INFO - 
+[2025-07-03T07:44:14.357+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH2004/2025-07-02
+[2025-07-03T07:44:14.357+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-03T07:44:14.357+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'écriture dans la base de données : there is no unique or exclusion constraint matching the ON CONFLICT specification
+[2025-07-03T07:44:14.357+0000] {subprocess.py:93} INFO - 
+[2025-07-03T07:44:14.357+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2031 pour le 2025-07-02
+[2025-07-03T07:44:14.358+0000] {subprocess.py:93} INFO - 
+[2025-07-03T07:44:14.358+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH2031/2025-07-02
+[2025-07-03T07:44:14.358+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-03T07:44:14.358+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'écriture dans la base de données : there is no unique or exclusion constraint matching the ON CONFLICT specification
+[2025-07-03T07:44:14.358+0000] {subprocess.py:93} INFO - 
+[2025-07-03T07:44:14.359+0000] {subprocess.py:93} INFO -   Traitement du vol : LH921 pour le 2025-07-02
+[2025-07-03T07:44:14.359+0000] {subprocess.py:93} INFO - 
+[2025-07-03T07:44:14.359+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH921/2025-07-02
+[2025-07-03T07:44:14.359+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-07-03T07:44:14.360+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'écriture dans la base de données : there is no unique or exclusion constraint matching the ON CONFLICT specification
+[2025-07-03T07:44:14.360+0000] {subprocess.py:93} INFO - 
+[2025-07-03T07:44:14.360+0000] {subprocess.py:93} INFO - 
+[2025-07-03T07:44:14.360+0000] {subprocess.py:93} INFO - --- Fin de la collecte pour hier (J-1). Données sauvegardées dans PostgreSQL ---
+[2025-07-03T07:44:14.369+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2025-07-03T07:44:14.409+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=collect_flight_data_dag_new, task_id=collect_flight_status, execution_date=20250702T000000, start_date=20250703T074352, end_date=20250703T074414
+[2025-07-03T07:44:14.461+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2025-07-03T07:44:14.509+0000] {taskinstance.py:3280} INFO - 2 downstream tasks scheduled from follow-on schedule check

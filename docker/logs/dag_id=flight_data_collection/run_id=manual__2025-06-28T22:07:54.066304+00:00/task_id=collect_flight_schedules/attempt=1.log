@@ -1,0 +1,361 @@
+[2025-06-28T22:09:12.198+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: flight_data_collection.collect_flight_schedules manual__2025-06-28T22:07:54.066304+00:00 [queued]>
+[2025-06-28T22:09:12.211+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: flight_data_collection.collect_flight_schedules manual__2025-06-28T22:07:54.066304+00:00 [queued]>
+[2025-06-28T22:09:12.212+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 2
+[2025-06-28T22:09:12.233+0000] {taskinstance.py:2191} INFO - Executing <Task(BashOperator): collect_flight_schedules> on 2025-06-28 22:07:54.066304+00:00
+[2025-06-28T22:09:12.245+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'flight_data_collection', 'collect_flight_schedules', 'manual__2025-06-28T22:07:54.066304+00:00', '--job-id', '25', '--raw', '--subdir', 'DAGS_FOLDER/collect_flight_data_dag.py', '--cfg-path', '/tmp/tmpchggc4gj']
+[2025-06-28T22:09:12.248+0000] {standard_task_runner.py:88} INFO - Job 25: Subtask collect_flight_schedules
+[2025-06-28T22:09:12.241+0000] {standard_task_runner.py:60} INFO - Started process 184 to run task
+[2025-06-28T22:09:12.310+0000] {task_command.py:423} INFO - Running <TaskInstance: flight_data_collection.collect_flight_schedules manual__2025-06-28T22:07:54.066304+00:00 [running]> on host 50819088fb2d
+[2025-06-28T22:09:12.437+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='flight_data_collection' AIRFLOW_CTX_TASK_ID='collect_flight_schedules' AIRFLOW_CTX_EXECUTION_DATE='2025-06-28T22:07:54.066304+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-06-28T22:07:54.066304+00:00'
+[2025-06-28T22:09:12.438+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-06-28T22:09:12.439+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'python /opt/airflow/scripts/get_flight_schedules.py']
+[2025-06-28T22:09:12.466+0000] {subprocess.py:86} INFO - Output:
+[2025-06-28T22:10:25.977+0000] {subprocess.py:93} INFO - ✅ Table flight_schedules vérifiée/créée dans PostgreSQL.
+[2025-06-28T22:10:25.978+0000] {subprocess.py:93} INFO - Tentative de récupération du token d"accès...
+[2025-06-28T22:10:25.978+0000] {subprocess.py:93} INFO - ✅ Token obtenu avec succès.
+[2025-06-28T22:10:25.978+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:10:25.979+0000] {subprocess.py:93} INFO - --- Début de la récupération des horaires pour les vols du 2025-06-28 ---
+[2025-06-28T22:10:25.979+0000] {subprocess.py:93} INFO -   Traitement du vol : LH901 (LHR-FRA) pour le 2025-06-28
+[2025-06-28T22:10:25.979+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:10:25.979+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/LHR/FRA/2025-06-28?flightNumber=901&airlineID=LH
+[2025-06-28T22:10:25.979+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-06-28T22:10:25.980+0000] {subprocess.py:93} INFO - ✅ Données d"horaire de vol sauvegardées dans PostgreSQL.
+[2025-06-28T22:10:25.980+0000] {subprocess.py:93} INFO -   Traitement du vol : LH900 (FRA-LHR) pour le 2025-06-28
+[2025-06-28T22:10:25.980+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:10:25.981+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/LHR/2025-06-28?flightNumber=900&airlineID=LH
+[2025-06-28T22:10:25.983+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-06-28T22:10:25.983+0000] {subprocess.py:93} INFO - ✅ Données d"horaire de vol sauvegardées dans PostgreSQL.
+[2025-06-28T22:10:25.983+0000] {subprocess.py:93} INFO -   Traitement du vol : LH400 (FRA-JFK) pour le 2025-06-28
+[2025-06-28T22:10:25.985+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:10:25.985+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/JFK/2025-06-28?flightNumber=400&airlineID=LH
+[2025-06-28T22:10:25.985+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-06-28T22:10:25.985+0000] {subprocess.py:93} INFO - ✅ Données d"horaire de vol sauvegardées dans PostgreSQL.
+[2025-06-28T22:10:25.985+0000] {subprocess.py:93} INFO -   Traitement du vol : LH457 (LAX-FRA) pour le 2025-06-28
+[2025-06-28T22:10:25.986+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:10:25.986+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/LAX/FRA/2025-06-28?flightNumber=457&airlineID=LH
+[2025-06-28T22:10:25.986+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-06-28T22:10:25.986+0000] {subprocess.py:93} INFO - ✅ Données d"horaire de vol sauvegardées dans PostgreSQL.
+[2025-06-28T22:10:25.986+0000] {subprocess.py:93} INFO -   Traitement du vol : LH100 (FRA-MUC) pour le 2025-06-28
+[2025-06-28T22:10:25.986+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:10:25.987+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/MUC/2025-06-28?flightNumber=100&airlineID=LH
+[2025-06-28T22:10:25.987+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-06-28T22:10:25.987+0000] {subprocess.py:93} INFO - ✅ Données d"horaire de vol sauvegardées dans PostgreSQL.
+[2025-06-28T22:10:25.988+0000] {subprocess.py:93} INFO -   Traitement du vol : LH401 (JFK-FRA) pour le 2025-06-28
+[2025-06-28T22:10:25.989+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:10:25.989+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/JFK/FRA/2025-06-28?flightNumber=401&airlineID=LH
+[2025-06-28T22:10:25.989+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-06-28T22:10:25.990+0000] {subprocess.py:93} INFO - ✅ Données d"horaire de vol sauvegardées dans PostgreSQL.
+[2025-06-28T22:10:25.990+0000] {subprocess.py:93} INFO -   Traitement du vol : LH101 (MUC-FRA) pour le 2025-06-28
+[2025-06-28T22:10:25.990+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:10:25.990+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/MUC/FRA/2025-06-28?flightNumber=101&airlineID=LH
+[2025-06-28T22:10:25.991+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-06-28T22:10:25.992+0000] {subprocess.py:93} INFO - ✅ Données d"horaire de vol sauvegardées dans PostgreSQL.
+[2025-06-28T22:10:25.992+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:10:25.992+0000] {subprocess.py:93} INFO - --- Début de la récupération des horaires pour les vols du 2025-06-27 ---
+[2025-06-28T22:10:25.993+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2000 (MUC-DUS) pour le 2025-06-27
+[2025-06-28T22:10:25.994+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:10:25.994+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/MUC/DUS/2025-06-27?flightNumber=2000&airlineID=LH
+[2025-06-28T22:10:25.994+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-06-28T22:10:25.994+0000] {subprocess.py:93} INFO - ✅ Données d"horaire de vol sauvegardées dans PostgreSQL.
+[2025-06-28T22:10:25.994+0000] {subprocess.py:93} INFO -   Traitement du vol : LH901 (LHR-FRA) pour le 2025-06-27
+[2025-06-28T22:10:25.995+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:10:25.995+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/LHR/FRA/2025-06-27?flightNumber=901&airlineID=LH
+[2025-06-28T22:10:25.995+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-06-28T22:10:25.995+0000] {subprocess.py:93} INFO - ✅ Données d"horaire de vol sauvegardées dans PostgreSQL.
+[2025-06-28T22:10:25.996+0000] {subprocess.py:93} INFO -   Traitement du vol : LH900 (FRA-LHR) pour le 2025-06-27
+[2025-06-28T22:10:25.996+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:10:25.996+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/LHR/2025-06-27?flightNumber=900&airlineID=LH
+[2025-06-28T22:10:25.996+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-06-28T22:10:25.997+0000] {subprocess.py:93} INFO - ✅ Données d"horaire de vol sauvegardées dans PostgreSQL.
+[2025-06-28T22:10:25.997+0000] {subprocess.py:93} INFO -   Traitement du vol : LH400 (FRA-JFK) pour le 2025-06-27
+[2025-06-28T22:10:25.997+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:10:25.997+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/JFK/2025-06-27?flightNumber=400&airlineID=LH
+[2025-06-28T22:10:25.997+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-06-28T22:10:25.997+0000] {subprocess.py:93} INFO - ✅ Données d"horaire de vol sauvegardées dans PostgreSQL.
+[2025-06-28T22:10:25.998+0000] {subprocess.py:93} INFO -   Traitement du vol : LH457 (LAX-FRA) pour le 2025-06-27
+[2025-06-28T22:10:25.998+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:10:25.998+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/LAX/FRA/2025-06-27?flightNumber=457&airlineID=LH
+[2025-06-28T22:10:25.998+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-06-28T22:10:25.998+0000] {subprocess.py:93} INFO - ✅ Données d"horaire de vol sauvegardées dans PostgreSQL.
+[2025-06-28T22:10:25.999+0000] {subprocess.py:93} INFO -   Traitement du vol : LH100 (FRA-MUC) pour le 2025-06-27
+[2025-06-28T22:10:25.999+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:10:25.999+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/MUC/2025-06-27?flightNumber=100&airlineID=LH
+[2025-06-28T22:10:25.999+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-06-28T22:10:25.999+0000] {subprocess.py:93} INFO - ✅ Données d"horaire de vol sauvegardées dans PostgreSQL.
+[2025-06-28T22:10:26.000+0000] {subprocess.py:93} INFO -   Traitement du vol : LH401 (JFK-FRA) pour le 2025-06-27
+[2025-06-28T22:10:26.001+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:10:26.001+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/JFK/FRA/2025-06-27?flightNumber=401&airlineID=LH
+[2025-06-28T22:10:26.001+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-06-28T22:10:26.001+0000] {subprocess.py:93} INFO - ✅ Données d"horaire de vol sauvegardées dans PostgreSQL.
+[2025-06-28T22:10:26.001+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2001 (DUS-MUC) pour le 2025-06-27
+[2025-06-28T22:10:26.001+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:10:26.002+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/DUS/MUC/2025-06-27?flightNumber=2001&airlineID=LH
+[2025-06-28T22:10:26.002+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-06-28T22:10:26.002+0000] {subprocess.py:93} INFO - ✅ Données d"horaire de vol sauvegardées dans PostgreSQL.
+[2025-06-28T22:10:26.002+0000] {subprocess.py:93} INFO -   Traitement du vol : LH101 (MUC-FRA) pour le 2025-06-27
+[2025-06-28T22:10:26.002+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:10:26.003+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/MUC/FRA/2025-06-27?flightNumber=101&airlineID=LH
+[2025-06-28T22:10:26.003+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-06-28T22:10:26.003+0000] {subprocess.py:93} INFO - ✅ Données d"horaire de vol sauvegardées dans PostgreSQL.
+[2025-06-28T22:10:26.003+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:10:26.003+0000] {subprocess.py:93} INFO - --- Début de la récupération des horaires pour les vols du 2025-06-26 ---
+[2025-06-28T22:10:26.003+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2000 (MUC-DUS) pour le 2025-06-26
+[2025-06-28T22:10:26.004+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:10:26.004+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/MUC/DUS/2025-06-26?flightNumber=2000&airlineID=LH
+[2025-06-28T22:10:26.004+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-06-28T22:10:26.004+0000] {subprocess.py:93} INFO - ✅ Données d"horaire de vol sauvegardées dans PostgreSQL.
+[2025-06-28T22:10:26.005+0000] {subprocess.py:93} INFO -   Traitement du vol : LH901 (LHR-FRA) pour le 2025-06-26
+[2025-06-28T22:10:26.005+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:10:26.005+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/LHR/FRA/2025-06-26?flightNumber=901&airlineID=LH
+[2025-06-28T22:10:26.005+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-06-28T22:10:26.005+0000] {subprocess.py:93} INFO - ✅ Données d"horaire de vol sauvegardées dans PostgreSQL.
+[2025-06-28T22:10:26.006+0000] {subprocess.py:93} INFO -   Traitement du vol : LH900 (FRA-LHR) pour le 2025-06-26
+[2025-06-28T22:10:26.006+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:10:26.006+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/LHR/2025-06-26?flightNumber=900&airlineID=LH
+[2025-06-28T22:10:26.006+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-06-28T22:10:26.006+0000] {subprocess.py:93} INFO - ✅ Données d"horaire de vol sauvegardées dans PostgreSQL.
+[2025-06-28T22:10:26.006+0000] {subprocess.py:93} INFO -   Traitement du vol : LH400 (FRA-JFK) pour le 2025-06-26
+[2025-06-28T22:10:26.007+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:10:26.007+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/JFK/2025-06-26?flightNumber=400&airlineID=LH
+[2025-06-28T22:10:26.007+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-06-28T22:10:26.007+0000] {subprocess.py:93} INFO - ✅ Données d"horaire de vol sauvegardées dans PostgreSQL.
+[2025-06-28T22:10:26.007+0000] {subprocess.py:93} INFO -   Traitement du vol : LH457 (LAX-FRA) pour le 2025-06-26
+[2025-06-28T22:10:26.008+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:10:26.008+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/LAX/FRA/2025-06-26?flightNumber=457&airlineID=LH
+[2025-06-28T22:10:26.008+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-06-28T22:10:26.008+0000] {subprocess.py:93} INFO - ✅ Données d"horaire de vol sauvegardées dans PostgreSQL.
+[2025-06-28T22:10:26.008+0000] {subprocess.py:93} INFO -   Traitement du vol : LH100 (FRA-MUC) pour le 2025-06-26
+[2025-06-28T22:10:26.009+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:10:26.009+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/MUC/2025-06-26?flightNumber=100&airlineID=LH
+[2025-06-28T22:10:26.009+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-06-28T22:10:26.011+0000] {subprocess.py:93} INFO - ✅ Données d"horaire de vol sauvegardées dans PostgreSQL.
+[2025-06-28T22:10:26.011+0000] {subprocess.py:93} INFO -   Traitement du vol : LH401 (JFK-FRA) pour le 2025-06-26
+[2025-06-28T22:10:26.012+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:10:26.012+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/JFK/FRA/2025-06-26?flightNumber=401&airlineID=LH
+[2025-06-28T22:10:26.012+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-06-28T22:10:26.012+0000] {subprocess.py:93} INFO - ✅ Données d"horaire de vol sauvegardées dans PostgreSQL.
+[2025-06-28T22:10:26.013+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2001 (DUS-MUC) pour le 2025-06-26
+[2025-06-28T22:10:26.013+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:10:26.013+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/DUS/MUC/2025-06-26?flightNumber=2001&airlineID=LH
+[2025-06-28T22:10:26.023+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-06-28T22:10:26.024+0000] {subprocess.py:93} INFO - ✅ Données d"horaire de vol sauvegardées dans PostgreSQL.
+[2025-06-28T22:10:26.024+0000] {subprocess.py:93} INFO -   Traitement du vol : LH101 (MUC-FRA) pour le 2025-06-26
+[2025-06-28T22:10:26.024+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:10:26.025+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/MUC/FRA/2025-06-26?flightNumber=101&airlineID=LH
+[2025-06-28T22:10:26.025+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-06-28T22:10:26.025+0000] {subprocess.py:93} INFO - ✅ Données d"horaire de vol sauvegardées dans PostgreSQL.
+[2025-06-28T22:10:26.025+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:10:26.025+0000] {subprocess.py:93} INFO - --- Début de la récupération des horaires pour les vols du 2025-06-25 ---
+[2025-06-28T22:10:26.026+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2000 (MUC-DUS) pour le 2025-06-25
+[2025-06-28T22:10:26.026+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:10:26.026+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/MUC/DUS/2025-06-25?flightNumber=2000&airlineID=LH
+[2025-06-28T22:10:26.026+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-06-28T22:11:04.128+0000] {subprocess.py:93} INFO - ✅ Données d"horaire de vol sauvegardées dans PostgreSQL.
+[2025-06-28T22:11:04.129+0000] {subprocess.py:93} INFO -   Traitement du vol : LH901 (LHR-FRA) pour le 2025-06-25
+[2025-06-28T22:11:04.129+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:11:04.129+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/LHR/FRA/2025-06-25?flightNumber=901&airlineID=LH
+[2025-06-28T22:11:04.129+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-06-28T22:11:04.130+0000] {subprocess.py:93} INFO - ✅ Données d"horaire de vol sauvegardées dans PostgreSQL.
+[2025-06-28T22:11:04.130+0000] {subprocess.py:93} INFO -   Traitement du vol : LH900 (FRA-LHR) pour le 2025-06-25
+[2025-06-28T22:11:04.130+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:11:04.130+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/LHR/2025-06-25?flightNumber=900&airlineID=LH
+[2025-06-28T22:11:04.131+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-06-28T22:11:04.131+0000] {subprocess.py:93} INFO - ✅ Données d"horaire de vol sauvegardées dans PostgreSQL.
+[2025-06-28T22:11:04.131+0000] {subprocess.py:93} INFO -   Traitement du vol : LH400 (FRA-JFK) pour le 2025-06-25
+[2025-06-28T22:11:04.131+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:11:04.131+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/JFK/2025-06-25?flightNumber=400&airlineID=LH
+[2025-06-28T22:11:04.131+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-06-28T22:11:04.132+0000] {subprocess.py:93} INFO - ✅ Données d"horaire de vol sauvegardées dans PostgreSQL.
+[2025-06-28T22:11:04.132+0000] {subprocess.py:93} INFO -   Traitement du vol : LH457 (LAX-FRA) pour le 2025-06-25
+[2025-06-28T22:11:04.132+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:11:04.132+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/LAX/FRA/2025-06-25?flightNumber=457&airlineID=LH
+[2025-06-28T22:11:04.133+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-06-28T22:11:04.133+0000] {subprocess.py:93} INFO - ✅ Données d"horaire de vol sauvegardées dans PostgreSQL.
+[2025-06-28T22:11:04.133+0000] {subprocess.py:93} INFO -   Traitement du vol : LH100 (FRA-MUC) pour le 2025-06-25
+[2025-06-28T22:11:04.133+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:11:04.134+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/MUC/2025-06-25?flightNumber=100&airlineID=LH
+[2025-06-28T22:11:04.134+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-06-28T22:11:04.134+0000] {subprocess.py:93} INFO - ✅ Données d"horaire de vol sauvegardées dans PostgreSQL.
+[2025-06-28T22:11:04.134+0000] {subprocess.py:93} INFO -   Traitement du vol : LH401 (JFK-FRA) pour le 2025-06-25
+[2025-06-28T22:11:04.134+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:11:04.134+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/JFK/FRA/2025-06-25?flightNumber=401&airlineID=LH
+[2025-06-28T22:11:04.135+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-06-28T22:11:04.135+0000] {subprocess.py:93} INFO - ✅ Données d"horaire de vol sauvegardées dans PostgreSQL.
+[2025-06-28T22:11:04.135+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2001 (DUS-MUC) pour le 2025-06-25
+[2025-06-28T22:11:04.135+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:11:04.135+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/DUS/MUC/2025-06-25?flightNumber=2001&airlineID=LH
+[2025-06-28T22:11:04.136+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-06-28T22:11:04.136+0000] {subprocess.py:93} INFO - ✅ Données d"horaire de vol sauvegardées dans PostgreSQL.
+[2025-06-28T22:11:04.136+0000] {subprocess.py:93} INFO -   Traitement du vol : LH101 (MUC-FRA) pour le 2025-06-25
+[2025-06-28T22:11:04.137+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:11:04.137+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/MUC/FRA/2025-06-25?flightNumber=101&airlineID=LH
+[2025-06-28T22:11:04.138+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 200
+[2025-06-28T22:11:04.138+0000] {subprocess.py:93} INFO - ✅ Données d"horaire de vol sauvegardées dans PostgreSQL.
+[2025-06-28T22:11:04.138+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:11:04.139+0000] {subprocess.py:93} INFO - --- Début de la récupération des horaires pour les vols du 2025-06-24 ---
+[2025-06-28T22:11:04.139+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2000 (MUC-DUS) pour le 2025-06-24
+[2025-06-28T22:11:04.139+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:11:04.139+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/MUC/DUS/2025-06-24?flightNumber=2000&airlineID=LH
+[2025-06-28T22:11:04.140+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 404
+[2025-06-28T22:11:04.140+0000] {subprocess.py:93} INFO - ℹ️ Aucun horaire trouvé pour le vol LH2000 de MUC à DUS le 2025-06-24 (Code 404).
+[2025-06-28T22:11:04.141+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération de l"horaire pour le vol LH2000 le 2025-06-24.
+[2025-06-28T22:11:04.141+0000] {subprocess.py:93} INFO -   Traitement du vol : LH901 (LHR-FRA) pour le 2025-06-24
+[2025-06-28T22:11:04.141+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:11:04.141+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/LHR/FRA/2025-06-24?flightNumber=901&airlineID=LH
+[2025-06-28T22:11:04.142+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 404
+[2025-06-28T22:11:04.142+0000] {subprocess.py:93} INFO - ℹ️ Aucun horaire trouvé pour le vol LH901 de LHR à FRA le 2025-06-24 (Code 404).
+[2025-06-28T22:11:04.142+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération de l"horaire pour le vol LH901 le 2025-06-24.
+[2025-06-28T22:11:04.142+0000] {subprocess.py:93} INFO -   Traitement du vol : LH900 (FRA-LHR) pour le 2025-06-24
+[2025-06-28T22:11:04.142+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:11:04.143+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/LHR/2025-06-24?flightNumber=900&airlineID=LH
+[2025-06-28T22:11:04.143+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 404
+[2025-06-28T22:11:04.143+0000] {subprocess.py:93} INFO - ℹ️ Aucun horaire trouvé pour le vol LH900 de FRA à LHR le 2025-06-24 (Code 404).
+[2025-06-28T22:11:04.143+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération de l"horaire pour le vol LH900 le 2025-06-24.
+[2025-06-28T22:11:04.143+0000] {subprocess.py:93} INFO -   Traitement du vol : LH400 (FRA-JFK) pour le 2025-06-24
+[2025-06-28T22:11:04.144+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:11:04.144+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/JFK/2025-06-24?flightNumber=400&airlineID=LH
+[2025-06-28T22:11:04.144+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 404
+[2025-06-28T22:11:04.144+0000] {subprocess.py:93} INFO - ℹ️ Aucun horaire trouvé pour le vol LH400 de FRA à JFK le 2025-06-24 (Code 404).
+[2025-06-28T22:11:04.144+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération de l"horaire pour le vol LH400 le 2025-06-24.
+[2025-06-28T22:11:04.145+0000] {subprocess.py:93} INFO -   Traitement du vol : LH457 (LAX-FRA) pour le 2025-06-24
+[2025-06-28T22:11:04.145+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:11:04.145+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/LAX/FRA/2025-06-24?flightNumber=457&airlineID=LH
+[2025-06-28T22:11:04.146+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 404
+[2025-06-28T22:11:04.146+0000] {subprocess.py:93} INFO - ℹ️ Aucun horaire trouvé pour le vol LH457 de LAX à FRA le 2025-06-24 (Code 404).
+[2025-06-28T22:11:04.146+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération de l"horaire pour le vol LH457 le 2025-06-24.
+[2025-06-28T22:11:04.146+0000] {subprocess.py:93} INFO -   Traitement du vol : LH100 (FRA-MUC) pour le 2025-06-24
+[2025-06-28T22:11:04.147+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:11:04.147+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/MUC/2025-06-24?flightNumber=100&airlineID=LH
+[2025-06-28T22:11:04.147+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 404
+[2025-06-28T22:11:04.147+0000] {subprocess.py:93} INFO - ℹ️ Aucun horaire trouvé pour le vol LH100 de FRA à MUC le 2025-06-24 (Code 404).
+[2025-06-28T22:11:04.148+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération de l"horaire pour le vol LH100 le 2025-06-24.
+[2025-06-28T22:11:04.148+0000] {subprocess.py:93} INFO -   Traitement du vol : LH401 (JFK-FRA) pour le 2025-06-24
+[2025-06-28T22:11:04.148+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:11:04.148+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/JFK/FRA/2025-06-24?flightNumber=401&airlineID=LH
+[2025-06-28T22:11:04.149+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 404
+[2025-06-28T22:11:04.149+0000] {subprocess.py:93} INFO - ℹ️ Aucun horaire trouvé pour le vol LH401 de JFK à FRA le 2025-06-24 (Code 404).
+[2025-06-28T22:11:04.149+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération de l"horaire pour le vol LH401 le 2025-06-24.
+[2025-06-28T22:11:04.149+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2001 (DUS-MUC) pour le 2025-06-24
+[2025-06-28T22:11:04.149+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:11:04.150+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/DUS/MUC/2025-06-24?flightNumber=2001&airlineID=LH
+[2025-06-28T22:11:04.150+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 404
+[2025-06-28T22:11:04.150+0000] {subprocess.py:93} INFO - ℹ️ Aucun horaire trouvé pour le vol LH2001 de DUS à MUC le 2025-06-24 (Code 404).
+[2025-06-28T22:11:04.150+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération de l"horaire pour le vol LH2001 le 2025-06-24.
+[2025-06-28T22:11:04.150+0000] {subprocess.py:93} INFO -   Traitement du vol : LH101 (MUC-FRA) pour le 2025-06-24
+[2025-06-28T22:11:04.151+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:11:04.151+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/MUC/FRA/2025-06-24?flightNumber=101&airlineID=LH
+[2025-06-28T22:11:04.154+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 404
+[2025-06-28T22:11:04.155+0000] {subprocess.py:93} INFO - ℹ️ Aucun horaire trouvé pour le vol LH101 de MUC à FRA le 2025-06-24 (Code 404).
+[2025-06-28T22:11:04.155+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération de l"horaire pour le vol LH101 le 2025-06-24.
+[2025-06-28T22:11:04.155+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:11:04.155+0000] {subprocess.py:93} INFO - --- Début de la récupération des horaires pour les vols du 2025-06-23 ---
+[2025-06-28T22:11:04.155+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2000 (MUC-DUS) pour le 2025-06-23
+[2025-06-28T22:11:04.155+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:11:04.156+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/MUC/DUS/2025-06-23?flightNumber=2000&airlineID=LH
+[2025-06-28T22:11:04.156+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 404
+[2025-06-28T22:11:04.156+0000] {subprocess.py:93} INFO - ℹ️ Aucun horaire trouvé pour le vol LH2000 de MUC à DUS le 2025-06-23 (Code 404).
+[2025-06-28T22:11:04.156+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération de l"horaire pour le vol LH2000 le 2025-06-23.
+[2025-06-28T22:11:04.156+0000] {subprocess.py:93} INFO -   Traitement du vol : LH901 (LHR-FRA) pour le 2025-06-23
+[2025-06-28T22:11:04.157+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:11:04.157+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/LHR/FRA/2025-06-23?flightNumber=901&airlineID=LH
+[2025-06-28T22:11:04.157+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 404
+[2025-06-28T22:11:04.157+0000] {subprocess.py:93} INFO - ℹ️ Aucun horaire trouvé pour le vol LH901 de LHR à FRA le 2025-06-23 (Code 404).
+[2025-06-28T22:11:04.157+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération de l"horaire pour le vol LH901 le 2025-06-23.
+[2025-06-28T22:11:04.158+0000] {subprocess.py:93} INFO -   Traitement du vol : LH900 (FRA-LHR) pour le 2025-06-23
+[2025-06-28T22:11:04.158+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:11:04.158+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/LHR/2025-06-23?flightNumber=900&airlineID=LH
+[2025-06-28T22:11:04.158+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 404
+[2025-06-28T22:11:04.158+0000] {subprocess.py:93} INFO - ℹ️ Aucun horaire trouvé pour le vol LH900 de FRA à LHR le 2025-06-23 (Code 404).
+[2025-06-28T22:11:04.158+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération de l"horaire pour le vol LH900 le 2025-06-23.
+[2025-06-28T22:11:04.159+0000] {subprocess.py:93} INFO -   Traitement du vol : LH400 (FRA-JFK) pour le 2025-06-23
+[2025-06-28T22:11:04.159+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:11:04.159+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/JFK/2025-06-23?flightNumber=400&airlineID=LH
+[2025-06-28T22:11:04.159+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 404
+[2025-06-28T22:11:04.159+0000] {subprocess.py:93} INFO - ℹ️ Aucun horaire trouvé pour le vol LH400 de FRA à JFK le 2025-06-23 (Code 404).
+[2025-06-28T22:11:04.159+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération de l"horaire pour le vol LH400 le 2025-06-23.
+[2025-06-28T22:11:04.160+0000] {subprocess.py:93} INFO -   Traitement du vol : LH457 (LAX-FRA) pour le 2025-06-23
+[2025-06-28T22:11:04.160+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:11:04.160+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/LAX/FRA/2025-06-23?flightNumber=457&airlineID=LH
+[2025-06-28T22:11:04.160+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 404
+[2025-06-28T22:11:29.771+0000] {subprocess.py:93} INFO - ℹ️ Aucun horaire trouvé pour le vol LH457 de LAX à FRA le 2025-06-23 (Code 404).
+[2025-06-28T22:11:29.771+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération de l"horaire pour le vol LH457 le 2025-06-23.
+[2025-06-28T22:11:29.771+0000] {subprocess.py:93} INFO -   Traitement du vol : LH100 (FRA-MUC) pour le 2025-06-23
+[2025-06-28T22:11:29.771+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:11:29.772+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/MUC/2025-06-23?flightNumber=100&airlineID=LH
+[2025-06-28T22:11:29.772+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 404
+[2025-06-28T22:11:29.772+0000] {subprocess.py:93} INFO - ℹ️ Aucun horaire trouvé pour le vol LH100 de FRA à MUC le 2025-06-23 (Code 404).
+[2025-06-28T22:11:29.773+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération de l"horaire pour le vol LH100 le 2025-06-23.
+[2025-06-28T22:11:29.773+0000] {subprocess.py:93} INFO -   Traitement du vol : LH401 (JFK-FRA) pour le 2025-06-23
+[2025-06-28T22:11:29.773+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:11:29.773+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/JFK/FRA/2025-06-23?flightNumber=401&airlineID=LH
+[2025-06-28T22:11:29.774+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 404
+[2025-06-28T22:11:29.774+0000] {subprocess.py:93} INFO - ℹ️ Aucun horaire trouvé pour le vol LH401 de JFK à FRA le 2025-06-23 (Code 404).
+[2025-06-28T22:11:29.774+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération de l"horaire pour le vol LH401 le 2025-06-23.
+[2025-06-28T22:11:29.774+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2001 (DUS-MUC) pour le 2025-06-23
+[2025-06-28T22:11:29.775+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:11:29.775+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/DUS/MUC/2025-06-23?flightNumber=2001&airlineID=LH
+[2025-06-28T22:11:29.775+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 404
+[2025-06-28T22:11:29.775+0000] {subprocess.py:93} INFO - ℹ️ Aucun horaire trouvé pour le vol LH2001 de DUS à MUC le 2025-06-23 (Code 404).
+[2025-06-28T22:11:29.775+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération de l"horaire pour le vol LH2001 le 2025-06-23.
+[2025-06-28T22:11:29.775+0000] {subprocess.py:93} INFO -   Traitement du vol : LH101 (MUC-FRA) pour le 2025-06-23
+[2025-06-28T22:11:29.776+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:11:29.776+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/MUC/FRA/2025-06-23?flightNumber=101&airlineID=LH
+[2025-06-28T22:11:29.776+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 404
+[2025-06-28T22:11:29.776+0000] {subprocess.py:93} INFO - ℹ️ Aucun horaire trouvé pour le vol LH101 de MUC à FRA le 2025-06-23 (Code 404).
+[2025-06-28T22:11:29.776+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération de l"horaire pour le vol LH101 le 2025-06-23.
+[2025-06-28T22:11:29.777+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:11:29.777+0000] {subprocess.py:93} INFO - --- Début de la récupération des horaires pour les vols du 2025-06-22 ---
+[2025-06-28T22:11:29.777+0000] {subprocess.py:93} INFO -   Traitement du vol : LH901 (LHR-FRA) pour le 2025-06-22
+[2025-06-28T22:11:29.777+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:11:29.777+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/LHR/FRA/2025-06-22?flightNumber=901&airlineID=LH
+[2025-06-28T22:11:29.778+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 404
+[2025-06-28T22:11:29.778+0000] {subprocess.py:93} INFO - ℹ️ Aucun horaire trouvé pour le vol LH901 de LHR à FRA le 2025-06-22 (Code 404).
+[2025-06-28T22:11:29.778+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération de l"horaire pour le vol LH901 le 2025-06-22.
+[2025-06-28T22:11:29.778+0000] {subprocess.py:93} INFO -   Traitement du vol : LH900 (FRA-LHR) pour le 2025-06-22
+[2025-06-28T22:11:29.778+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:11:29.778+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/LHR/2025-06-22?flightNumber=900&airlineID=LH
+[2025-06-28T22:11:29.779+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 404
+[2025-06-28T22:11:29.779+0000] {subprocess.py:93} INFO - ℹ️ Aucun horaire trouvé pour le vol LH900 de FRA à LHR le 2025-06-22 (Code 404).
+[2025-06-28T22:11:29.779+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération de l"horaire pour le vol LH900 le 2025-06-22.
+[2025-06-28T22:11:29.779+0000] {subprocess.py:93} INFO -   Traitement du vol : LH400 (FRA-JFK) pour le 2025-06-22
+[2025-06-28T22:11:29.780+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:11:29.780+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/JFK/2025-06-22?flightNumber=400&airlineID=LH
+[2025-06-28T22:11:29.780+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 404
+[2025-06-28T22:11:29.780+0000] {subprocess.py:93} INFO - ℹ️ Aucun horaire trouvé pour le vol LH400 de FRA à JFK le 2025-06-22 (Code 404).
+[2025-06-28T22:11:29.780+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération de l"horaire pour le vol LH400 le 2025-06-22.
+[2025-06-28T22:11:29.781+0000] {subprocess.py:93} INFO -   Traitement du vol : LH457 (LAX-FRA) pour le 2025-06-22
+[2025-06-28T22:11:29.781+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:11:29.781+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/LAX/FRA/2025-06-22?flightNumber=457&airlineID=LH
+[2025-06-28T22:11:29.781+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 404
+[2025-06-28T22:11:29.781+0000] {subprocess.py:93} INFO - ℹ️ Aucun horaire trouvé pour le vol LH457 de LAX à FRA le 2025-06-22 (Code 404).
+[2025-06-28T22:11:29.782+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération de l"horaire pour le vol LH457 le 2025-06-22.
+[2025-06-28T22:11:29.782+0000] {subprocess.py:93} INFO -   Traitement du vol : LH100 (FRA-MUC) pour le 2025-06-22
+[2025-06-28T22:11:29.782+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:11:29.782+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/FRA/MUC/2025-06-22?flightNumber=100&airlineID=LH
+[2025-06-28T22:11:29.782+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 404
+[2025-06-28T22:11:29.783+0000] {subprocess.py:93} INFO - ℹ️ Aucun horaire trouvé pour le vol LH100 de FRA à MUC le 2025-06-22 (Code 404).
+[2025-06-28T22:11:29.783+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération de l"horaire pour le vol LH100 le 2025-06-22.
+[2025-06-28T22:11:29.783+0000] {subprocess.py:93} INFO -   Traitement du vol : LH401 (JFK-FRA) pour le 2025-06-22
+[2025-06-28T22:11:29.783+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:11:29.783+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/JFK/FRA/2025-06-22?flightNumber=401&airlineID=LH
+[2025-06-28T22:11:29.783+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 404
+[2025-06-28T22:11:29.784+0000] {subprocess.py:93} INFO - ℹ️ Aucun horaire trouvé pour le vol LH401 de JFK à FRA le 2025-06-22 (Code 404).
+[2025-06-28T22:11:29.784+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération de l"horaire pour le vol LH401 le 2025-06-22.
+[2025-06-28T22:11:29.784+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2001 (DUS-MUC) pour le 2025-06-22
+[2025-06-28T22:11:29.784+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:11:29.784+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/DUS/MUC/2025-06-22?flightNumber=2001&airlineID=LH
+[2025-06-28T22:11:29.785+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 404
+[2025-06-28T22:11:29.785+0000] {subprocess.py:93} INFO - ℹ️ Aucun horaire trouvé pour le vol LH2001 de DUS à MUC le 2025-06-22 (Code 404).
+[2025-06-28T22:11:29.785+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération de l"horaire pour le vol LH2001 le 2025-06-22.
+[2025-06-28T22:11:29.785+0000] {subprocess.py:93} INFO -   Traitement du vol : LH101 (MUC-FRA) pour le 2025-06-22
+[2025-06-28T22:11:29.785+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:11:29.786+0000] {subprocess.py:93} INFO - Requête URL pour l"horaire : https://api.lufthansa.com/v1/operations/schedules/MUC/FRA/2025-06-22?flightNumber=101&airlineID=LH
+[2025-06-28T22:11:29.786+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse Schedule : 404
+[2025-06-28T22:11:29.786+0000] {subprocess.py:93} INFO - ℹ️ Aucun horaire trouvé pour le vol LH101 de MUC à FRA le 2025-06-22 (Code 404).
+[2025-06-28T22:11:29.786+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération de l"horaire pour le vol LH101 le 2025-06-22.
+[2025-06-28T22:11:29.786+0000] {subprocess.py:93} INFO - 
+[2025-06-28T22:11:29.786+0000] {subprocess.py:93} INFO - --- Fin de la collecte des horaires pour les 7 derniers jours. ---
+[2025-06-28T22:11:29.817+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2025-06-28T22:11:29.864+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=flight_data_collection, task_id=collect_flight_schedules, execution_date=20250628T220754, start_date=20250628T220912, end_date=20250628T221129
+[2025-06-28T22:11:29.922+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2025-06-28T22:11:29.962+0000] {taskinstance.py:3280} INFO - 1 downstream tasks scheduled from follow-on schedule check

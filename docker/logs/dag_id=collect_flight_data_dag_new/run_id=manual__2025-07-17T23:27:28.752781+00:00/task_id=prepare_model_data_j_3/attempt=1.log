@@ -1,0 +1,32 @@
+[2025-07-17T23:32:19.271+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: collect_flight_data_dag_new.prepare_model_data_j_3 manual__2025-07-17T23:27:28.752781+00:00 [queued]>
+[2025-07-17T23:32:19.283+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: collect_flight_data_dag_new.prepare_model_data_j_3 manual__2025-07-17T23:27:28.752781+00:00 [queued]>
+[2025-07-17T23:32:19.284+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 2
+[2025-07-17T23:32:19.302+0000] {taskinstance.py:2191} INFO - Executing <Task(BashOperator): prepare_model_data_j_3> on 2025-07-17 23:27:28.752781+00:00
+[2025-07-17T23:32:19.309+0000] {standard_task_runner.py:60} INFO - Started process 499 to run task
+[2025-07-17T23:32:19.313+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'collect_flight_data_dag_new', 'prepare_model_data_j_3', 'manual__2025-07-17T23:27:28.752781+00:00', '--job-id', '660', '--raw', '--subdir', 'DAGS_FOLDER/collect_flight_data_dag_new.py', '--cfg-path', '/tmp/tmpmzymcp9z']
+[2025-07-17T23:32:19.316+0000] {standard_task_runner.py:88} INFO - Job 660: Subtask prepare_model_data_j_3
+[2025-07-17T23:32:19.383+0000] {task_command.py:423} INFO - Running <TaskInstance: collect_flight_data_dag_new.prepare_model_data_j_3 manual__2025-07-17T23:27:28.752781+00:00 [running]> on host 91782a6405ae
+[2025-07-17T23:32:19.502+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='collect_flight_data_dag_new' AIRFLOW_CTX_TASK_ID='prepare_model_data_j_3' AIRFLOW_CTX_EXECUTION_DATE='2025-07-17T23:27:28.752781+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-07-17T23:27:28.752781+00:00'
+[2025-07-17T23:32:19.506+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-07-17T23:32:19.507+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'python /opt/airflow/scripts/prepare_model_data_j_3.py']
+[2025-07-17T23:32:19.529+0000] {subprocess.py:86} INFO - Output:
+[2025-07-17T23:32:21.801+0000] {subprocess.py:93} INFO - /opt/airflow/scripts/prepare_model_data_j_3.py:118: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+[2025-07-17T23:32:21.802+0000] {subprocess.py:93} INFO -   flights_df = pd.read_sql_query(f"""
+[2025-07-17T23:32:21.815+0000] {subprocess.py:93} INFO - /opt/airflow/scripts/prepare_model_data_j_3.py:162: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+[2025-07-17T23:32:21.816+0000] {subprocess.py:93} INFO -   weather_df_raw = pd.read_sql_query(f"""
+[2025-07-17T23:32:21.839+0000] {subprocess.py:93} INFO - ✅ Connexion à la base de données PostgreSQL établie.
+[2025-07-17T23:32:21.839+0000] {subprocess.py:93} INFO - ✅ Table PostgreSQL `model_training_data_j_3` vérifiée/créée.
+[2025-07-17T23:32:21.839+0000] {subprocess.py:93} INFO - ℹ️ Variable d'environnement AIRFLOW_EXECUTION_DATE non trouvée. Utilisation de la date d'aujourd'hui UTC.
+[2025-07-17T23:32:21.840+0000] {subprocess.py:93} INFO - Date du DAG (exécution) : 2025-07-17
+[2025-07-17T23:32:21.840+0000] {subprocess.py:93} INFO - Date des données à charger (vols et météo - J-3 du DAG) : 2025-07-14
+[2025-07-17T23:32:21.840+0000] {subprocess.py:93} INFO - ✅ Connexion à la base de données PostgreSQL établie.
+[2025-07-17T23:32:21.840+0000] {subprocess.py:93} INFO - Chargement des données de vol pour la date : 2025-07-14
+[2025-07-17T23:32:21.841+0000] {subprocess.py:93} INFO - Chargement des données météo pour la date : 2025-07-14
+[2025-07-17T23:32:21.841+0000] {subprocess.py:93} INFO - Début de la jointure des données de vol et météo avec pd.merge_asof (Nearest Neighbor)...
+[2025-07-17T23:32:21.841+0000] {subprocess.py:93} INFO - ❌ Erreur lors du processus de préparation des données du modèle : left keys must be sorted
+[2025-07-17T23:32:21.842+0000] {subprocess.py:93} INFO - 
+[2025-07-17T23:32:21.842+0000] {subprocess.py:93} INFO - ✅ Processus de préparation des données du modèle terminé.
+[2025-07-17T23:32:22.006+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2025-07-17T23:32:22.041+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=collect_flight_data_dag_new, task_id=prepare_model_data_j_3, execution_date=20250717T232728, start_date=20250717T233219, end_date=20250717T233222
+[2025-07-17T23:32:22.096+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2025-07-17T23:32:22.119+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check

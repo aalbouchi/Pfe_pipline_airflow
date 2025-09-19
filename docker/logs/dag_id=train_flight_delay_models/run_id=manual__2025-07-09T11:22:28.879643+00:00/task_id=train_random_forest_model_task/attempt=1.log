@@ -1,0 +1,65 @@
+[2025-07-09T11:22:29.847+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: train_flight_delay_models.train_random_forest_model_task manual__2025-07-09T11:22:28.879643+00:00 [queued]>
+[2025-07-09T11:22:29.871+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: train_flight_delay_models.train_random_forest_model_task manual__2025-07-09T11:22:28.879643+00:00 [queued]>
+[2025-07-09T11:22:29.872+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 1
+[2025-07-09T11:22:29.903+0000] {taskinstance.py:2191} INFO - Executing <Task(BashOperator): train_random_forest_model_task> on 2025-07-09 11:22:28.879643+00:00
+[2025-07-09T11:22:29.913+0000] {standard_task_runner.py:60} INFO - Started process 258 to run task
+[2025-07-09T11:22:29.922+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'train_flight_delay_models', 'train_random_forest_model_task', 'manual__2025-07-09T11:22:28.879643+00:00', '--job-id', '494', '--raw', '--subdir', 'DAGS_FOLDER/train_flight_delay_models_dag.py', '--cfg-path', '/tmp/tmp7_222ibq']
+[2025-07-09T11:22:29.927+0000] {standard_task_runner.py:88} INFO - Job 494: Subtask train_random_forest_model_task
+[2025-07-09T11:22:30.043+0000] {task_command.py:423} INFO - Running <TaskInstance: train_flight_delay_models.train_random_forest_model_task manual__2025-07-09T11:22:28.879643+00:00 [running]> on host 7f72ce087ea9
+[2025-07-09T11:22:30.246+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='train_flight_delay_models' AIRFLOW_CTX_TASK_ID='train_random_forest_model_task' AIRFLOW_CTX_EXECUTION_DATE='2025-07-09T11:22:28.879643+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-07-09T11:22:28.879643+00:00'
+[2025-07-09T11:22:30.247+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-07-09T11:22:30.248+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'python /opt/airflow/scripts/train_random_forest_model.py']
+[2025-07-09T11:22:30.283+0000] {subprocess.py:86} INFO - Output:
+[2025-07-09T11:22:34.543+0000] {subprocess.py:93} INFO - /opt/airflow/scripts/train_random_forest_model.py:97: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+[2025-07-09T11:22:34.544+0000] {subprocess.py:93} INFO -   df = pd.read_sql(query, conn)
+[2025-07-09T11:22:34.834+0000] {subprocess.py:93} INFO - 🚀 Début de l'entraînement du modèle RandomForest de prédiction des retards de vol.
+[2025-07-09T11:22:34.835+0000] {subprocess.py:93} INFO - ✅ Connexion à la base de données PostgreSQL établie avec succès.
+[2025-07-09T11:22:34.835+0000] {subprocess.py:93} INFO - ✅ 79 lignes de données récupérées de la base de données.
+[2025-07-09T11:22:34.835+0000] {subprocess.py:93} INFO - Taille de l'ensemble d'entraînement : 63 échantillons
+[2025-07-09T11:22:34.836+0000] {subprocess.py:93} INFO - Taille de l'ensemble de test : 16 échantillons
+[2025-07-09T11:22:34.836+0000] {subprocess.py:93} INFO - Proportion de retards dans y_train : 0.40
+[2025-07-09T11:22:34.839+0000] {subprocess.py:93} INFO - Proportion de retards dans y_test : 0.38
+[2025-07-09T11:22:34.839+0000] {subprocess.py:93} INFO - Entraînement du modèle RandomForestClassifier...
+[2025-07-09T11:22:34.839+0000] {subprocess.py:93} INFO - ✅ Modèle RandomForestClassifier entraîné.
+[2025-07-09T11:22:34.840+0000] {subprocess.py:93} INFO - Évaluation du modèle...
+[2025-07-09T11:22:34.840+0000] {subprocess.py:93} INFO - 
+[2025-07-09T11:22:34.840+0000] {subprocess.py:93} INFO - --- Rapport de Classification ---
+[2025-07-09T11:22:34.842+0000] {subprocess.py:93} INFO -               precision    recall  f1-score   support
+[2025-07-09T11:22:34.842+0000] {subprocess.py:93} INFO - 
+[2025-07-09T11:22:34.842+0000] {subprocess.py:93} INFO -            0       1.00      1.00      1.00        10
+[2025-07-09T11:22:34.842+0000] {subprocess.py:93} INFO -            1       1.00      1.00      1.00         6
+[2025-07-09T11:22:34.842+0000] {subprocess.py:93} INFO - 
+[2025-07-09T11:22:34.843+0000] {subprocess.py:93} INFO -     accuracy                           1.00        16
+[2025-07-09T11:22:34.845+0000] {subprocess.py:93} INFO -    macro avg       1.00      1.00      1.00        16
+[2025-07-09T11:22:34.845+0000] {subprocess.py:93} INFO - weighted avg       1.00      1.00      1.00        16
+[2025-07-09T11:22:34.845+0000] {subprocess.py:93} INFO - 
+[2025-07-09T11:22:34.845+0000] {subprocess.py:93} INFO - Score AUC-ROC : 1.0000
+[2025-07-09T11:22:34.846+0000] {subprocess.py:93} INFO - 
+[2025-07-09T11:22:34.846+0000] {subprocess.py:93} INFO - --- Matrice de Confusion ---
+[2025-07-09T11:22:34.846+0000] {subprocess.py:93} INFO - [[10  0]
+[2025-07-09T11:22:34.846+0000] {subprocess.py:93} INFO -  [ 0  6]]
+[2025-07-09T11:22:34.846+0000] {subprocess.py:93} INFO - Matrice de confusion : [[Vrais Négatifs, Faux Positifs], [Faux Négatifs, Vrais Positifs]]
+[2025-07-09T11:22:34.847+0000] {subprocess.py:93} INFO - ❌ Erreur lors de la sauvegarde du modèle : [Errno 13] Permission denied: '/opt/airflow/models/flight_delay_random_forest_model.pkl'
+[2025-07-09T11:22:34.848+0000] {subprocess.py:93} INFO - Traceback (most recent call last):
+[2025-07-09T11:22:34.848+0000] {subprocess.py:93} INFO -   File "/opt/airflow/scripts/train_random_forest_model.py", line 228, in <module>
+[2025-07-09T11:22:34.848+0000] {subprocess.py:93} INFO -     train_and_save_random_forest_model() # Appel de la fonction principale
+[2025-07-09T11:22:34.848+0000] {subprocess.py:93} INFO -     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2025-07-09T11:22:34.848+0000] {subprocess.py:93} INFO -   File "/opt/airflow/scripts/train_random_forest_model.py", line 221, in train_and_save_random_forest_model
+[2025-07-09T11:22:34.848+0000] {subprocess.py:93} INFO -     joblib.dump(model, MODEL_PATH)
+[2025-07-09T11:22:34.849+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.11/site-packages/joblib/numpy_pickle.py", line 599, in dump
+[2025-07-09T11:22:34.849+0000] {subprocess.py:93} INFO -     with open(filename, "wb") as f:
+[2025-07-09T11:22:34.849+0000] {subprocess.py:93} INFO -          ^^^^^^^^^^^^^^^^^^^^
+[2025-07-09T11:22:34.849+0000] {subprocess.py:93} INFO - PermissionError: [Errno 13] Permission denied: '/opt/airflow/models/flight_delay_random_forest_model.pkl'
+[2025-07-09T11:22:35.198+0000] {subprocess.py:97} INFO - Command exited with return code 1
+[2025-07-09T11:22:35.261+0000] {taskinstance.py:2698} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 433, in _execute_task
+    result = execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/bash.py", line 212, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2025-07-09T11:22:35.267+0000] {taskinstance.py:1138} INFO - Marking task as FAILED. dag_id=train_flight_delay_models, task_id=train_random_forest_model_task, execution_date=20250709T112228, start_date=20250709T112229, end_date=20250709T112235
+[2025-07-09T11:22:35.292+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 494 for task train_random_forest_model_task (Bash command failed. The command returned a non-zero exit code 1.; 258)
+[2025-07-09T11:22:35.371+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 1
+[2025-07-09T11:22:35.394+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check

@@ -1,0 +1,31 @@
+[2025-06-29T22:27:02.162+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: collect_flight_data_dag_new.prepare_model_data manual__2025-06-29T22:26:27.841020+00:00 [queued]>
+[2025-06-29T22:27:02.175+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: collect_flight_data_dag_new.prepare_model_data manual__2025-06-29T22:26:27.841020+00:00 [queued]>
+[2025-06-29T22:27:02.175+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 2
+[2025-06-29T22:27:02.195+0000] {taskinstance.py:2191} INFO - Executing <Task(BashOperator): prepare_model_data> on 2025-06-29 22:26:27.841020+00:00
+[2025-06-29T22:27:02.203+0000] {standard_task_runner.py:60} INFO - Started process 234 to run task
+[2025-06-29T22:27:02.208+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'collect_flight_data_dag_new', 'prepare_model_data', 'manual__2025-06-29T22:26:27.841020+00:00', '--job-id', '206', '--raw', '--subdir', 'DAGS_FOLDER/collect_flight_data_dag_new.py', '--cfg-path', '/tmp/tmplbf5r_bm']
+[2025-06-29T22:27:02.212+0000] {standard_task_runner.py:88} INFO - Job 206: Subtask prepare_model_data
+[2025-06-29T22:27:02.301+0000] {task_command.py:423} INFO - Running <TaskInstance: collect_flight_data_dag_new.prepare_model_data manual__2025-06-29T22:26:27.841020+00:00 [running]> on host 445bfa7ee686
+[2025-06-29T22:27:02.450+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='collect_flight_data_dag_new' AIRFLOW_CTX_TASK_ID='prepare_model_data' AIRFLOW_CTX_EXECUTION_DATE='2025-06-29T22:26:27.841020+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-06-29T22:26:27.841020+00:00'
+[2025-06-29T22:27:02.451+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-06-29T22:27:02.452+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'python /opt/airflow/scripts/prepare_model_data.py']
+[2025-06-29T22:27:02.476+0000] {subprocess.py:86} INFO - Output:
+[2025-06-29T22:27:04.856+0000] {subprocess.py:93} INFO - /opt/airflow/scripts/prepare_model_data.py:115: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+[2025-06-29T22:27:04.856+0000] {subprocess.py:93} INFO -   flights_df = pd.read_sql_query(f"""
+[2025-06-29T22:27:04.866+0000] {subprocess.py:93} INFO - /opt/airflow/scripts/prepare_model_data.py:154: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+[2025-06-29T22:27:04.867+0000] {subprocess.py:93} INFO -   weather_df_raw = pd.read_sql_query("SELECT * FROM weather_data;", conn)
+[2025-06-29T22:27:04.897+0000] {subprocess.py:93} INFO - ✅ Connexion à la base de données PostgreSQL établie.
+[2025-06-29T22:27:04.897+0000] {subprocess.py:93} INFO - ✅ Table PostgreSQL `model_training_data` vérifiée/créée.
+[2025-06-29T22:27:04.898+0000] {subprocess.py:93} INFO - ℹ️ Variable d'environnement AIRFLOW_EXECUTION_DATE non trouvée. Utilisation de la date d'hier UTC pour la cible.
+[2025-06-29T22:27:04.898+0000] {subprocess.py:93} INFO - ✅ Connexion à la base de données PostgreSQL établie.
+[2025-06-29T22:27:04.898+0000] {subprocess.py:93} INFO - Chargement des données de vol pour la date : 2025-06-28
+[2025-06-29T22:27:04.899+0000] {subprocess.py:93} INFO - Chargement de toutes les données météo...
+[2025-06-29T22:27:04.899+0000] {subprocess.py:93} INFO - Début de la jointure des données de vol et météo...
+[2025-06-29T22:27:04.899+0000] {subprocess.py:93} INFO - Jointure terminée. Calcul de la variable cible 'is_delayed'...
+[2025-06-29T22:27:04.899+0000] {subprocess.py:93} INFO - Préparation terminée. 3 lignes prêtes pour l'insertion dans la table du modèle.
+[2025-06-29T22:27:04.900+0000] {subprocess.py:93} INFO - ❌ Échec de l'insertion dans `model_training_data` : integer out of range
+[2025-06-29T22:27:04.900+0000] {subprocess.py:93} INFO - 
+[2025-06-29T22:27:05.062+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2025-06-29T22:27:05.101+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=collect_flight_data_dag_new, task_id=prepare_model_data, execution_date=20250629T222627, start_date=20250629T222702, end_date=20250629T222705
+[2025-06-29T22:27:05.157+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2025-06-29T22:27:05.185+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check

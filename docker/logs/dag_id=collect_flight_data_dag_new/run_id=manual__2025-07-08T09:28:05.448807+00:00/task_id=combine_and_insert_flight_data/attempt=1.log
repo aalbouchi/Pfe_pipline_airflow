@@ -1,0 +1,46 @@
+[2025-07-08T09:37:40.661+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: collect_flight_data_dag_new.combine_and_insert_flight_data manual__2025-07-08T09:28:05.448807+00:00 [queued]>
+[2025-07-08T09:37:40.679+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: collect_flight_data_dag_new.combine_and_insert_flight_data manual__2025-07-08T09:28:05.448807+00:00 [queued]>
+[2025-07-08T09:37:40.680+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 2
+[2025-07-08T09:37:40.709+0000] {taskinstance.py:2191} INFO - Executing <Task(BashOperator): combine_and_insert_flight_data> on 2025-07-08 09:28:05.448807+00:00
+[2025-07-08T09:37:40.722+0000] {standard_task_runner.py:60} INFO - Started process 609 to run task
+[2025-07-08T09:37:40.727+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'collect_flight_data_dag_new', 'combine_and_insert_flight_data', 'manual__2025-07-08T09:28:05.448807+00:00', '--job-id', '391', '--raw', '--subdir', 'DAGS_FOLDER/collect_flight_data_dag_new.py', '--cfg-path', '/tmp/tmpz9ui0hij']
+[2025-07-08T09:37:40.732+0000] {standard_task_runner.py:88} INFO - Job 391: Subtask combine_and_insert_flight_data
+[2025-07-08T09:37:40.802+0000] {task_command.py:423} INFO - Running <TaskInstance: collect_flight_data_dag_new.combine_and_insert_flight_data manual__2025-07-08T09:28:05.448807+00:00 [running]> on host afaf8f505c26
+[2025-07-08T09:37:40.954+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='collect_flight_data_dag_new' AIRFLOW_CTX_TASK_ID='combine_and_insert_flight_data' AIRFLOW_CTX_EXECUTION_DATE='2025-07-08T09:28:05.448807+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-07-08T09:28:05.448807+00:00'
+[2025-07-08T09:37:40.956+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-07-08T09:37:40.958+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'python /opt/airflow/scripts/flight_data_combined.py']
+[2025-07-08T09:37:40.984+0000] {subprocess.py:86} INFO - Output:
+[2025-07-08T09:37:41.106+0000] {subprocess.py:93} INFO - 
+[2025-07-08T09:37:41.107+0000] {subprocess.py:93} INFO - --- Démarrage du job de jointure et d'insertion pour les dates: [datetime.date(2025, 7, 7), datetime.date(2025, 7, 8), datetime.date(2025, 7, 9)] ---
+[2025-07-08T09:37:41.107+0000] {subprocess.py:93} INFO - ✅ Connexion à la base de données PostgreSQL établie.
+[2025-07-08T09:37:41.107+0000] {subprocess.py:93} INFO - ✅ Table 'flight_data_combined' vérifiée/créée (avec unicité) dans PostgreSQL.
+[2025-07-08T09:37:41.108+0000] {subprocess.py:93} INFO - 
+[2025-07-08T09:37:41.108+0000] {subprocess.py:93} INFO - --- Traitement des données combinées pour le 2025-07-07 ---
+[2025-07-08T09:37:41.108+0000] {subprocess.py:93} INFO - ✅ Connexion à la base de données PostgreSQL établie.
+[2025-07-08T09:37:41.108+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'insertion des données combinées pour le 2025-07-07 : column fs.aircraft_code does not exist
+[2025-07-08T09:37:41.109+0000] {subprocess.py:93} INFO - LINE 14:                 fs.aircraft_code AS aircraft_code_status, --...
+[2025-07-08T09:37:41.109+0000] {subprocess.py:93} INFO -                          ^
+[2025-07-08T09:37:41.109+0000] {subprocess.py:93} INFO - HINT:  Perhaps you meant to reference the column "sch.aircraft_code".
+[2025-07-08T09:37:41.110+0000] {subprocess.py:93} INFO - 
+[2025-07-08T09:37:41.110+0000] {subprocess.py:93} INFO - 
+[2025-07-08T09:37:41.110+0000] {subprocess.py:93} INFO - --- Traitement des données combinées pour le 2025-07-08 ---
+[2025-07-08T09:37:41.110+0000] {subprocess.py:93} INFO - ✅ Connexion à la base de données PostgreSQL établie.
+[2025-07-08T09:37:41.111+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'insertion des données combinées pour le 2025-07-08 : column fs.aircraft_code does not exist
+[2025-07-08T09:37:41.111+0000] {subprocess.py:93} INFO - LINE 14:                 fs.aircraft_code AS aircraft_code_status, --...
+[2025-07-08T09:37:41.112+0000] {subprocess.py:93} INFO -                          ^
+[2025-07-08T09:37:41.112+0000] {subprocess.py:93} INFO - HINT:  Perhaps you meant to reference the column "sch.aircraft_code".
+[2025-07-08T09:37:41.112+0000] {subprocess.py:93} INFO - 
+[2025-07-08T09:37:41.113+0000] {subprocess.py:93} INFO - 
+[2025-07-08T09:37:41.113+0000] {subprocess.py:93} INFO - --- Traitement des données combinées pour le 2025-07-09 ---
+[2025-07-08T09:37:41.113+0000] {subprocess.py:93} INFO - ✅ Connexion à la base de données PostgreSQL établie.
+[2025-07-08T09:37:41.114+0000] {subprocess.py:93} INFO - ❌ Erreur lors de l'insertion des données combinées pour le 2025-07-09 : column fs.aircraft_code does not exist
+[2025-07-08T09:37:41.115+0000] {subprocess.py:93} INFO - LINE 14:                 fs.aircraft_code AS aircraft_code_status, --...
+[2025-07-08T09:37:41.115+0000] {subprocess.py:93} INFO -                          ^
+[2025-07-08T09:37:41.116+0000] {subprocess.py:93} INFO - HINT:  Perhaps you meant to reference the column "sch.aircraft_code".
+[2025-07-08T09:37:41.116+0000] {subprocess.py:93} INFO - 
+[2025-07-08T09:37:41.116+0000] {subprocess.py:93} INFO - 
+[2025-07-08T09:37:41.117+0000] {subprocess.py:93} INFO - --- Fin du job de jointure et d'insertion pour toutes les dates cibles. ---
+[2025-07-08T09:37:41.119+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2025-07-08T09:37:41.159+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=collect_flight_data_dag_new, task_id=combine_and_insert_flight_data, execution_date=20250708T092805, start_date=20250708T093740, end_date=20250708T093741
+[2025-07-08T09:37:41.222+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2025-07-08T09:37:41.254+0000] {taskinstance.py:3280} INFO - 1 downstream tasks scheduled from follow-on schedule check

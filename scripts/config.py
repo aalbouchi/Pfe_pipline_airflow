@@ -1,0 +1,30 @@
+
+airport_coordinates = {
+    "FRA": {"latitude": 50.0333, "longitude": 8.5706, "name": "Frankfurt Airport"},
+    "JFK": {"latitude": 40.6413, "longitude": -73.7781, "name": "JFK Airport"},
+    "LAX": {"latitude": 33.9416, "longitude": -118.4085, "name": "Los Angeles Airport"},
+    "LHR": {"latitude": 51.4700, "longitude": -0.4543, "name": "London Heathrow Airport"},
+    "MUC": {"latitude": 48.3538, "longitude": 11.7861, "name": "Munich Airport"},
+    "BER": {"latitude": 52.3667, "longitude": 13.5033, "name": "Berlin Brandenburg Airport"},
+    "CDG": {"latitude": 49.0097, "longitude": 2.5478, "name": "Paris/ Ch.de Gaulle"},
+    "DUS": {"latitude": 51.2895, "longitude": 6.7667, "name": "Düsseldorf Airport"},
+    "ZMU": {"latitude": 48.1411, "longitude": 11.5544, "name": "Munich Hbf Rail Station"},
+    "HND": {"latitude": 35.5522, "longitude": 139.7797, "name": "Tokio Haneda"},
+    "SFO": {"latitude": 37.6189, "longitude": -122.3917, "name": "San Francisco International Airport"},
+    "FCO": {"latitude": 41.8003, "longitude": 12.2389, "name": "Rom"},
+    "DEN": {"latitude": 39.8617, "longitude": -104.6731, "name": "Denver"},
+    "DXB": {"latitude": 25.2528, "longitude": 55.3644, "name": "DXB"},
+    "IAH": {"latitude": 29.9844, "longitude": -95.3414, "name": "Houston"},
+    "BKK": {"latitude": 13.6858, "longitude": 100.7489, "name": "BKK"},
+    "JNB": {"latitude": -26.1392, "longitude": 28.2461, "name": "Johannesburg"},
+    "PVG": {"latitude": 31.1433, "longitude": 121.8053, "name": "Shanghai/Pudong"},
+    "ORD": {"latitude": 41.9786, "longitude": -87.9047, "name": "ORD"},
+    "IAD": {"latitude": 38.9444, "longitude": -77.4558, "name": "Washington Dulles"},
+    "SEA": {"latitude": 47.4489, "longitude": -122.3094, "name": "Seattle"},
+    "BLR": {"latitude": 13.1989, "longitude": 77.7056, "name": "Bangalore"},
+    "YYZ": {"latitude": 43.6772, "longitude": -79.6306, "name": "Toronto/Pearson Intl."},
+    "ICN": {"latitude": 37.4692, "longitude": 126.4506, "name": "Incheon International Airport"},
+    "EWR": {"latitude": 40.6925, "longitude": -74.1686, "name": "Newark Liberty International Airport"},
+    "ZRH": {"latitude": 47.4647, "longitude": 8.5492, "name": "Zürich Airport"}
+}
+

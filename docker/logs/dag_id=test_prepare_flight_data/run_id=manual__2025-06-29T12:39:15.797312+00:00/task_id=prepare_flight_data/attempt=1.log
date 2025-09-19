@@ -1,0 +1,37 @@
+[2025-06-29T12:39:16.888+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: test_prepare_flight_data.prepare_flight_data manual__2025-06-29T12:39:15.797312+00:00 [queued]>
+[2025-06-29T12:39:16.899+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: test_prepare_flight_data.prepare_flight_data manual__2025-06-29T12:39:15.797312+00:00 [queued]>
+[2025-06-29T12:39:16.899+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 1
+[2025-06-29T12:39:16.921+0000] {taskinstance.py:2191} INFO - Executing <Task(BashOperator): prepare_flight_data> on 2025-06-29 12:39:15.797312+00:00
+[2025-06-29T12:39:16.928+0000] {standard_task_runner.py:60} INFO - Started process 221 to run task
+[2025-06-29T12:39:16.932+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'test_prepare_flight_data', 'prepare_flight_data', 'manual__2025-06-29T12:39:15.797312+00:00', '--job-id', '68', '--raw', '--subdir', 'DAGS_FOLDER/test_prepare_flight_data.py', '--cfg-path', '/tmp/tmp8eviqn1t']
+[2025-06-29T12:39:16.935+0000] {standard_task_runner.py:88} INFO - Job 68: Subtask prepare_flight_data
+[2025-06-29T12:39:16.995+0000] {task_command.py:423} INFO - Running <TaskInstance: test_prepare_flight_data.prepare_flight_data manual__2025-06-29T12:39:15.797312+00:00 [running]> on host 9ce4114a1dc7
+[2025-06-29T12:39:17.121+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='test_prepare_flight_data' AIRFLOW_CTX_TASK_ID='prepare_flight_data' AIRFLOW_CTX_EXECUTION_DATE='2025-06-29T12:39:15.797312+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-06-29T12:39:15.797312+00:00'
+[2025-06-29T12:39:17.122+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-06-29T12:39:17.123+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'python /opt/airflow/scripts/prepare_data.py --execution-date 2025-06-29']
+[2025-06-29T12:39:17.142+0000] {subprocess.py:86} INFO - Output:
+[2025-06-29T12:39:19.509+0000] {subprocess.py:93} INFO - Erreur: --execution-date spécifié sans valeur.
+[2025-06-29T12:39:19.509+0000] {subprocess.py:93} INFO - Engine SQLAlchemy créée avec succès.
+[2025-06-29T12:39:19.510+0000] {subprocess.py:93} INFO - Préparation des données pour la date : 2025-06-28...
+[2025-06-29T12:39:19.510+0000] {subprocess.py:93} INFO - Récupération et nettoyage des données flight_schedules pour 2025-06-28...
+[2025-06-29T12:39:19.510+0000] {subprocess.py:93} INFO -   63 enregistrements d'horaires bruts récupérés.
+[2025-06-29T12:39:19.510+0000] {subprocess.py:93} INFO -   7 enregistrements d'horaires uniques conservés après déduplication.
+[2025-06-29T12:39:19.510+0000] {subprocess.py:93} INFO - Récupération et nettoyage des données flight_status pour 2025-06-28...
+[2025-06-29T12:39:19.510+0000] {subprocess.py:93} INFO -   63 enregistrements de statut bruts récupérés.
+[2025-06-29T12:39:19.511+0000] {subprocess.py:93} INFO -   7 enregistrements de statut uniques conservés après déduplication.
+[2025-06-29T12:39:19.511+0000] {subprocess.py:93} INFO - Récupération des données météorologiques pour 2025-06-28...
+[2025-06-29T12:39:19.512+0000] {subprocess.py:93} INFO -   0 enregistrements météo récupérés.
+[2025-06-29T12:39:19.512+0000] {subprocess.py:93} INFO -   Météo agrégée par jour/aéroport: 0 enregistrements.
+[2025-06-29T12:39:19.512+0000] {subprocess.py:93} INFO - Jointure des tables schedules et status...
+[2025-06-29T12:39:19.512+0000] {subprocess.py:93} INFO -   Après jointure status-schedules : 7 enregistrements.
+[2025-06-29T12:39:19.513+0000] {subprocess.py:93} INFO - Jointure avec les données météo de départ (agrégées)...
+[2025-06-29T12:39:19.513+0000] {subprocess.py:93} INFO -   Après jointure avec météo départ (agrégée) : 7 enregistrements.
+[2025-06-29T12:39:19.513+0000] {subprocess.py:93} INFO - Jointure avec les données météo d'arrivée (agrégées)...
+[2025-06-29T12:39:19.513+0000] {subprocess.py:93} INFO -   Après jointure avec météo arrivée (agrégée) : 7 enregistrements.
+[2025-06-29T12:39:19.514+0000] {subprocess.py:93} INFO - Nettoyage et ingénierie de fonctionnalités...
+[2025-06-29T12:39:19.514+0000] {subprocess.py:93} INFO - Sauvegarde des données préparées dans la table prepared_flight_data...
+[2025-06-29T12:39:19.515+0000] {subprocess.py:93} INFO - ✅ 7 enregistrements préparés et sauvegardés dans prepared_flight_data.
+[2025-06-29T12:39:19.663+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2025-06-29T12:39:19.704+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=test_prepare_flight_data, task_id=prepare_flight_data, execution_date=20250629T123915, start_date=20250629T123916, end_date=20250629T123919
+[2025-06-29T12:39:19.756+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2025-06-29T12:39:19.778+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check

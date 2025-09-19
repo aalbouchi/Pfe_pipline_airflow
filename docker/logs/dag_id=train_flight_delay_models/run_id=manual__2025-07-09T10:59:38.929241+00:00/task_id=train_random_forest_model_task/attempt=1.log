@@ -1,0 +1,57 @@
+[2025-07-09T10:59:40.483+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: train_flight_delay_models.train_random_forest_model_task manual__2025-07-09T10:59:38.929241+00:00 [queued]>
+[2025-07-09T10:59:40.495+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: train_flight_delay_models.train_random_forest_model_task manual__2025-07-09T10:59:38.929241+00:00 [queued]>
+[2025-07-09T10:59:40.495+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 1
+[2025-07-09T10:59:40.513+0000] {taskinstance.py:2191} INFO - Executing <Task(BashOperator): train_random_forest_model_task> on 2025-07-09 10:59:38.929241+00:00
+[2025-07-09T10:59:40.522+0000] {standard_task_runner.py:60} INFO - Started process 615 to run task
+[2025-07-09T10:59:40.527+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'train_flight_delay_models', 'train_random_forest_model_task', 'manual__2025-07-09T10:59:38.929241+00:00', '--job-id', '490', '--raw', '--subdir', 'DAGS_FOLDER/train_flight_delay_models_dag.py', '--cfg-path', '/tmp/tmpgvbjaz6q']
+[2025-07-09T10:59:40.530+0000] {standard_task_runner.py:88} INFO - Job 490: Subtask train_random_forest_model_task
+[2025-07-09T10:59:40.604+0000] {task_command.py:423} INFO - Running <TaskInstance: train_flight_delay_models.train_random_forest_model_task manual__2025-07-09T10:59:38.929241+00:00 [running]> on host 85dfa87ff6d6
+[2025-07-09T10:59:40.735+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='train_flight_delay_models' AIRFLOW_CTX_TASK_ID='train_random_forest_model_task' AIRFLOW_CTX_EXECUTION_DATE='2025-07-09T10:59:38.929241+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-07-09T10:59:38.929241+00:00'
+[2025-07-09T10:59:40.736+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-07-09T10:59:40.737+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'python /opt/airflow/scripts/train_random_forest_model.py']
+[2025-07-09T10:59:40.758+0000] {subprocess.py:86} INFO - Output:
+[2025-07-09T10:59:41.024+0000] {subprocess.py:93} INFO - 
+[2025-07-09T10:59:41.025+0000] {subprocess.py:93} INFO - A module that was compiled using NumPy 1.x cannot be run in
+[2025-07-09T10:59:41.025+0000] {subprocess.py:93} INFO - NumPy 2.3.1 as it may crash. To support both 1.x and 2.x
+[2025-07-09T10:59:41.025+0000] {subprocess.py:93} INFO - versions of NumPy, modules must be compiled with NumPy 2.0.
+[2025-07-09T10:59:41.025+0000] {subprocess.py:93} INFO - Some module may need to rebuild instead e.g. with 'pybind11>=2.12'.
+[2025-07-09T10:59:41.026+0000] {subprocess.py:93} INFO - 
+[2025-07-09T10:59:41.027+0000] {subprocess.py:93} INFO - If you are a user of the module, the easiest solution will be to
+[2025-07-09T10:59:41.027+0000] {subprocess.py:93} INFO - downgrade to 'numpy<2' or try to upgrade the affected module.
+[2025-07-09T10:59:41.027+0000] {subprocess.py:93} INFO - We expect that some modules will need time to support NumPy 2.
+[2025-07-09T10:59:41.028+0000] {subprocess.py:93} INFO - 
+[2025-07-09T10:59:41.031+0000] {subprocess.py:93} INFO - Traceback (most recent call last):  File "/opt/airflow/scripts/train_random_forest_model.py", line 1, in <module>
+[2025-07-09T10:59:41.032+0000] {subprocess.py:93} INFO -     import pandas as pd
+[2025-07-09T10:59:41.032+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.11/site-packages/pandas/__init__.py", line 23, in <module>
+[2025-07-09T10:59:41.035+0000] {subprocess.py:93} INFO -     from pandas.compat import (
+[2025-07-09T10:59:41.036+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.11/site-packages/pandas/compat/__init__.py", line 27, in <module>
+[2025-07-09T10:59:41.038+0000] {subprocess.py:93} INFO -     from pandas.compat.pyarrow import (
+[2025-07-09T10:59:41.038+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.11/site-packages/pandas/compat/pyarrow.py", line 8, in <module>
+[2025-07-09T10:59:41.045+0000] {subprocess.py:93} INFO -     import pyarrow as pa
+[2025-07-09T10:59:41.048+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.11/site-packages/pyarrow/__init__.py", line 65, in <module>
+[2025-07-09T10:59:41.052+0000] {subprocess.py:93} INFO -     import pyarrow.lib as _lib
+[2025-07-09T10:59:41.053+0000] {subprocess.py:93} INFO - AttributeError: _ARRAY_API not found
+[2025-07-09T10:59:41.081+0000] {subprocess.py:93} INFO - Traceback (most recent call last):
+[2025-07-09T10:59:41.082+0000] {subprocess.py:93} INFO -   File "/opt/airflow/scripts/train_random_forest_model.py", line 1, in <module>
+[2025-07-09T10:59:41.082+0000] {subprocess.py:93} INFO -     import pandas as pd
+[2025-07-09T10:59:41.082+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.11/site-packages/pandas/__init__.py", line 46, in <module>
+[2025-07-09T10:59:41.083+0000] {subprocess.py:93} INFO -     from pandas.core.api import (
+[2025-07-09T10:59:41.083+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.11/site-packages/pandas/core/api.py", line 1, in <module>
+[2025-07-09T10:59:41.083+0000] {subprocess.py:93} INFO -     from pandas._libs import (
+[2025-07-09T10:59:41.083+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.11/site-packages/pandas/_libs/__init__.py", line 18, in <module>
+[2025-07-09T10:59:41.083+0000] {subprocess.py:93} INFO -     from pandas._libs.interval import Interval
+[2025-07-09T10:59:41.084+0000] {subprocess.py:93} INFO -   File "interval.pyx", line 1, in init pandas._libs.interval
+[2025-07-09T10:59:41.084+0000] {subprocess.py:93} INFO - ValueError: numpy.dtype size changed, may indicate binary incompatibility. Expected 96 from C header, got 88 from PyObject
+[2025-07-09T10:59:41.119+0000] {subprocess.py:97} INFO - Command exited with return code 1
+[2025-07-09T10:59:41.161+0000] {taskinstance.py:2698} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 433, in _execute_task
+    result = execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/bash.py", line 212, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2025-07-09T10:59:41.168+0000] {taskinstance.py:1138} INFO - Marking task as FAILED. dag_id=train_flight_delay_models, task_id=train_random_forest_model_task, execution_date=20250709T105938, start_date=20250709T105940, end_date=20250709T105941
+[2025-07-09T10:59:41.200+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 490 for task train_random_forest_model_task (Bash command failed. The command returned a non-zero exit code 1.; 615)
+[2025-07-09T10:59:41.239+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 1
+[2025-07-09T10:59:41.307+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check

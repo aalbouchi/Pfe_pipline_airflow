@@ -1,0 +1,355 @@
+[2025-06-29T17:41:56.548+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: flight_data_collection.collect_flight_status manual__2025-06-29T17:41:55.731037+00:00 [queued]>
+[2025-06-29T17:41:56.562+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: flight_data_collection.collect_flight_status manual__2025-06-29T17:41:55.731037+00:00 [queued]>
+[2025-06-29T17:41:56.562+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 2
+[2025-06-29T17:41:56.587+0000] {taskinstance.py:2191} INFO - Executing <Task(BashOperator): collect_flight_status> on 2025-06-29 17:41:55.731037+00:00
+[2025-06-29T17:41:56.597+0000] {standard_task_runner.py:60} INFO - Started process 253 to run task
+[2025-06-29T17:41:56.604+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'flight_data_collection', 'collect_flight_status', 'manual__2025-06-29T17:41:55.731037+00:00', '--job-id', '108', '--raw', '--subdir', 'DAGS_FOLDER/collect_flight_data_dag.py', '--cfg-path', '/tmp/tmp54bjldbz']
+[2025-06-29T17:41:56.608+0000] {standard_task_runner.py:88} INFO - Job 108: Subtask collect_flight_status
+[2025-06-29T17:41:56.681+0000] {task_command.py:423} INFO - Running <TaskInstance: flight_data_collection.collect_flight_status manual__2025-06-29T17:41:55.731037+00:00 [running]> on host ee996a15b744
+[2025-06-29T17:41:56.809+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='flight_data_collection' AIRFLOW_CTX_TASK_ID='collect_flight_status' AIRFLOW_CTX_EXECUTION_DATE='2025-06-29T17:41:55.731037+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-06-29T17:41:55.731037+00:00'
+[2025-06-29T17:41:56.810+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-06-29T17:41:56.811+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'python /opt/airflow/scripts/get_flight_status.py']
+[2025-06-29T17:41:56.840+0000] {subprocess.py:86} INFO - Output:
+[2025-06-29T17:42:33.115+0000] {subprocess.py:93} INFO - ✅ Table flight_status vérifiée/créée dans PostgreSQL.
+[2025-06-29T17:42:33.116+0000] {subprocess.py:93} INFO - Tentative de récupération du token d"accès...
+[2025-06-29T17:42:33.116+0000] {subprocess.py:93} INFO - ✅ Token obtenu avec succès.
+[2025-06-29T17:42:33.116+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:42:33.117+0000] {subprocess.py:93} INFO - --- Début de la récupération des statuts pour les 7 derniers jours ---
+[2025-06-29T17:42:33.117+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:42:33.122+0000] {subprocess.py:93} INFO - --- Récupération des statuts pour la date : 2025-06-29 ---
+[2025-06-29T17:42:33.122+0000] {subprocess.py:93} INFO -   Traitement du vol : LH400 pour le 2025-06-29
+[2025-06-29T17:42:33.123+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:42:33.123+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH400/2025-06-29
+[2025-06-29T17:42:33.123+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:42:33.123+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:42:33.123+0000] {subprocess.py:93} INFO -   Traitement du vol : LH401 pour le 2025-06-29
+[2025-06-29T17:42:33.124+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:42:33.124+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH401/2025-06-29
+[2025-06-29T17:42:33.124+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:42:33.124+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:42:33.124+0000] {subprocess.py:93} INFO -   Traitement du vol : LH457 pour le 2025-06-29
+[2025-06-29T17:42:33.125+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:42:33.125+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH457/2025-06-29
+[2025-06-29T17:42:33.125+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:42:33.125+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:42:33.125+0000] {subprocess.py:93} INFO -   Traitement du vol : LH900 pour le 2025-06-29
+[2025-06-29T17:42:33.126+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:42:33.126+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH900/2025-06-29
+[2025-06-29T17:42:33.128+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:42:33.129+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:42:33.129+0000] {subprocess.py:93} INFO -   Traitement du vol : LH901 pour le 2025-06-29
+[2025-06-29T17:42:33.129+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:42:33.130+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH901/2025-06-29
+[2025-06-29T17:42:33.130+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:42:33.130+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:42:33.131+0000] {subprocess.py:93} INFO -   Traitement du vol : LH100 pour le 2025-06-29
+[2025-06-29T17:42:33.131+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:42:33.131+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH100/2025-06-29
+[2025-06-29T17:42:33.131+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:42:33.131+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:42:33.131+0000] {subprocess.py:93} INFO -   Traitement du vol : LH101 pour le 2025-06-29
+[2025-06-29T17:42:33.132+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:42:33.132+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH101/2025-06-29
+[2025-06-29T17:42:33.132+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:42:33.132+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:42:33.132+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2000 pour le 2025-06-29
+[2025-06-29T17:42:33.132+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:42:33.133+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH2000/2025-06-29
+[2025-06-29T17:42:33.133+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 404
+[2025-06-29T17:42:33.133+0000] {subprocess.py:93} INFO - ℹ️ Aucun statut trouvé pour le vol LH2000 à la date 2025-06-29 (Code 404 - Vol non trouvé ou pas de statut disponible).
+[2025-06-29T17:42:33.133+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération du statut pour le vol LH2000 le 2025-06-29.
+[2025-06-29T17:42:33.133+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2001 pour le 2025-06-29
+[2025-06-29T17:42:33.134+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:42:33.134+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH2001/2025-06-29
+[2025-06-29T17:42:33.134+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:42:33.134+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:42:33.135+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:42:33.135+0000] {subprocess.py:93} INFO - --- Récupération des statuts pour la date : 2025-06-28 ---
+[2025-06-29T17:42:33.135+0000] {subprocess.py:93} INFO -   Traitement du vol : LH400 pour le 2025-06-28
+[2025-06-29T17:42:33.135+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:42:33.135+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH400/2025-06-28
+[2025-06-29T17:42:33.135+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:42:33.136+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:42:33.136+0000] {subprocess.py:93} INFO -   Traitement du vol : LH401 pour le 2025-06-28
+[2025-06-29T17:42:33.136+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:42:33.136+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH401/2025-06-28
+[2025-06-29T17:42:33.136+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:42:33.136+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:42:33.137+0000] {subprocess.py:93} INFO -   Traitement du vol : LH457 pour le 2025-06-28
+[2025-06-29T17:42:33.137+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:42:33.137+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH457/2025-06-28
+[2025-06-29T17:42:33.137+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:42:33.137+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:42:33.138+0000] {subprocess.py:93} INFO -   Traitement du vol : LH900 pour le 2025-06-28
+[2025-06-29T17:42:33.138+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:42:33.138+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH900/2025-06-28
+[2025-06-29T17:42:33.138+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:42:33.139+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:42:33.139+0000] {subprocess.py:93} INFO -   Traitement du vol : LH901 pour le 2025-06-28
+[2025-06-29T17:42:33.139+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:42:33.139+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH901/2025-06-28
+[2025-06-29T17:42:33.139+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:42:33.140+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:42:33.140+0000] {subprocess.py:93} INFO -   Traitement du vol : LH100 pour le 2025-06-28
+[2025-06-29T17:42:33.140+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:42:33.140+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH100/2025-06-28
+[2025-06-29T17:42:33.141+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:42:33.141+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:42:33.141+0000] {subprocess.py:93} INFO -   Traitement du vol : LH101 pour le 2025-06-28
+[2025-06-29T17:42:33.141+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:42:33.141+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH101/2025-06-28
+[2025-06-29T17:42:33.142+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:42:33.142+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:42:33.142+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2000 pour le 2025-06-28
+[2025-06-29T17:42:33.143+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:42:33.143+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH2000/2025-06-28
+[2025-06-29T17:42:33.143+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 404
+[2025-06-29T17:42:33.143+0000] {subprocess.py:93} INFO - ℹ️ Aucun statut trouvé pour le vol LH2000 à la date 2025-06-28 (Code 404 - Vol non trouvé ou pas de statut disponible).
+[2025-06-29T17:42:33.143+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération du statut pour le vol LH2000 le 2025-06-28.
+[2025-06-29T17:42:33.144+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2001 pour le 2025-06-28
+[2025-06-29T17:42:33.144+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:42:33.144+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH2001/2025-06-28
+[2025-06-29T17:42:33.144+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 404
+[2025-06-29T17:42:33.144+0000] {subprocess.py:93} INFO - ℹ️ Aucun statut trouvé pour le vol LH2001 à la date 2025-06-28 (Code 404 - Vol non trouvé ou pas de statut disponible).
+[2025-06-29T17:42:33.144+0000] {subprocess.py:93} INFO -     ❌ Échec de la récupération du statut pour le vol LH2001 le 2025-06-28.
+[2025-06-29T17:42:33.145+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:42:33.145+0000] {subprocess.py:93} INFO - --- Récupération des statuts pour la date : 2025-06-27 ---
+[2025-06-29T17:42:33.145+0000] {subprocess.py:93} INFO -   Traitement du vol : LH400 pour le 2025-06-27
+[2025-06-29T17:42:33.145+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:42:33.145+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH400/2025-06-27
+[2025-06-29T17:42:33.146+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:42:33.146+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:42:33.146+0000] {subprocess.py:93} INFO -   Traitement du vol : LH401 pour le 2025-06-27
+[2025-06-29T17:42:33.147+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:42:33.147+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH401/2025-06-27
+[2025-06-29T17:42:33.147+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:42:33.147+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:42:33.147+0000] {subprocess.py:93} INFO -   Traitement du vol : LH457 pour le 2025-06-27
+[2025-06-29T17:42:33.148+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:42:33.148+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH457/2025-06-27
+[2025-06-29T17:42:33.148+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:42:33.148+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:42:33.148+0000] {subprocess.py:93} INFO -   Traitement du vol : LH900 pour le 2025-06-27
+[2025-06-29T17:42:33.148+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:42:33.149+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH900/2025-06-27
+[2025-06-29T17:42:33.149+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:42:33.149+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:42:33.149+0000] {subprocess.py:93} INFO -   Traitement du vol : LH901 pour le 2025-06-27
+[2025-06-29T17:42:33.149+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:42:33.150+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH901/2025-06-27
+[2025-06-29T17:42:33.150+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:42:33.150+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:42:33.150+0000] {subprocess.py:93} INFO -   Traitement du vol : LH100 pour le 2025-06-27
+[2025-06-29T17:42:33.150+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:42:33.150+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH100/2025-06-27
+[2025-06-29T17:42:33.151+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:42:33.151+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:42:33.151+0000] {subprocess.py:93} INFO -   Traitement du vol : LH101 pour le 2025-06-27
+[2025-06-29T17:42:33.151+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:42:33.151+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH101/2025-06-27
+[2025-06-29T17:42:33.152+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:42:33.152+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:42:33.152+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2000 pour le 2025-06-27
+[2025-06-29T17:42:33.152+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:42:33.152+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH2000/2025-06-27
+[2025-06-29T17:42:33.152+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:42:33.153+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:42:33.153+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2001 pour le 2025-06-27
+[2025-06-29T17:42:33.153+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:42:33.153+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH2001/2025-06-27
+[2025-06-29T17:42:33.153+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:42:33.154+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:42:33.154+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:42:33.154+0000] {subprocess.py:93} INFO - --- Récupération des statuts pour la date : 2025-06-26 ---
+[2025-06-29T17:42:33.154+0000] {subprocess.py:93} INFO -   Traitement du vol : LH400 pour le 2025-06-26
+[2025-06-29T17:42:33.155+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:42:33.155+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH400/2025-06-26
+[2025-06-29T17:42:33.155+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:42:33.156+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:42:33.156+0000] {subprocess.py:93} INFO -   Traitement du vol : LH401 pour le 2025-06-26
+[2025-06-29T17:42:33.156+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:42:33.156+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH401/2025-06-26
+[2025-06-29T17:42:33.157+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:42:33.157+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:43:11.300+0000] {subprocess.py:93} INFO -   Traitement du vol : LH457 pour le 2025-06-26
+[2025-06-29T17:43:11.300+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:43:11.300+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH457/2025-06-26
+[2025-06-29T17:43:11.301+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:43:11.301+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:43:11.301+0000] {subprocess.py:93} INFO -   Traitement du vol : LH900 pour le 2025-06-26
+[2025-06-29T17:43:11.301+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:43:11.301+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH900/2025-06-26
+[2025-06-29T17:43:11.302+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:43:11.302+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:43:11.302+0000] {subprocess.py:93} INFO -   Traitement du vol : LH901 pour le 2025-06-26
+[2025-06-29T17:43:11.302+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:43:11.303+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH901/2025-06-26
+[2025-06-29T17:43:11.303+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:43:11.303+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:43:11.303+0000] {subprocess.py:93} INFO -   Traitement du vol : LH100 pour le 2025-06-26
+[2025-06-29T17:43:11.304+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:43:11.304+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH100/2025-06-26
+[2025-06-29T17:43:11.304+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:43:11.304+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:43:11.304+0000] {subprocess.py:93} INFO -   Traitement du vol : LH101 pour le 2025-06-26
+[2025-06-29T17:43:11.304+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:43:11.305+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH101/2025-06-26
+[2025-06-29T17:43:11.305+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:43:11.305+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:43:11.305+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2000 pour le 2025-06-26
+[2025-06-29T17:43:11.305+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:43:11.306+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH2000/2025-06-26
+[2025-06-29T17:43:11.306+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:43:11.306+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:43:11.306+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2001 pour le 2025-06-26
+[2025-06-29T17:43:11.306+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:43:11.307+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH2001/2025-06-26
+[2025-06-29T17:43:11.307+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:43:11.307+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:43:11.307+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:43:11.307+0000] {subprocess.py:93} INFO - --- Récupération des statuts pour la date : 2025-06-25 ---
+[2025-06-29T17:43:11.307+0000] {subprocess.py:93} INFO -   Traitement du vol : LH400 pour le 2025-06-25
+[2025-06-29T17:43:11.308+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:43:11.308+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH400/2025-06-25
+[2025-06-29T17:43:11.308+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:43:11.308+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:43:11.308+0000] {subprocess.py:93} INFO -   Traitement du vol : LH401 pour le 2025-06-25
+[2025-06-29T17:43:11.308+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:43:11.309+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH401/2025-06-25
+[2025-06-29T17:43:11.309+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:43:11.309+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:43:11.309+0000] {subprocess.py:93} INFO -   Traitement du vol : LH457 pour le 2025-06-25
+[2025-06-29T17:43:11.309+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:43:11.310+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH457/2025-06-25
+[2025-06-29T17:43:11.310+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:43:11.310+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:43:11.310+0000] {subprocess.py:93} INFO -   Traitement du vol : LH900 pour le 2025-06-25
+[2025-06-29T17:43:11.310+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:43:11.311+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH900/2025-06-25
+[2025-06-29T17:43:11.311+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:43:11.311+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:43:11.311+0000] {subprocess.py:93} INFO -   Traitement du vol : LH901 pour le 2025-06-25
+[2025-06-29T17:43:11.311+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:43:11.312+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH901/2025-06-25
+[2025-06-29T17:43:11.312+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:43:11.312+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:43:11.312+0000] {subprocess.py:93} INFO -   Traitement du vol : LH100 pour le 2025-06-25
+[2025-06-29T17:43:11.312+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:43:11.313+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH100/2025-06-25
+[2025-06-29T17:43:11.313+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:43:11.313+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:43:11.313+0000] {subprocess.py:93} INFO -   Traitement du vol : LH101 pour le 2025-06-25
+[2025-06-29T17:43:11.314+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:43:11.314+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH101/2025-06-25
+[2025-06-29T17:43:11.314+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:43:11.314+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:43:11.314+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2000 pour le 2025-06-25
+[2025-06-29T17:43:11.315+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:43:11.315+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH2000/2025-06-25
+[2025-06-29T17:43:11.315+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:43:11.315+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:43:11.315+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2001 pour le 2025-06-25
+[2025-06-29T17:43:11.316+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:43:11.316+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH2001/2025-06-25
+[2025-06-29T17:43:11.316+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:43:11.316+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:43:11.316+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:43:11.317+0000] {subprocess.py:93} INFO - --- Récupération des statuts pour la date : 2025-06-24 ---
+[2025-06-29T17:43:11.317+0000] {subprocess.py:93} INFO -   Traitement du vol : LH400 pour le 2025-06-24
+[2025-06-29T17:43:11.317+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:43:11.317+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH400/2025-06-24
+[2025-06-29T17:43:11.317+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:43:11.317+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:43:11.318+0000] {subprocess.py:93} INFO -   Traitement du vol : LH401 pour le 2025-06-24
+[2025-06-29T17:43:11.318+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:43:11.318+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH401/2025-06-24
+[2025-06-29T17:43:11.318+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:43:11.319+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:43:11.319+0000] {subprocess.py:93} INFO -   Traitement du vol : LH457 pour le 2025-06-24
+[2025-06-29T17:43:11.319+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:43:11.319+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH457/2025-06-24
+[2025-06-29T17:43:11.319+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:43:11.319+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:43:11.320+0000] {subprocess.py:93} INFO -   Traitement du vol : LH900 pour le 2025-06-24
+[2025-06-29T17:43:11.320+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:43:11.320+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH900/2025-06-24
+[2025-06-29T17:43:11.320+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:43:11.320+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:43:11.321+0000] {subprocess.py:93} INFO -   Traitement du vol : LH901 pour le 2025-06-24
+[2025-06-29T17:43:11.321+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:43:11.321+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH901/2025-06-24
+[2025-06-29T17:43:11.321+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:43:11.321+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:43:11.321+0000] {subprocess.py:93} INFO -   Traitement du vol : LH100 pour le 2025-06-24
+[2025-06-29T17:43:11.322+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:43:11.322+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH100/2025-06-24
+[2025-06-29T17:43:11.322+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:43:11.323+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:43:11.323+0000] {subprocess.py:93} INFO -   Traitement du vol : LH101 pour le 2025-06-24
+[2025-06-29T17:43:11.323+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:43:11.323+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH101/2025-06-24
+[2025-06-29T17:43:11.324+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:43:11.324+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:43:11.324+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2000 pour le 2025-06-24
+[2025-06-29T17:43:11.324+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:43:11.324+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH2000/2025-06-24
+[2025-06-29T17:43:11.325+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:43:11.325+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:43:11.325+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2001 pour le 2025-06-24
+[2025-06-29T17:43:11.326+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:43:11.326+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH2001/2025-06-24
+[2025-06-29T17:43:11.326+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:43:11.326+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:43:11.326+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:43:11.327+0000] {subprocess.py:93} INFO - --- Récupération des statuts pour la date : 2025-06-23 ---
+[2025-06-29T17:43:11.327+0000] {subprocess.py:93} INFO -   Traitement du vol : LH400 pour le 2025-06-23
+[2025-06-29T17:43:11.327+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:43:11.328+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH400/2025-06-23
+[2025-06-29T17:43:11.328+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:43:11.328+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:43:11.328+0000] {subprocess.py:93} INFO -   Traitement du vol : LH401 pour le 2025-06-23
+[2025-06-29T17:43:11.328+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:43:11.329+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH401/2025-06-23
+[2025-06-29T17:43:11.329+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:43:11.329+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:43:11.330+0000] {subprocess.py:93} INFO -   Traitement du vol : LH457 pour le 2025-06-23
+[2025-06-29T17:43:11.330+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:43:11.330+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH457/2025-06-23
+[2025-06-29T17:43:11.330+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:43:11.331+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:43:11.331+0000] {subprocess.py:93} INFO -   Traitement du vol : LH900 pour le 2025-06-23
+[2025-06-29T17:43:11.331+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:43:11.331+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH900/2025-06-23
+[2025-06-29T17:43:11.332+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:43:11.332+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:43:11.332+0000] {subprocess.py:93} INFO -   Traitement du vol : LH901 pour le 2025-06-23
+[2025-06-29T17:43:11.332+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:43:11.333+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH901/2025-06-23
+[2025-06-29T17:43:11.333+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:43:11.333+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:43:11.333+0000] {subprocess.py:93} INFO -   Traitement du vol : LH100 pour le 2025-06-23
+[2025-06-29T17:43:11.334+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:43:11.334+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH100/2025-06-23
+[2025-06-29T17:43:11.334+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:43:11.334+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:43:11.335+0000] {subprocess.py:93} INFO -   Traitement du vol : LH101 pour le 2025-06-23
+[2025-06-29T17:43:11.335+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:43:11.335+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH101/2025-06-23
+[2025-06-29T17:43:11.335+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:43:14.008+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:43:14.009+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2000 pour le 2025-06-23
+[2025-06-29T17:43:14.009+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:43:14.009+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH2000/2025-06-23
+[2025-06-29T17:43:14.010+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:43:14.010+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:43:14.010+0000] {subprocess.py:93} INFO -   Traitement du vol : LH2001 pour le 2025-06-23
+[2025-06-29T17:43:14.010+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:43:14.010+0000] {subprocess.py:93} INFO - Requête URL pour le statut : https://api.lufthansa.com/v1/operations/flightstatus/LH2001/2025-06-23
+[2025-06-29T17:43:14.011+0000] {subprocess.py:93} INFO - Code de statut HTTP de la réponse : 200
+[2025-06-29T17:43:14.011+0000] {subprocess.py:93} INFO - ✅ Données de statut de vol sauvegardées dans PostgreSQL.
+[2025-06-29T17:43:14.011+0000] {subprocess.py:93} INFO - 
+[2025-06-29T17:43:14.011+0000] {subprocess.py:93} INFO - --- Fin de la collecte pour les 7 derniers jours. Données sauvegardées dans PostgreSQL ---
+[2025-06-29T17:43:14.042+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2025-06-29T17:43:14.075+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=flight_data_collection, task_id=collect_flight_status, execution_date=20250629T174155, start_date=20250629T174156, end_date=20250629T174314
+[2025-06-29T17:43:14.129+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2025-06-29T17:43:14.168+0000] {taskinstance.py:3280} INFO - 1 downstream tasks scheduled from follow-on schedule check

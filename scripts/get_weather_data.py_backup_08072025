@@ -1,0 +1,239 @@
+
+import requests
+import psycopg2
+import psycopg2.extras
+import os
+import sys
+import pendulum
+import time
+from datetime import datetime, timedelta
+
+from config import airport_coordinates
+
+# === Configuration de la base de données PostgreSQL ===
+DB_HOST = "db"
+DB_NAME = "flight_data_db"
+DB_USER = "user"
+DB_PASSWORD = "password"
+
+def get_db_connection():
+    """Tente d'établir une connexion à la base de données PostgreSQL."""
+    conn = None
+    try:
+        conn = psycopg2.connect(host=DB_HOST, database=DB_NAME, user=DB_USER, password=DB_PASSWORD)
+        print("✅ Connexion à la base de données PostgreSQL établie.")
+        return conn
+    except psycopg2.Error as e:
+        print(f"❌ Connexion PostgreSQL échouée : {e}")
+        return None
+
+def init_db():
+    """
+    Initialise la base de données en créant la table 'weather_data' si elle n'existe pas.
+    Restaure la contrainte UNIQUE pour éviter les doublons pour (airport_code, date, hour).
+    """
+    conn = get_db_connection()
+    if conn:
+        cursor = conn.cursor()
+        try:
+            cursor.execute("""
+                CREATE TABLE IF NOT EXISTS weather_data (
+                    id SERIAL PRIMARY KEY,
+                    airport_code TEXT NOT NULL,
+                    latitude REAL,
+                    longitude REAL,
+                    date TEXT NOT NULL,
+                    hour INTEGER NOT NULL,
+                    temperature_2m REAL,
+                    relative_humidity_2m REAL,
+                    dew_point_2m REAL,
+                    apparent_temperature REAL,
+                    pressure_msl REAL,
+                    surface_pressure REAL,
+                    precipitation REAL,
+                    rain REAL,
+                    snowfall REAL,
+                    weather_code INTEGER,
+                    cloud_cover REAL,
+                    wind_speed_10m REAL,
+                    wind_direction_10m REAL,
+                    wind_gusts_10m REAL,
+                    record_date TEXT,
+                    -- RESTAURATION : Contrainte d'unicité pour (airport_code, date, hour)
+                    UNIQUE (airport_code, date, hour)
+                )
+            """)
+            conn.commit()
+            print("✅ Table PostgreSQL `weather_data` vérifiée/créée avec contrainte unique.")
+        except psycopg2.Error as e:
+            print(f"❌ Échec de création/vérification de la table : {e}")
+            conn.rollback()
+        finally:
+            cursor.close()
+            conn.close()
+    else:
+        print("❌ Impossible d'initialiser la base de données : connexion échouée.")
+
+# === Configuration de l'API météo historique ===
+API_URL = "https://archive-api.open-meteo.com/v1/archive"
+
+def get_historical_weather(latitude, longitude, start_date, end_date):
+    """
+    Récupère les données météorologiques historiques pour des coordonnées et une période données
+    via l'API Open-Meteo.
+    """
+    params = {
+        "latitude": latitude,
+        "longitude": longitude,
+        "start_date": start_date.strftime("%Y-%m-%d"),
+        "end_date": end_date.strftime("%Y-%m-%d"),
+        "hourly": ",".join([
+            "temperature_2m", "relative_humidity_2m", "dew_point_2m",
+            "apparent_temperature", "pressure_msl", "surface_pressure",
+            "precipitation", "rain", "snowfall", "weather_code", "cloud_cover",
+            "wind_speed_10m", "wind_direction_10m", "wind_gusts_10m"
+        ])
+    }
+    try:
+        response = requests.get(API_URL, params=params)
+        response.raise_for_status()
+        return response.json()
+    except requests.exceptions.RequestException as e:
+        print(f"❌ Erreur lors de l'appel à l'API météo (URL: {response.url if 'response' in locals() else 'N/A'}, Params: {params}) : {e}")
+        return None
+
+def parse_and_save_weather_data(weather_json, airport_code, latitude, longitude):
+    """
+    Analyse les données JSON de l'API météo et les insère dans la table 'weather_data' de PostgreSQL.
+    Utilise ON CONFLICT DO NOTHING pour insérer uniquement les enregistrements uniques.
+    """
+    if not weather_json or "hourly" not in weather_json:
+        print(f"❌ Données météo absentes ou format inattendu pour l'aéroport : {airport_code}.")
+        return
+
+    hourly = weather_json["hourly"]
+    times = hourly.get("time", [])
+
+    meteo_cols = [
+        "temperature_2m", "relative_humidity_2m", "dew_point_2m",
+        "apparent_temperature", "pressure_msl", "surface_pressure",
+        "precipitation", "rain", "snowfall", "weather_code", "cloud_cover",
+        "wind_speed_10m", "wind_direction_10m", "wind_gusts_10m"
+    ]
+
+    conn = get_db_connection()
+    if conn:
+        cursor = conn.cursor()
+        total_inserted_for_airport = 0 # Renommé pour plus de clarté
+        try:
+            records_to_insert = []
+            for i, timestamp in enumerate(times):
+                record = {
+                    "airport_code": airport_code,
+                    "latitude": latitude,
+                    "longitude": longitude,
+                    "date": timestamp[:10],
+                    "hour": int(timestamp[11:13]),
+                    "record_date": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+                }
+
+                empty = True
+                for col in meteo_cols:
+                    val = hourly.get(col, [None] * len(times))[i]
+                    record[col] = val
+                    if val is not None:
+                        empty = False
+
+                if empty:
+                    continue
+
+                records_to_insert.append(record)
+
+            if not records_to_insert:
+                print(f"ℹ️ Aucune donnée météo valide à insérer pour l'aéroport {airport_code}.")
+                return
+
+            first_record = records_to_insert[0]
+            cols = ', '.join(first_record.keys())
+            placeholders = ', '.join([f'%({k})s' for k in first_record.keys()])
+
+            # RESTAURATION : Utilisation de ON CONFLICT DO NOTHING pour insérer uniquement les uniques
+            insert_query = f"""
+                INSERT INTO weather_data ({cols})
+                VALUES ({placeholders})
+                ON CONFLICT (airport_code, date, hour) DO NOTHING
+            """
+
+            # execute_batch ne renvoie pas le nombre de lignes insérées/mises à jour avec DO NOTHING.
+            # On doit donc compter les lignes réellement insérées manuellement après coup,
+            # ou juste s'assurer que l'opération se fait sans erreur.
+            psycopg2.extras.execute_batch(cursor, insert_query, records_to_insert)
+
+            conn.commit()
+
+            # Pour obtenir le nombre réel d'insertions, cela nécessiterait un SELECT COUNT
+            # ou de ne pas utiliser execute_batch avec DO NOTHING (ce qui serait moins performant).
+            # Pour l'instant, on se contente d'indiquer que l'opération a été tentée.
+            print(f"✅ Tentative d'insertion/mise à jour de {len(records_to_insert)} enregistrements météo pour {airport_code}. Les doublons existants ont été ignorés.")
+
+        except psycopg2.Error as e:
+            print(f"❌ Échec de l'insertion pour l'aéroport {airport_code} : {e}")
+            conn.rollback()
+        except Exception as e:
+            print(f"❌ Erreur générale lors du traitement des données météo pour l'aéroport {airport_code} : {e}")
+            conn.rollback()
+        finally:
+            cursor.close()
+            conn.close()
+    else:
+        print("❌ Connexion à la base de données impossible pour la sauvegarde des données météorologiques.")
+
+
+if __name__ == "__main__":
+    # Très important : Si vous avez supprimé la contrainte UNIQUE précédemment,
+    # vous DEVEZ supprimer la table 'weather_data' de votre base de données
+    # AVANT de relancer ce script pour que init_db() recrée la table avec la contrainte.
+    # DROP TABLE IF EXISTS weather_data; dans votre client SQL.
+    init_db()
+
+    execution_date_from_airflow = os.getenv('AIRFLOW_EXECUTION_DATE')
+
+    date_to_collect_dt = None
+    if execution_date_from_airflow:
+        execution_dt_obj = pendulum.parse(execution_date_from_airflow)
+        date_to_collect_dt = execution_dt_obj.subtract(days=1).date()
+    else:
+        print("ℹ️ Variable d'environnement AIRFLOW_EXECUTION_DATE non trouvée. Utilisation de la date d'hier UTC.")
+        date_to_collect_dt = pendulum.now("UTC").subtract(days=1).date()
+
+    date_str = date_to_collect_dt.strftime("%Y-%m-%d")
+
+    print(f"La date de collecte météo déterminée est : {date_str} (J-1 par rapport à l'exécution du DAG)")
+
+    # Utilisation de tous les aéroports définis dans config.py
+    valid_airport_codes = [code for code in airport_coordinates.keys()]
+
+    if not valid_airport_codes:
+        print("❌ Aucun aéroport trouvé dans config.py. Veuillez vérifier le fichier.")
+        sys.exit(1)
+
+    print(f"\n--- Début de la récupération des données météorologiques pour le {date_str} (J-1) ---")
+    print(f"Aéroports à traiter : {', '.join(valid_airport_codes)}")
+
+    for code in valid_airport_codes:
+        coords = airport_coordinates.get(code)
+        if not coords:
+            print(f"⚠️ Coordonnées absentes pour l'aéroport {code}. Vérifiez config.py.")
+            continue
+
+        print(f"➡️ Récupération météo : {code} pour le {date_str}")
+        meteo = get_historical_weather(coords["latitude"], coords["longitude"], date_to_collect_dt, date_to_collect_dt)
+
+        if meteo:
+            parse_and_save_weather_data(meteo, code, coords["latitude"], coords["longitude"])
+        else:
+            print(f"❌ Météo non disponible pour l'aéroport {code} à la date {date_str}.")
+
+        time.sleep(0.2)
+
+    print("\n✅ Fin de la collecte des données météorologiques.")

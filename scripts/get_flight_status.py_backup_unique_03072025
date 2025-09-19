@@ -1,0 +1,217 @@
+
+import requests
+import json
+import psycopg2
+from datetime import datetime, timedelta
+import os
+import time
+
+# === Lufthansa API Credentials ===
+CLIENT_ID = "69sqsa2v76puspgjr894mp8tg"
+CLIENT_SECRET = "RG4nwjr4Ry"
+TOKEN_URL = "https://api.lufthansa.com/v1/oauth/token"
+BASE_URL = "https://api.lufthansa.com/v1"
+STATUS_API_URL = f"{BASE_URL}/operations/flightstatus"
+
+# === Configuration de la base de données PostgreSQL ===
+DB_HOST = "db"
+DB_NAME = "flight_data_db"
+DB_USER = "user"
+DB_PASSWORD = "password"
+
+def get_db_connection():
+    conn = None
+    try:
+        conn = psycopg2.connect(host=DB_HOST, database=DB_NAME, user=DB_USER, password=DB_PASSWORD)
+        return conn
+    except psycopg2.Error as e:
+        print(f"❌ Erreur de connexion à la base de données PostgreSQL : {e}")
+        return None
+
+def init_db():
+    conn = get_db_connection()
+    if conn:
+        cursor = conn.cursor()
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS flight_status (
+                id SERIAL PRIMARY KEY,
+                status_code TEXT,
+                status_description TEXT,
+                actual_departure_time_local TEXT,
+                estimated_departure_time_local TEXT,
+                actual_arrival_time_local TEXT,
+                estimated_arrival_time_local TEXT,
+                airline_id TEXT,
+                flight_number TEXT,
+                full_flight_number TEXT,
+                departure_airport_code TEXT,
+                arrival_airport_code TEXT,
+                flight_date TEXT,
+                aircraft_code_status TEXT,
+                record_date TEXT,
+                UNIQUE (airline_id, flight_number, flight_date, departure_airport_code, arrival_airport_code)
+            )
+        """)
+        conn.commit()
+        cursor.close()
+        conn.close()
+        print("✅ Table flight_status vérifiée/créée dans PostgreSQL (avec contrainte UNIQUE).")
+    else:
+        print("❌ Impossible d'initialiser la base de données : connexion échouée.")
+
+def get_access_token():
+    headers = {"Content-Type": "application/x-www-form-urlencoded"}
+    data = {
+        "client_id": CLIENT_ID,
+        "client_secret": CLIENT_SECRET,
+        "grant_type": "client_credentials"
+    }
+    try:
+        print("Tentative de récupération du token d'accès...")
+        response = requests.post(TOKEN_URL, headers=headers, data=data)
+        response.raise_for_status()
+        access_token = response.json()["access_token"]
+        print("✅ Token obtenu avec succès.")
+        return access_token
+    except requests.exceptions.RequestException as e:
+        print(f"❌ Erreur lors de la récupération du token : {e}")
+        return None
+
+def get_single_flight_status(token, full_flight_number, date):
+    url = f"{STATUS_API_URL}/{full_flight_number}/{date}"
+    headers = {"Authorization": f"Bearer {token}"}
+    print(f"\nRequête URL pour le statut : {url}")
+    try:
+        response = requests.get(url, headers=headers)
+        print(f"Code de statut HTTP de la réponse : {response.status_code}")
+        response.raise_for_status()
+        return response.json()
+    except requests.exceptions.HTTPError as e:
+        if response.status_code == 404:
+            print(f"ℹ️ Aucun statut trouvé pour le vol {full_flight_number} à la date {date} (Code 404 - Vol non trouvé ou pas de statut disponible).")
+        else:
+            print(f"❌ Erreur HTTP {response.status_code} pour le vol {full_flight_number} à la date {date} : {e}")
+        return None
+    except requests.exceptions.RequestException as e:
+        print(f"❌ Erreur de connexion ou autre requête pour le vol {full_flight_number} à la date {date} : {e}")
+        return None
+
+def parse_single_flight_status(status_json):
+    parsed_data = {}
+    if not status_json:
+        return parsed_data
+
+    status_resource = status_json.get("FlightStatusResource", {})
+    flights_container = status_resource.get("Flights", {})
+    flight_list = flights_container.get("Flight", [])
+
+    if not flight_list:
+        return parsed_data
+
+    flight_data = flight_list[0]
+
+    flight_status_detail = flight_data.get("FlightStatus", {})
+    departure_data = flight_data.get("Departure", {})
+    arrival_data = flight_data.get("Arrival", {})
+    marketing_carrier = flight_data.get("MarketingCarrier", {})
+    operating_carrier = flight_data.get("OperatingCarrier", {})
+
+    parsed_data["status_code"] = flight_status_detail.get("Code", "N/A")
+    parsed_data["status_description"] = flight_status_detail.get("Definition", "N/A")
+    parsed_data["actual_departure_time_local"] = departure_data.get("ActualTimeLocal", {}).get("DateTime", "N/A")
+    parsed_data["estimated_departure_time_local"] = departure_data.get("EstimatedTimeLocal", {}).get("DateTime", "N/A")
+    parsed_data["actual_arrival_time_local"] = arrival_data.get("ActualTimeLocal", {}).get("DateTime", "N/A")
+    parsed_data["estimated_arrival_time_local"] = arrival_data.get("EstimatedTimeLocal", {}).get("DateTime", "N/A")
+
+    airline_id = marketing_carrier.get("AirlineID") or operating_carrier.get("AirlineID", "N/A")
+    flight_number_str = marketing_carrier.get("FlightNumber") or operating_carrier.get("FlightNumber", "N/A")
+
+    parsed_data["airline_id"] = airline_id
+    parsed_data["flight_number"] = flight_number_str
+    parsed_data["full_flight_number"] = f"{airline_id}{flight_number_str}" if airline_id != "N/A" and flight_number_str != "N/A" else "N/A"
+
+    parsed_data["departure_airport_code"] = departure_data.get("AirportCode", "N/A")
+    parsed_data["arrival_airport_code"] = arrival_data.get("AirportCode", "N/A")
+
+    scheduled_departure_dt_str = departure_data.get("ScheduledTimeLocal", {}).get("DateTime")
+    if scheduled_departure_dt_str and 'T' in scheduled_departure_dt_str:
+        parsed_data["flight_date"] = scheduled_departure_dt_str.split('T')[0]
+    else:
+        parsed_data["flight_date"] = "N/A"
+
+    aircraft_info = flight_data.get("Equipment", {})
+    parsed_data["aircraft_code_status"] = aircraft_info.get("AircraftCode", "N/A")
+
+    parsed_data["record_date"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+    return parsed_data
+
+def save_to_db(data):
+    if not data:
+        print("Aucune donnée à sauvegarder dans la base de données.")
+        return
+
+    conn = get_db_connection()
+    if conn:
+        cursor = conn.cursor()
+        try:
+            columns = ", ".join(data.keys())
+            placeholders = ", ".join([f"%({key})s" for key in data.keys()])
+            unique_keys = ['airline_id', 'flight_number', 'flight_date', 'departure_airport_code', 'arrival_airport_code']
+            update_cols = [col for col in data.keys() if col not in ['id'] + unique_keys]
+            update_clause = ", ".join([f"{col} = EXCLUDED.{col}" for col in update_cols])
+            if update_clause:
+                on_conflict = f"ON CONFLICT ({', '.join(unique_keys)}) DO UPDATE SET {update_clause}"
+            else:
+                on_conflict = f"ON CONFLICT ({', '.join(unique_keys)}) DO NOTHING"
+            query = f"""
+                INSERT INTO flight_status ({columns})
+                VALUES ({placeholders})
+                {on_conflict}
+            """
+            cursor.execute(query, data)
+            conn.commit()
+            print(f"✅ Données de statut de vol sauvegardées/actualisées dans PostgreSQL (doublons gérés).")
+        except psycopg2.Error as e:
+            print(f"❌ Erreur lors de l'écriture dans la base de données : {e}")
+            conn.rollback()
+        finally:
+            cursor.close()
+            conn.close()
+
+if __name__ == "__main__":
+    init_db() # Initialiser la base de données
+    access_token = get_access_token()
+
+    if access_token:
+        yesterday = datetime.now().date() - timedelta(days=1)
+        target_date_str = yesterday.strftime("%Y-%m-%d")
+
+        reliable_lufthansa_flights = [
+            "LH400", "LH401", "LH457", "LH900", "LH901", "LH100", "LH101",
+            "LH2000", "LH2001", "LH924", "LH94", "LH3447", "LH2004", "LH2031", "LH921"
+        ]
+
+        print(f"\n--- Début de la récupération des statuts pour la date : {target_date_str} (J-1) ---")
+
+        for full_flight_number in reliable_lufthansa_flights:
+            print(f"  Traitement du vol : {full_flight_number} pour le {target_date_str}")
+
+            status_data_raw = get_single_flight_status(access_token, full_flight_number, target_date_str)
+
+            if status_data_raw:
+                parsed_status = parse_single_flight_status(status_data_raw)
+                if parsed_status:
+                    save_to_db(parsed_status)
+                else:
+                    print(f"    ❌ Le parsing du statut pour {full_flight_number} le {target_date_str} a échoué (données vides ou structure inattendue).")
+            else:
+                print(f"    ❌ Échec de la récupération du statut pour le vol {full_flight_number} le {target_date_str}.")
+
+            time.sleep(0.5) # Pause pour respecter les limites de l'API
+
+        print(f"\n--- Fin de la collecte pour hier (J-1). Données sauvegardées dans PostgreSQL ---")
+
+    else:
+        print("\nImpossible de continuer sans token d'accès.")
+

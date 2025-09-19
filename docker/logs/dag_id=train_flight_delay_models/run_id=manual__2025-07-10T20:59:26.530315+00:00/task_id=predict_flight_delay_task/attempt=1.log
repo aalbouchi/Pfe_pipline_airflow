@@ -1,0 +1,44 @@
+[2025-07-10T20:59:31.061+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: train_flight_delay_models.predict_flight_delay_task manual__2025-07-10T20:59:26.530315+00:00 [queued]>
+[2025-07-10T20:59:31.072+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: train_flight_delay_models.predict_flight_delay_task manual__2025-07-10T20:59:26.530315+00:00 [queued]>
+[2025-07-10T20:59:31.072+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 1
+[2025-07-10T20:59:31.088+0000] {taskinstance.py:2191} INFO - Executing <Task(BashOperator): predict_flight_delay_task> on 2025-07-10 20:59:26.530315+00:00
+[2025-07-10T20:59:31.097+0000] {standard_task_runner.py:60} INFO - Started process 737 to run task
+[2025-07-10T20:59:31.102+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'train_flight_delay_models', 'predict_flight_delay_task', 'manual__2025-07-10T20:59:26.530315+00:00', '--job-id', '527', '--raw', '--subdir', 'DAGS_FOLDER/train_flight_delay_models_dag.py', '--cfg-path', '/tmp/tmpft9vk4kn']
+[2025-07-10T20:59:31.105+0000] {standard_task_runner.py:88} INFO - Job 527: Subtask predict_flight_delay_task
+[2025-07-10T20:59:31.166+0000] {task_command.py:423} INFO - Running <TaskInstance: train_flight_delay_models.predict_flight_delay_task manual__2025-07-10T20:59:26.530315+00:00 [running]> on host 4f1e62695b8e
+[2025-07-10T20:59:31.291+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='train_flight_delay_models' AIRFLOW_CTX_TASK_ID='predict_flight_delay_task' AIRFLOW_CTX_EXECUTION_DATE='2025-07-10T20:59:26.530315+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-07-10T20:59:26.530315+00:00'
+[2025-07-10T20:59:31.293+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-07-10T20:59:31.294+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'python /opt/airflow/scripts/predict_flight_delay_model.py']
+[2025-07-10T20:59:31.317+0000] {subprocess.py:86} INFO - Output:
+[2025-07-10T20:59:32.426+0000] {subprocess.py:93} INFO - /opt/airflow/scripts/predict_flight_delay_model.py:111: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+[2025-07-10T20:59:32.426+0000] {subprocess.py:93} INFO -   df = pd.read_sql(query, conn)
+[2025-07-10T20:59:33.555+0000] {subprocess.py:93} INFO - 🚀 Début de l'application du modèle de prédiction des retards de vol.
+[2025-07-10T20:59:33.556+0000] {subprocess.py:93} INFO - ✅ Connexion à la base de données PostgreSQL établie avec succès.
+[2025-07-10T20:59:33.556+0000] {subprocess.py:93} INFO - ✅ 27 lignes de données récupérées de la base de données pour la prédiction (J-1).
+[2025-07-10T20:59:33.557+0000] {subprocess.py:93} INFO - ✅ Modèle chargé depuis : /opt/airflow/models/flight_delay_random_forest_model.pkl
+[2025-07-10T20:59:33.557+0000] {subprocess.py:93} INFO - Prêt à prédire sur 27 échantillons avec 47 features.
+[2025-07-10T20:59:33.557+0000] {subprocess.py:93} INFO - ✅ Prédictions effectuées.
+[2025-07-10T20:59:33.557+0000] {subprocess.py:93} INFO - Premières prédictions (0=à l'heure, 1=retardé) : [1 0 0 0 0]
+[2025-07-10T20:59:33.558+0000] {subprocess.py:93} INFO - Probabilités de retard pour les premières prédictions : [0.57 0.05 0.07 0.07 0.01]
+[2025-07-10T20:59:33.558+0000] {subprocess.py:93} INFO - 
+[2025-07-10T20:59:33.558+0000] {subprocess.py:93} INFO - --- Rapport de Classification sur les données prédites ---
+[2025-07-10T20:59:33.558+0000] {subprocess.py:93} INFO -               precision    recall  f1-score   support
+[2025-07-10T20:59:33.559+0000] {subprocess.py:93} INFO - 
+[2025-07-10T20:59:33.559+0000] {subprocess.py:93} INFO -            0       0.93      1.00      0.96        13
+[2025-07-10T20:59:33.559+0000] {subprocess.py:93} INFO -            1       1.00      0.93      0.96        14
+[2025-07-10T20:59:33.559+0000] {subprocess.py:93} INFO - 
+[2025-07-10T20:59:33.560+0000] {subprocess.py:93} INFO -     accuracy                           0.96        27
+[2025-07-10T20:59:33.560+0000] {subprocess.py:93} INFO -    macro avg       0.96      0.96      0.96        27
+[2025-07-10T20:59:33.560+0000] {subprocess.py:93} INFO - weighted avg       0.97      0.96      0.96        27
+[2025-07-10T20:59:33.560+0000] {subprocess.py:93} INFO - 
+[2025-07-10T20:59:33.561+0000] {subprocess.py:93} INFO - Score AUC-ROC (sur données prédites) : 1.0000
+[2025-07-10T20:59:33.561+0000] {subprocess.py:93} INFO - 
+[2025-07-10T20:59:33.561+0000] {subprocess.py:93} INFO - --- Matrice de Confusion (sur données prédites) ---
+[2025-07-10T20:59:33.561+0000] {subprocess.py:93} INFO - [[13  0]
+[2025-07-10T20:59:33.562+0000] {subprocess.py:93} INFO -  [ 1 13]]
+[2025-07-10T20:59:33.562+0000] {subprocess.py:93} INFO - Matrice de confusion : [[Vrais Négatifs, Faux Positifs], [Faux Négatifs, Vrais Positifs]]
+[2025-07-10T20:59:33.563+0000] {subprocess.py:93} INFO - ✅ Prédictions sauvegardées dans : /opt/airflow/data/flight_delay_predictions_20250710.csv
+[2025-07-10T20:59:33.868+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2025-07-10T20:59:33.914+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=train_flight_delay_models, task_id=predict_flight_delay_task, execution_date=20250710T205926, start_date=20250710T205931, end_date=20250710T205933
+[2025-07-10T20:59:33.964+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2025-07-10T20:59:33.991+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check

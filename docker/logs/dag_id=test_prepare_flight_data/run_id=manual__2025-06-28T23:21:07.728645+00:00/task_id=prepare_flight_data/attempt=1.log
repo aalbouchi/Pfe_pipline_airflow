@@ -1,0 +1,31 @@
+[2025-06-28T23:21:09.056+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: test_prepare_flight_data.prepare_flight_data manual__2025-06-28T23:21:07.728645+00:00 [queued]>
+[2025-06-28T23:21:09.067+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: test_prepare_flight_data.prepare_flight_data manual__2025-06-28T23:21:07.728645+00:00 [queued]>
+[2025-06-28T23:21:09.067+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 1
+[2025-06-28T23:21:09.089+0000] {taskinstance.py:2191} INFO - Executing <Task(BashOperator): prepare_flight_data> on 2025-06-28 23:21:07.728645+00:00
+[2025-06-28T23:21:09.097+0000] {standard_task_runner.py:60} INFO - Started process 181 to run task
+[2025-06-28T23:21:09.102+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'test_prepare_flight_data', 'prepare_flight_data', 'manual__2025-06-28T23:21:07.728645+00:00', '--job-id', '51', '--raw', '--subdir', 'DAGS_FOLDER/test_prepare_flight_data.py', '--cfg-path', '/tmp/tmpbhvs6_q1']
+[2025-06-28T23:21:09.106+0000] {standard_task_runner.py:88} INFO - Job 51: Subtask prepare_flight_data
+[2025-06-28T23:21:09.195+0000] {task_command.py:423} INFO - Running <TaskInstance: test_prepare_flight_data.prepare_flight_data manual__2025-06-28T23:21:07.728645+00:00 [running]> on host 5716e30d8c16
+[2025-06-28T23:21:09.292+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='test_prepare_flight_data' AIRFLOW_CTX_TASK_ID='prepare_flight_data' AIRFLOW_CTX_EXECUTION_DATE='2025-06-28T23:21:07.728645+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-06-28T23:21:07.728645+00:00'
+[2025-06-28T23:21:09.293+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-06-28T23:21:09.294+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'python /opt/airflow/scripts/prepare_data.py']
+[2025-06-28T23:21:09.313+0000] {subprocess.py:86} INFO - Output:
+[2025-06-28T23:21:11.570+0000] {subprocess.py:93} INFO - /opt/airflow/scripts/prepare_data.py:47: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+[2025-06-28T23:21:11.571+0000] {subprocess.py:93} INFO -   df_status = pd.read_sql("SELECT * FROM flight_status", conn)
+[2025-06-28T23:21:11.593+0000] {subprocess.py:93} INFO - /opt/airflow/scripts/prepare_data.py:52: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+[2025-06-28T23:21:11.594+0000] {subprocess.py:93} INFO -   df_schedules = pd.read_sql("SELECT * FROM flight_schedules", conn)
+[2025-06-28T23:21:11.601+0000] {subprocess.py:93} INFO - /opt/airflow/scripts/prepare_data.py:57: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+[2025-06-28T23:21:11.601+0000] {subprocess.py:93} INFO -   df_weather = pd.read_sql("SELECT * FROM weather_data", conn)
+[2025-06-28T23:21:21.733+0000] {subprocess.py:97} INFO - Command exited with return code -9
+[2025-06-28T23:21:21.749+0000] {taskinstance.py:2698} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 433, in _execute_task
+    result = execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/bash.py", line 212, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code -9.
+[2025-06-28T23:21:21.754+0000] {taskinstance.py:1138} INFO - Marking task as FAILED. dag_id=test_prepare_flight_data, task_id=prepare_flight_data, execution_date=20250628T232107, start_date=20250628T232109, end_date=20250628T232121
+[2025-06-28T23:21:21.772+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 51 for task prepare_flight_data (Bash command failed. The command returned a non-zero exit code -9.; 181)
+[2025-06-28T23:21:21.825+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 1
+[2025-06-28T23:21:21.857+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check
